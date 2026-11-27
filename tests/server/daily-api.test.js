@@ -1,14 +1,15 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import request from 'supertest';
 import { app, dbReady, sanakirjaCache } from '../../server.js';
-import { analyzeFinnishBoard } from '../../server-utils.js';
+import { analyzeFinnishBoard, buildSingularByPlural, normalizeWordForDedup } from '../../server-utils.js';
 
 // Today's Helsinki date — same logic the server uses
 const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' });
 
 // Words actually findable on today's board — populated in beforeAll.
 // The server now rejects any submitted word that isn't on the date's board,
-// so tests must submit real board words.
+// so tests must submit real board words. Holds one word per root: a singular
+// and its plural count as the same word, which would make "unique" words shared.
 const boardWords = [];
 
 // Wait for all DB tables to be created before any test runs
@@ -16,7 +17,11 @@ beforeAll(async () => {
     await dbReady;
     const res = await request(app).get('/daily/board');
     const analysis = analyzeFinnishBoard(res.body.letters, sanakirjaCache);
-    for (const entry of analysis.words) boardWords.push(entry.word);
+    const singularByPlural = buildSingularByPlural(sanakirjaCache.metadataByWord);
+    const wordByRoot = new Map(analysis.words.map(
+        ({ word }) => [normalizeWordForDedup(word, singularByPlural), word]
+    ));
+    boardWords.push(...wordByRoot.values());
     if (boardWords.length < 8) {
         throw new Error(`Today's board has too few words for tests: ${boardWords.length}`);
     }
