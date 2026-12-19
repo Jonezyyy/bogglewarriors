@@ -1,6 +1,6 @@
 // Dated-board module: one board per Helsinki date, generated deterministically,
-// analysed once and persisted. Shared by Daily Challenge and Warrior Mode, which
-// differ only in table name and seed offset.
+// analysed once and persisted. Used by the Daily Challenge; `table` and
+// `seedOffset` let another dated mode get its own boards.
 //
 // Interface:
 //   createDatedBoards({ scoresDb, sanakirjaCache, table, diceSet, seedOffset? })

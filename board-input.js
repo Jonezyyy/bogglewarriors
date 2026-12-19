@@ -1,5 +1,5 @@
 // Board-input module: tile selection, swipe/drag/touch handling and the selection
-// path canvas for a 4x4 Boggle board. Shared by daily.js and warrior.js.
+// path canvas for a 4x4 Boggle board. Used by daily.js.
 // Loaded as a plain script (no ES modules), exposes window.BoardInput.
 //
 // Interface
