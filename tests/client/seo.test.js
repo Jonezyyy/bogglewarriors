@@ -12,8 +12,13 @@ const published = file => copied.includes(file)
 
 describe('crawling the static site', () => {
     it('answers unknown addresses with a 404, not the home page', () => {
-        expect(vercel.rewrites.map(r => r.source)).toEqual(['/daily', '/daily/:date(\\d{4}-\\d{2}-\\d{2})']);
-        expect(vercel.rewrites.every(r => r.destination === '/daily.html')).toBe(true);
+        const [daily, files, home, rest] = vercel.routes;
+        const dailyPath = new RegExp(`^${daily.src}$`);
+        expect(['/daily', '/daily/2026-12-27'].every(p => dailyPath.test(p))).toBe(true);
+        expect(dailyPath.test('/daily/abc')).toBe(false);
+        expect(files).toEqual({ handle: 'filesystem' });
+        expect(home).toEqual({ src: '/', dest: '/index.html' });
+        expect(rest).toEqual({ src: '/(.*)', status: 404, dest: '/404.html' });
         expect(existsSync(new URL('404.html', root))).toBe(true);
     });
 
