@@ -15,8 +15,35 @@
     --blue-deep: #134a91;
     --gold: #ffd95a;
     --panel: rgba(4, 58, 66, 0.28);
+    --panel-hover: rgba(4, 58, 66, 0.48);
+    --card: white;
+    --card-shadow: rgba(4, 58, 66, 0.3);
+    --chip: #ffe2b3;
+    --chip-muted: #e8eeef;
+    --surface: linear-gradient(165deg, #00c9a7, var(--teal) 55%, #049fbc);
+    color-scheme: light dark;
     --line: rgba(255, 255, 255, 0.18);
     --radius: 16px;
+}
+
+/* ─── Dark theme: follows the device setting ────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --teal: #0a2229;
+        --ink: #e6f4f4;
+        --night: #06171c;
+        --orange: #f08c0e;
+        --orange-deep: #9a5200;
+        --blue: #2a6cbd;
+        --blue-deep: #163f73;
+        --panel: rgba(255, 255, 255, 0.08);
+        --panel-hover: rgba(255, 255, 255, 0.16);
+        --card: #173b44;
+        --card-shadow: rgba(0, 0, 0, 0.45);
+        --chip: #6b4a17;
+        --chip-muted: #2a474e;
+        --surface: linear-gradient(165deg, #113a40, #0c2a33 55%, #0a222d);
+    }
 }
 
 /* ─── Base ──────────────────────────────────────────────────────────────── */
@@ -35,6 +62,18 @@ body {
     margin: 0;
     overflow-x: hidden;
     color: white;
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background-image: var(--surface);
+    }
+
+    .mode-card.featured,
+    .lb-row:first-child,
+    .nickname-actions button:not(:disabled) {
+        filter: brightness(0.92);
+    }
 }
 
 button {
@@ -106,7 +145,7 @@ button:disabled {
 }
 
 .icon-btn:hover {
-    background: rgba(4, 58, 66, 0.48);
+    background: var(--panel-hover);
 }
 
 .icon-btn:active {
@@ -190,12 +229,12 @@ button:disabled {
     width: 100%;
     padding: 14px 18px;
     border-radius: var(--radius);
-    background: white;
+    background: var(--card);
     color: var(--ink);
     text-align: left;
     text-decoration: none;
     white-space: normal;
-    box-shadow: 0 5px 0 rgba(4, 58, 66, 0.3);
+    box-shadow: 0 5px 0 var(--card-shadow);
     transition: transform 0.1s, box-shadow 0.1s;
 }
 
@@ -214,12 +253,12 @@ button:disabled {
 
 .mode-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 7px 0 rgba(4, 58, 66, 0.3);
+    box-shadow: 0 7px 0 var(--card-shadow);
 }
 
 .mode-card:active {
     transform: translateY(3px);
-    box-shadow: 0 2px 0 rgba(4, 58, 66, 0.3);
+    box-shadow: 0 2px 0 var(--card-shadow);
 }
 
 .mode-card.featured {
@@ -264,7 +303,7 @@ button:disabled {
 }
 
 .settings-option.active {
-    background: white;
+    background: var(--card);
     color: var(--ink);
 }
 
@@ -331,7 +370,7 @@ button:disabled {
 }
 
 #revealBtn:hover {
-    background: rgba(4, 58, 66, 0.48);
+    background: var(--panel-hover);
 }
 
 /* ─── Board & tiles ─────────────────────────────────────────────────────── */
@@ -469,9 +508,9 @@ button:disabled {
 
 #newGame {
     flex: 1;
-    background: white;
+    background: var(--card);
     color: var(--ink);
-    box-shadow: 0 5px 0 rgba(4, 58, 66, 0.3);
+    box-shadow: 0 5px 0 var(--card-shadow);
 }
 
 #submitWord {
@@ -599,7 +638,7 @@ li.missed {
     max-width: 92vw;
     padding: 18px 16px;
     overflow-y: auto;
-    background: linear-gradient(165deg, #00c9a7, var(--teal) 55%, #049fbc);
+    background: var(--surface);
     border-radius: 24px 0 0 24px;
     box-shadow: -8px 0 30px rgba(0, 0, 0, 0.25);
     transform: translateX(100%);
@@ -632,7 +671,7 @@ li.missed {
 }
 
 .drawer-close:hover {
-    background: rgba(4, 58, 66, 0.48);
+    background: var(--panel-hover);
 }
 
 /* ─── Modals ────────────────────────────────────────────────────────────── */
@@ -662,7 +701,7 @@ li.missed {
     gap: 12px;
     padding: 24px 20px 22px;
     border-radius: 24px;
-    background: linear-gradient(165deg, #00c9a7, var(--teal) 55%, #049fbc);
+    background: var(--surface);
     box-shadow: 0 14px 40px rgba(0, 0, 0, 0.3);
     text-align: center;
 }
@@ -693,7 +732,7 @@ li.missed {
 }
 
 .modal-close:hover {
-    background: rgba(4, 58, 66, 0.48);
+    background: var(--panel-hover);
 }
 
 #nicknameInput {
@@ -706,9 +745,9 @@ li.missed {
     text-align: center;
     color: var(--ink);
     border-radius: 14px;
-    border: 3px solid white;
-    background: white;
-    box-shadow: 0 4px 0 rgba(4, 58, 66, 0.3);
+    border: 3px solid var(--card);
+    background: var(--card);
+    box-shadow: 0 4px 0 var(--card-shadow);
 }
 
 #nicknameInput::placeholder {
@@ -832,5 +871,14 @@ li.missed {
         animation-iteration-count: 1 !important;
         transition-duration: 0.001ms !important;
         scroll-behavior: auto !important;
+    }
+}
+
+/* Selected toggles need more contrast than a dark card gives */
+@media (prefers-color-scheme: dark) {
+    .settings-options .settings-option.active,
+    .lb-tabs .lb-tab.active {
+        background: var(--orange);
+        color: white;
     }
 }

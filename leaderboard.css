@@ -16,7 +16,7 @@
 }
 
 .lb-tab.active {
-    background: white;
+    background: var(--card);
     color: var(--ink);
 }
 
@@ -39,9 +39,9 @@
     margin-bottom: 10px;
     padding: 9px 14px 9px 10px;
     border-radius: 14px;
-    background: white;
+    background: var(--card);
     color: var(--ink);
-    box-shadow: 0 4px 0 rgba(4, 58, 66, 0.3);
+    box-shadow: 0 4px 0 var(--card-shadow);
 }
 
 .lb-rank {
@@ -98,7 +98,7 @@
 }
 
 .lb-row:first-child .lb-rank {
-    background: white;
+    background: #fff;
     color: var(--orange-deep);
     text-shadow: none;
 }
