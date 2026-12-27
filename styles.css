@@ -304,6 +304,34 @@ button.mode-card {
     font-size: 23px;
 }
 
+/* Played today: green check on the calendar tile */
+#dailyCard .mode-icon {
+    position: relative;
+}
+
+#dailyCard.done .mode-icon::after {
+    content: "\2713";
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--card);
+    border-radius: 50%;
+    background: #1fa866;
+    font-size: 13px;
+    font-weight: 800;
+    text-shadow: none;
+}
+
+#dailyCard.done .mode-desc {
+    opacity: 1;
+    font-weight: 700;
+}
+
 .mode-icon.blue {
     background: linear-gradient(180deg, #4b9bf0, var(--blue));
     box-shadow: 0 4px 0 var(--blue-deep);

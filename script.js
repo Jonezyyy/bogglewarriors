@@ -1285,12 +1285,46 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // ── Home screen ────────────────────────────────────────────────────────
 
-    // Calendar tile on the Daily card; the daily board rolls over on Helsinki time.
-    const todayParts = { timeZone: "Europe/Helsinki" };
-    document.getElementById("dailyDay").textContent =
-        new Date().toLocaleDateString("en-GB", { ...todayParts, day: "numeric" });
-    document.getElementById("dailyMonth").textContent =
-        new Date().toLocaleDateString("en-GB", { ...todayParts, month: "short" }).slice(0, 3);
+    // Daily card: today's date, and whether this browser has played it.
+    // daily.js writes the localStorage keys; the board rolls over on Helsinki time.
+    const dailyIdleText = document.getElementById("dailyStatus").textContent;
+
+    function readStored(key) {
+        try {
+            return JSON.parse(localStorage.getItem(key));
+        } catch (_) {
+            return null;
+        }
+    }
+
+    function refreshDailyCard() {
+        const now = new Date();
+        const zone = { timeZone: "Europe/Helsinki" };
+        const date = now.toLocaleDateString("sv-SE", zone);
+        document.getElementById("dailyDay").textContent =
+            now.toLocaleDateString("en-GB", { ...zone, day: "numeric" });
+        document.getElementById("dailyMonth").textContent =
+            now.toLocaleDateString("en-GB", { ...zone, month: "short" }).slice(0, 3);
+
+        const result = readStored(`bw_daily_${date}`);
+        const progress = readStored(`bw_daily_progress_${date}`);
+        let status = dailyIdleText;
+        if (result) {
+            const words = result.foundWords?.length ?? 0;
+            status = `Played today \u00b7 ${Number(result.score) || 0} pts, ${words} ${words === 1 ? "word" : "words"}`;
+        } else if (progress?.timeLeft > 0) {
+            status = "In progress \u00b7 tap to resume";
+        }
+        document.getElementById("dailyStatus").textContent = status;
+        document.getElementById("dailyCard").classList.toggle("done", Boolean(result));
+    }
+
+    refreshDailyCard();
+    // Coming back from daily.html may restore this page from cache without reloading it.
+    window.addEventListener("pageshow", refreshDailyCard);
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") refreshDailyCard();
+    });
 
     document.querySelectorAll("[data-game-mode]").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1308,6 +1342,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (game.hasActiveGame && game.foundWords.size > 0 &&
             !confirm("Quit this game? Your words will be lost.")) return;
         game.leaveGame();
+        refreshDailyCard();
         showView("home");
     });
 
