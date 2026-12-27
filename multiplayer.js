@@ -230,7 +230,7 @@
         const tags = [
             player.id === state.hostId && 'Host',
             player.id === state.you && 'You',
-            !player.connected && 'Disconnected',
+            !player.connected && (player.left ? 'Left' : 'Disconnected'),
         ].filter(Boolean).join(' · ');
         return el('span', { class: 'player-name' }, player.name, tags ? el('small', {}, tags) : null);
     }
@@ -501,8 +501,10 @@
     });
 
     $('backBtn').addEventListener('click', () => {
-        const playing = state && state.phase !== 'lobby' && state.phase !== 'final';
-        if (playing && !confirm('Leave the match? You cannot rejoin.')) return;
+        const question = state?.phase === 'final'
+            ? 'Leave the room? You cannot come back to the scoreboard.'
+            : state && state.phase !== 'lobby' ? 'Leave the match? You cannot rejoin.' : null;
+        if (question && !confirm(question)) return;
         if (state) send({ type: 'leave' });
         forgetSession();
         location.href = 'index.html';

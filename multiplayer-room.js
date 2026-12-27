@@ -157,7 +157,10 @@ export class Room {
         const player = this.players.get(id);
         if (!player) return;
         clearTimeout(player.dropTimer);
-        this.players.delete(id);
+        // Once the last round is played, a leaver's scorecard stays for the others.
+        const played = this.phase === 'final' || (this.phase === 'results' && this.round === TOTAL_ROUNDS);
+        if (played) Object.assign(player, { left: true, connected: false, ready: false });
+        else this.players.delete(id);
         this.electHost();
         this.advanceIfReady();
         this.onChange();
@@ -419,7 +422,7 @@ export class Room {
             remainingMs: this.deadline ? Math.max(0, this.deadline - Date.now()) : 0,
             forceInMs: this.forceInMs(),
             players: [...this.players.values()].map(p => ({
-                id: p.id, name: p.name, avatar: p.avatar, connected: p.connected,
+                id: p.id, name: p.name, avatar: p.avatar, connected: p.connected, left: !!p.left,
                 ready: p.ready, total: p.total, longest: p.longest,
             })),
             board: this.phase === 'playing' ? this.board : null,
