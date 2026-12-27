@@ -30,6 +30,7 @@
     let joinFallback = null;  // join to send if a saved seat turns out to be gone
     let retries = 0;
     let deadline = 0;
+    let forceAt = 0;          // when the host may stop waiting on the results screen
     let shownBoard = null;
     let shownPhase = null;
     let flashTimer = null;
@@ -205,6 +206,7 @@
         const phaseChanged = state.phase !== shownPhase;
         shownPhase = state.phase;
         deadline = state.remainingMs ? Date.now() + state.remainingMs : 0;
+        forceAt = Date.now() + state.forceInMs;
 
         const inMatch = state.phase !== 'lobby' && state.phase !== 'final';
         $('roundLabel').classList.toggle('hidden', !inMatch);
@@ -410,7 +412,7 @@
                 .filter(r => r.id !== state.you)
                 .flatMap(r => r.words)
                 .filter(w => w.tagged && w.votes[state.you] === undefined).length;
-            const label = state.round < state.totalRounds ? 'Ready for next round' : 'Ready for the winner';
+            const label = state.round < state.totalRounds ? 'Ready for next round' : 'Show the results';
             $('nextBtn').textContent = me().ready
                 ? 'Waiting for others…'
                 : waiting ? `${label} (${waiting} to vote)` : label;
@@ -435,7 +437,9 @@
     function tick() {
         if (!state) return;
         const seconds = Math.ceil(Math.max(0, deadline - Date.now()) / 1000);
-        const counting = state.phase === 'playing' || state.phase === 'results';
+        const counting = state.phase === 'playing';
+        $('forceBtn').classList.toggle('hidden',
+            !(state.phase === 'results' && state.hostId === state.you && Date.now() >= forceAt));
         $('timer').classList.toggle('hidden', !counting);
         $('timer').textContent = window.GameUtils.formatTimer(seconds);
         $('timer').classList.toggle('warning', counting && seconds <= 10);
@@ -483,6 +487,7 @@
         else send({ type: 'ready', ready: !me().ready });
     });
     $('submitWord').addEventListener('click', submitWord);
+    $('forceBtn').addEventListener('click', () => send({ type: 'force' }));
 
     $('inviteBtn').addEventListener('click', async () => {
         const link = `${location.origin}${location.pathname}?room=${state.code}`;

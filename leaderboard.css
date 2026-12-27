@@ -92,25 +92,6 @@
     opacity: 0.6;
 }
 
-/* Leader gets the same orange treatment as the Daily card on the home screen */
-.lb-row:first-child {
-    background: linear-gradient(180deg, #ffb347, #ff9410);
-    color: white;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-    box-shadow: 0 4px 0 var(--orange-deep);
-}
-
-.lb-row:first-child .lb-rank {
-    background: #fff;
-    color: var(--orange-deep);
-    text-shadow: none;
-}
-
-.lb-row:first-child .lb-words,
-.lb-row:first-child .lb-date {
-    opacity: 1;
-}
-
 .lb-loading, .lb-empty, .lb-error {
     text-align: center;
     padding: 24px;

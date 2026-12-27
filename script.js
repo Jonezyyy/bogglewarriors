@@ -1248,6 +1248,8 @@ document.addEventListener("DOMContentLoaded", () => {
         ["game", "homeBtn", "language-indicator", "timer"].forEach(id => {
             document.getElementById(id).classList.toggle("hidden", isHome);
         });
+        // Zen scores are not ranked, and the home screen has no leaderboard button
+        document.getElementById("leaderboardBtn").classList.toggle("hidden", isHome || currentPlayMode === "zen");
         window.scrollTo(0, 0);
     }
 

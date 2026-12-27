@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
-    Room, isOnBoard, COUNTDOWN_MS, RESULTS_MS, LOBBY_DROP_MS, BONUS_POINTS,
+    Room, isOnBoard, COUNTDOWN_MS, FORCE_AFTER_MS, LOBBY_DROP_MS, BONUS_POINTS,
 } from '../../multiplayer-room.js';
 
 // k o i r
@@ -35,6 +35,7 @@ async function endRound() {
     await vi.advanceTimersByTimeAsync(room.settings.duration * 1000);
 }
 
+const everyoneReady = () => room.connected().forEach(p => room.setReady(p.id, true));
 const total = id => room.players.get(id).total;
 const wordsOf = id => room.results.find(r => r.id === id).words;
 
@@ -177,18 +178,29 @@ describe('rounds', () => {
         expect(total(a)).toBe(1);
     });
 
-    it('moves on after 30 seconds or when everyone is ready', async () => {
+    it('waits for everyone to be ready, however long it takes', async () => {
         const [a, b] = join('a', 'b');
         startRound([a, b]);
         await endRound();
+        vi.advanceTimersByTime(FORCE_AFTER_MS * 10);
+        expect(room.phase).toBe('results');
         room.setReady(a, true);
         expect(room.phase).toBe('results');
         room.setReady(b, true);
         expect(room.round).toBe(2);
-        vi.advanceTimersByTime(COUNTDOWN_MS);
+    });
+
+    it('lets only the host force the match on, and only after a minute', async () => {
+        const [a, b] = join('a', 'b');
+        startRound([a, b]);
         await endRound();
-        vi.advanceTimersByTime(RESULTS_MS);
-        expect(room.round).toBe(3);
+        room.forceContinue(a);
+        expect(room.phase).toBe('results');
+        vi.advanceTimersByTime(FORCE_AFTER_MS);
+        room.forceContinue(b);
+        expect(room.phase).toBe('results');
+        room.forceContinue(a);
+        expect(room.round).toBe(2);
     });
 });
 
@@ -206,7 +218,7 @@ describe('eggplant bonus', () => {
     it('is paid when every other player agrees', () => {
         room.vote(b, a, 'talo', true);
         room.vote(c, a, 'talo', true);
-        vi.advanceTimersByTime(RESULTS_MS);
+        everyoneReady();
         expect(total(a)).toBe(1 + BONUS_POINTS);
         // Still visible during the next countdown
         expect(wordsOf(a)[0].awarded).toBe(true);
@@ -217,14 +229,14 @@ describe('eggplant bonus', () => {
         ['one player does not vote', () => { room.vote(b, a, 'talo', true); }],
     ])('is not paid when %s', (_, votes) => {
         votes();
-        vi.advanceTimersByTime(RESULTS_MS);
+        everyoneReady();
         expect(total(a)).toBe(1);
     });
 
     it('ignores players who have disconnected', () => {
         room.vote(b, a, 'talo', true);
         room.disconnect(c);
-        vi.advanceTimersByTime(RESULTS_MS);
+        everyoneReady();
         expect(total(a)).toBe(1 + BONUS_POINTS);
     });
 
@@ -250,7 +262,7 @@ describe('match end', () => {
             else vi.advanceTimersByTime(COUNTDOWN_MS);
             for (const [id, word] of wordsPerRound[round] ?? []) await room.submit(id, word);
             await endRound();
-            vi.advanceTimersByTime(RESULTS_MS);
+            everyoneReady();
         }
     }
 

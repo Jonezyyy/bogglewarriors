@@ -69,7 +69,6 @@ body {
         background-image: var(--surface);
     }
 
-    .lb-row:first-child,
     .nickname-actions button:not(:disabled) {
         filter: brightness(0.92);
     }
@@ -595,6 +594,15 @@ button.mode-card {
 
 .tile.selected {
     background-color: #d96a00;
+}
+
+/* In the dark theme a darker orange is too close to the rest: use gold */
+@media (prefers-color-scheme: dark) {
+    .tile.selected {
+        background-color: var(--gold);
+        color: #3a2400;
+        text-shadow: none;
+    }
 }
 
 /* ─── Animations ────────────────────────────────────────────────────────── */
