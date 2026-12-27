@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'fs';
 
 const root = new URL('../../', import.meta.url);
+const SITE = 'https://bogglewarriors.vercel.app';
 const read = file => readFileSync(new URL(file, root), 'utf8');
 const vercel = JSON.parse(read('vercel.json'));
 const copied = vercel.buildCommand.split('cp -r ')[1].split(' ');
@@ -11,7 +12,7 @@ const published = file => copied.includes(file)
 
 describe('crawling the static site', () => {
     it('answers unknown addresses with a 404, not the home page', () => {
-        expect(vercel.rewrites.map(r => r.source)).toEqual(['/daily', '/daily/:date']);
+        expect(vercel.rewrites.map(r => r.source)).toEqual(['/daily', '/daily/:date(\\d{4}-\\d{2}-\\d{2})']);
         expect(vercel.rewrites.every(r => r.destination === '/daily.html')).toBe(true);
         expect(existsSync(new URL('404.html', root))).toBe(true);
     });
@@ -22,14 +23,13 @@ describe('crawling the static site', () => {
 
     it('publishes robots.txt and a sitemap of the home and Daily pages', () => {
         expect(published('robots.txt') && published('sitemap.xml')).toBe(true);
-        expect(read('robots.txt')).toContain('Sitemap: https://bogglewarriors.vercel.app/sitemap.xml');
+        expect(read('robots.txt')).toContain(`Sitemap: ${SITE}/sitemap.xml`);
         const urls = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
-        expect(urls).toEqual(['https://bogglewarriors.vercel.app/', 'https://bogglewarriors.vercel.app/daily']);
+        expect(urls).toEqual([`${SITE}/`, `${SITE}/daily`]);
     });
 });
 
 describe('search snippets and share previews', () => {
-    const SITE = 'https://bogglewarriors.vercel.app';
     const PAGES = [
         ['index.html', '/', 'Boggle Warriors – ilmainen sanapeli suomeksi'],
         ['daily.html', '/daily', 'Päivän sanapeli – Boggle Warriors'],
@@ -50,14 +50,14 @@ describe('search snippets and share previews', () => {
     });
 
     // Width and height sit at bytes 16–23 of a PNG
-    const size = file => {
+    const pngDimensions = file => {
         const png = readFileSync(new URL(file, root));
         return [png.readUInt32BE(16), png.readUInt32BE(20)];
     };
 
     it('ships the preview image and icons at the sizes they are declared as', () => {
-        expect(size('images/share.png')).toEqual([1200, 630]);
-        expect(size('images/apple-touch-icon.png')).toEqual([180, 180]);
+        expect(pngDimensions('images/share.png')).toEqual([1200, 630]);
+        expect(pngDimensions('images/apple-touch-icon.png')).toEqual([180, 180]);
         expect(published('images/share.png') && published('favicon.ico')).toBe(true);
         expect(existsSync(new URL('favicon.ico', root))).toBe(true);
         for (const [page] of PAGES) {
