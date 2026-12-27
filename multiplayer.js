@@ -27,6 +27,7 @@
     let state = null;
     let session = null;      // { code, token }
     let pendingMessage = null;
+    let joinFallback = null;  // join to send if a saved seat turns out to be gone
     let retries = 0;
     let deadline = 0;
     let shownBoard = null;
@@ -93,6 +94,16 @@
         localStorage.removeItem(SESSION_KEY);
     }
 
+    /** Lets the server recognise this browser, so that a removal by the host sticks. */
+    function clientId() {
+        let id = localStorage.getItem('bw_mp_client');
+        if (!id) {
+            id = [...crypto.getRandomValues(new Uint32Array(4))].map(n => n.toString(36)).join('');
+            localStorage.setItem('bw_mp_client', id);
+        }
+        return id;
+    }
+
     function send(message) {
         if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
     }
@@ -136,6 +147,12 @@
             case 'reaction': showReaction(message.from, message.emoji); break;
             case 'error': notice(message.message); break;
             case 'gone':
+                if (joinFallback) {
+                    session = null;
+                    send(joinFallback);
+                    joinFallback = null;
+                    break;
+                }
                 // A seat borrowed from localStorage belongs to another tab: leave it saved.
                 if (session?.passive) session = null;
                 else forgetSession();
@@ -163,10 +180,15 @@
             return;
         }
         localStorage.setItem('bw_nickname', name);
-        forgetSession();
-        pendingMessage = { ...message, name, avatar };
+        // The saved seat is only replaced once the server lets us in somewhere.
+        const join = { ...message, name, avatar, client: clientId() };
+        const saved = loadSession();
+        const rejoining = join.type === 'join' && saved?.code === join.code;
+        session = rejoining ? { code: saved.code, token: saved.token } : null;
+        joinFallback = rejoining ? join : null;
+        pendingMessage = rejoining ? null : join;
         if (socket?.readyState === WebSocket.OPEN) {
-            send(pendingMessage);
+            send(rejoining ? { type: 'resume', ...session } : join);
             pendingMessage = null;
         } else {
             connect();
@@ -179,6 +201,7 @@
 
     function render(next) {
         state = next;
+        joinFallback = null;
         const phaseChanged = state.phase !== shownPhase;
         shownPhase = state.phase;
         deadline = state.remainingMs ? Date.now() + state.remainingMs : 0;

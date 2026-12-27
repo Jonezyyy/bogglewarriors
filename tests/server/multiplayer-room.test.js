@@ -93,6 +93,29 @@ describe('lobby', () => {
         expect(room.players.has(a)).toBe(false);
     });
 
+    it('keeps a removed player out', () => {
+        const [host] = join('a');
+        const { player } = room.join('b', 0, 'browser-b');
+        room.kick(host, player.id);
+        expect(room.join('b again', 0, 'browser-b').error).toBe('The host removed you from that room');
+        expect(room.join('c', 0, 'browser-c').player).toBeDefined();
+    });
+
+    it('gives the host role back after a short dropout', () => {
+        const [a, b] = join('a', 'b');
+        room.disconnect(a);
+        expect(room.hostId).toBe(b);
+        room.reconnect(a);
+        expect(room.hostId).toBe(a);
+    });
+
+    it('lets a newcomer host while a lone host is away', () => {
+        const [a] = join('a');
+        room.disconnect(a);
+        const [b] = join('b');
+        expect(room.hostId).toBe(b);
+    });
+
     it('is closed to newcomers once the match starts', () => {
         startRound(join('a', 'b'));
         expect(room.join('c', 0).error).toBe('That match has already started');

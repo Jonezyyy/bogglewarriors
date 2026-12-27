@@ -56,6 +56,8 @@ export class Room {
         this.roll = roll;
         this.players = new Map(); // id -> player, in join order
         this.hostId = null;
+        this.ownerId = null; // the rightful host, who gets the role back after a dropout
+        this.banned = new Set(); // client ids the host has removed
         this.settings = { lang: 'fi', duration: 120 };
         this.nextId = 1;
         this.timer = null;
@@ -99,14 +101,16 @@ export class Room {
 
     // ── Membership ─────────────────────────────────────────────────────────
 
-    join(name, avatar) {
+    join(name, avatar, clientId = null) {
         const clean = cleanName(name);
         if (!clean) return { error: 'Choose a nickname' };
+        if (clientId && this.banned.has(clientId)) return { error: 'The host removed you from that room' };
         if (this.phase !== 'lobby') return { error: 'That match has already started' };
         if (this.players.size >= MAX_PLAYERS) return { error: 'That room is full' };
 
         const player = {
             id: this.nextId++,
+            clientId,
             name: clean,
             avatar: Number.isInteger(avatar) && avatar >= 0 && avatar < AVATAR_COUNT ? avatar : 0,
             connected: true,
@@ -118,7 +122,7 @@ export class Room {
             dropTimer: null,
         };
         this.players.set(player.id, player);
-        if (this.hostId === null) this.hostId = player.id;
+        this.electHost();
         this.onChange();
         return { player };
     }
@@ -128,7 +132,7 @@ export class Room {
         if (!player) return;
         player.connected = false;
         player.ready = false;
-        if (this.hostId === id) this.passHost();
+        this.electHost();
         // In the lobby a vanished player only holds a seat for a short while.
         if (this.phase === 'lobby') {
             player.dropTimer = setTimeout(() => this.remove(id), LOBBY_DROP_MS);
@@ -142,7 +146,7 @@ export class Room {
         if (!player) return false;
         clearTimeout(player.dropTimer);
         player.connected = true;
-        if (!this.players.get(this.hostId)?.connected) this.hostId = id;
+        this.electHost();
         this.onChange();
         return true;
     }
@@ -152,14 +156,22 @@ export class Room {
         if (!player) return;
         clearTimeout(player.dropTimer);
         this.players.delete(id);
-        if (this.hostId === id) this.passHost();
+        this.electHost();
         this.advanceIfReady();
         this.onChange();
     }
 
-    passHost() {
-        const next = this.connected()[0] ?? this.players.values().next().value;
-        this.hostId = next ? next.id : null;
+    /**
+     * The owner hosts whenever connected; otherwise someone present stands in.
+     * Ownership only moves on once the owner has lost their seat.
+     */
+    electHost() {
+        const present = this.connected()[0];
+        if (!this.players.has(this.ownerId)) {
+            this.ownerId = (present ?? this.players.values().next().value)?.id ?? null;
+        }
+        if (this.players.get(this.ownerId)?.connected) this.hostId = this.ownerId;
+        else if (!this.players.get(this.hostId)?.connected) this.hostId = present?.id ?? this.ownerId;
     }
 
     // ── Lobby and ready-up ─────────────────────────────────────────────────
@@ -174,7 +186,9 @@ export class Room {
 
     kick(id, targetId) {
         if (id !== this.hostId || id === targetId || this.phase !== 'lobby') return false;
-        if (!this.players.has(targetId)) return false;
+        const target = this.players.get(targetId);
+        if (!target) return false;
+        if (target.clientId) this.banned.add(target.clientId);
         this.remove(targetId);
         return true;
     }
@@ -352,7 +366,7 @@ export class Room {
         for (const p of [...this.players.values()]) {
             if (!p.connected) this.players.delete(p.id);
         }
-        if (!this.players.has(this.hostId)) this.passHost();
+        this.electHost();
         this.resetMatch();
         this.onChange();
     }

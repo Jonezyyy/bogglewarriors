@@ -64,7 +64,8 @@ export function attachMultiplayer(server, { isWord, singularByPlural, emptyRoomM
     }
 
     function enter(ws, entry, message) {
-        const result = entry.room.join(message.name, message.avatar);
+        const clientId = typeof message.client === 'string' ? message.client.slice(0, 64) : null;
+        const result = entry.room.join(message.name, message.avatar, clientId);
         if (result.error) return send(ws, { type: 'error', message: result.error });
         const token = randomUUID();
         entry.tokens.set(token, result.player.id);
