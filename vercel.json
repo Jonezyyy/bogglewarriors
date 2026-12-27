@@ -1,6 +1,9 @@
 {
   "installCommand": "echo skip",
-  "buildCommand": "mkdir -p public && cp -r *.html *.css images sounds avatars.js board-input.js daily.js dice-sets.browser.js game-utils.browser.js multiplayer.js script.js public/",
+  "buildCommand": "mkdir -p public && cp -r *.html *.css images sounds avatars.js board-input.js daily.js dice-sets.browser.js game-utils.browser.js multiplayer.js script.js robots.txt sitemap.xml favicon.ico public/",
   "outputDirectory": "public",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/daily", "destination": "/daily.html" },
+    { "source": "/daily/:date(\\d{4}-\\d{2}-\\d{2})", "destination": "/daily.html" }
+  ]
 }
