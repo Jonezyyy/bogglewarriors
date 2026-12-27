@@ -106,6 +106,7 @@ export function attachMultiplayer(server, { isWord, singularByPlural, emptyRoomM
         switch (message.type) {
             case 'configure': return room.configure(playerId, message);
             case 'ready': return room.setReady(playerId, message.ready);
+            case 'force': return room.forceContinue(playerId);
             case 'word': return send(ws, { type: 'word', ...await room.submit(playerId, message.word) });
             case 'tag': return room.tag(playerId, message.word, message.tagged);
             case 'vote': return room.vote(playerId, message.owner, message.word, message.agree);

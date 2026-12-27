@@ -12,7 +12,7 @@ export const MAX_PLAYERS = 8;
 export const MIN_PLAYERS = 2;
 export const TOTAL_ROUNDS = 3;
 export const COUNTDOWN_MS = 3000;
-export const RESULTS_MS = 30000;
+export const FORCE_AFTER_MS = 60000; // then the host may stop waiting
 export const LOBBY_DROP_MS = 30000;
 export const BONUS_POINTS = 3;
 export const REACTION_COOLDOWN_MS = 1500;
@@ -71,6 +71,7 @@ export class Room {
         this.round = 0;
         this.board = null;
         this.results = null;
+        this.resultsAt = 0;
         this.history = []; // the results of every finished round, bonuses included
         this.winners = [];
         this.pending = new Set();
@@ -297,8 +298,9 @@ export class Room {
             return { id: p.id, points, bonus: 0, words };
         });
 
+        // No countdown: the match moves on when everyone is ready.
         this.phase = 'results';
-        this.schedule(RESULTS_MS, () => this.closeResults());
+        this.resultsAt = Date.now();
         this.onChange();
     }
 
@@ -342,6 +344,16 @@ export class Room {
                 owner.total += BONUS_POINTS;
             }
         }
+    }
+
+    /** How long until the host may stop waiting for the others. */
+    forceInMs() {
+        return this.phase === 'results' ? Math.max(0, this.resultsAt + FORCE_AFTER_MS - Date.now()) : 0;
+    }
+
+    forceContinue(id) {
+        if (id !== this.hostId || this.phase !== 'results' || this.forceInMs() > 0) return;
+        this.closeResults();
     }
 
     closeResults() {
@@ -401,6 +413,7 @@ export class Room {
             round: this.round,
             totalRounds: TOTAL_ROUNDS,
             remainingMs: this.deadline ? Math.max(0, this.deadline - Date.now()) : 0,
+            forceInMs: this.forceInMs(),
             players: [...this.players.values()].map(p => ({
                 id: p.id, name: p.name, avatar: p.avatar, connected: p.connected,
                 ready: p.ready, total: p.total, longest: p.longest,
