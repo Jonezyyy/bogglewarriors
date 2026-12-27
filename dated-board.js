@@ -56,7 +56,8 @@ export function createDatedBoards({ scoresDb, sanakirjaCache, table, diceSet, se
 
     /** Valid when the string is YYYY-MM-DD and parses as a date. */
     function isValidDate(str) {
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
+        // Query strings can carry objects and arrays; coercing one can throw.
+        if (typeof str !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
         const d = new Date(str + 'T00:00:00');
         return !isNaN(d.getTime());
     }

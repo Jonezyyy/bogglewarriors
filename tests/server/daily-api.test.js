@@ -306,3 +306,12 @@ describe('GET /daily/result', () => {
         expect(res.status).toBe(400);
     });
 });
+
+describe('date query that is not a string', () => {
+    // ?date[toString]=x parses to an object that throws when coerced; in an
+    // async handler that rejection takes the whole server down.
+    it.each(['board', 'leaderboard', 'result'])('GET /daily/%s answers 400', async route => {
+        const res = await request(app).get(`/daily/${route}?date[toString]=x&uuid=u`);
+        expect(res.status).toBe(400);
+    });
+});
