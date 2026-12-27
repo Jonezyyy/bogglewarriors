@@ -63,6 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
             this.boardStatsError = null;
             this.hasActiveGame = false;
             this.isRevealed = false;
+            this.session = 0; // bumped on reset so stale async work is dropped
             this.revealBtn = document.getElementById("revealBtn");
 
             // Initialize
@@ -109,7 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                     event.target.closest("#submitWord") ||
                                     event.target.closest("#endRunBtn") ||
                                     event.target.closest("#leaderboardBtn") ||
-                                    event.target.closest("#hamburgerBtn") ||
+                                    event.target.closest("#homeBtn") ||
                                     event.target.closest(".modal-overlay") ||
                                     event.target.closest(".drawer-overlay");
             if (!isClickInsideBoard && !isClickOnButton) {
@@ -145,7 +146,19 @@ document.addEventListener("DOMContentLoaded", () => {
             this.startCountdown();
         }
 
+        // Abandon the current game without saving a score.
+        leaveGame() {
+            this.clearIntervals();
+            this.resetBackground();
+            this.boardElement.querySelectorAll(".tile").forEach(t => {
+                t.classList.remove("shuffle-shake");
+                t.style.animationDelay = "";
+            });
+            this.resetGameState();
+        }
+
         resetGameState() {
+            this.session++;
             this.timeLeft = 90;
             this.isPaused = false;
             this.isGameOver = false;
@@ -214,7 +227,9 @@ document.addEventListener("DOMContentLoaded", () => {
             });
             this.shuffleInterval = setInterval(() => this.shuffleBoard(), 300);
             this.updateModeUI();
+            const session = this.session;
             await new Promise(resolve => setTimeout(resolve, 2000));
+            if (session !== this.session) return;
             this.boardElement.querySelectorAll(".tile").forEach(t => {
                 t.classList.remove("shuffle-shake");
                 t.style.animationDelay = "";
@@ -235,6 +250,7 @@ document.addEventListener("DOMContentLoaded", () => {
             this.boardStatsError = null;
             if (currentPlayMode === "zen") this.updateSidebar();
 
+            const session = this.session;
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 15000);
             try {
@@ -250,6 +266,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
                 const data = await response.json();
+                if (session !== this.session) return;
                 this.validBoardWords = new Set(data.words.map(entry => entry.word));
                 this.validBoardWordsMetadata = new Map(data.words.map(entry => [
                     entry.word,
@@ -260,14 +277,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 this.boardStatsLoaded = true;
             } catch (error) {
                 console.error("Error analyzing board:", error);
+                if (session !== this.session) return;
                 this.boardStatsError = error.name === "AbortError"
                     ? "Timed out — tap to retry"
                     : "Unavailable — tap to retry";
             } finally {
                 clearTimeout(timeoutId);
-                if (currentPlayMode === "zen") this.updateSidebar();
-                this.updateRevealBtn();
-                this.updateBoardStatsRetry();
+                if (session === this.session) {
+                    if (currentPlayMode === "zen") this.updateSidebar();
+                    this.updateRevealBtn();
+                    this.updateBoardStatsRetry();
+                }
             }
         }
 
@@ -632,7 +652,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (word.length < 3) {
                 this.animateInvalidWord();
-                this.showMessage("Too short — at least 3 letters", "#ff9900", 2000);
+                this.showMessage("Too short — min 3 letters", "#ff9900", 2000);
                 this.incorrectAnswerSound.play().catch(() => {});
                 setTimeout(() => {
                     this.resetSelectedTiles();
@@ -658,7 +678,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             this.showMessage("Validating...", "#aaaaaa");
 
+            const session = this.session;
             const result = await this.validateWord(word);
+            if (session !== this.session) return;
 
             if (this.isGameOver) {
                 this.isSubmitting = false;
@@ -1010,7 +1032,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         _centerOf(tile) {
             const r = tile.getBoundingClientRect();
-            const b = this._boardRect;
+            const b = this.boardElement.getBoundingClientRect();
             return { x: r.left - b.left + r.width * 0.5, y: r.top - b.top + r.height * 0.5 };
         }
 
@@ -1164,8 +1186,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let currentLbType = "daily";
     let currentLanguage = "fi";
+    let lbLanguage = "fi";
     let currentPlayMode = "timed";
-    let currentVisualMode = "solo";
     let currentDict = "sanakirja";
     let groupMode = false;
 
@@ -1184,7 +1206,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const list = document.getElementById("leaderboardList");
         list.innerHTML = `<li class="lb-loading">Loading...</li>`;
         try {
-            const res = await fetch(`${API}/leaderboard?type=${type}&lang=${currentLanguage}&mode=timed`);
+            const res = await fetch(`${API}/leaderboard?type=${type}&lang=${lbLanguage}&mode=timed`);
             if (!res.ok) throw new Error("Server error");
             const rows = await res.json();
             if (rows.length === 0) {
@@ -1210,40 +1232,28 @@ document.addEventListener("DOMContentLoaded", () => {
         return str.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     }
 
-    function syncGameModeButtons() {
-        document.querySelectorAll("[data-game-mode]").forEach(btn => {
-            const gameMode = btn.dataset.gameMode;
-            const isActive = (gameMode === "zen" && currentPlayMode === "zen") ||
-                            (gameMode === "solo" && currentPlayMode === "timed" && currentVisualMode === "solo") ||
-                            (gameMode === "group" && currentPlayMode === "timed" && currentVisualMode === "group");
+    function setLeaderboardLanguage(lang) {
+        lbLanguage = lang;
+        document.querySelectorAll(".lb-lang").forEach(btn => {
+            const isActive = btn.dataset.lbLang === lang;
             btn.classList.toggle("active", isActive);
+            btn.setAttribute("aria-pressed", String(isActive));
         });
     }
 
-    function syncLanguageButtons() {
-        document.querySelectorAll("[data-lang]").forEach(btn => {
-            btn.classList.toggle("active", btn.dataset.lang === currentLanguage);
+    function showView(view) {
+        const isHome = view === "home";
+        document.body.classList.toggle("view-home", isHome);
+        document.getElementById("home").classList.toggle("hidden", !isHome);
+        ["game", "homeBtn", "language-indicator", "timer"].forEach(id => {
+            document.getElementById(id).classList.toggle("hidden", isHome);
         });
-    }
-
-
-
-    function updateUnlimitedAvailability() {
-        const zenButton = document.getElementById("zenModeBtn");
-        const playModeHint = document.getElementById("playModeHint");
-        const zenAvailable = currentLanguage === "fi";
-
-        zenButton.disabled = !zenAvailable;
-        playModeHint.classList.toggle("hidden", zenAvailable);
-
-        if (!zenAvailable && currentPlayMode === "zen") {
-            currentPlayMode = "timed";
-            syncPlayModeButtons();
-        }
+        window.scrollTo(0, 0);
     }
 
     document.getElementById("leaderboardBtn").addEventListener("click", (e) => {
         e.stopPropagation();
+        setLeaderboardLanguage(currentLanguage);
         openOverlay("leaderboardOverlay");
         fetchLeaderboard(currentLbType);
     });
@@ -1266,64 +1276,74 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-    // ── Settings ───────────────────────────────────────────────────────────
-
-    document.getElementById("hamburgerBtn").addEventListener("click", (e) => {
-        e.stopPropagation();
-        openOverlay("settingsOverlay");
-    });
-    document.getElementById("settingsClose").addEventListener("click", () => {
-        closeOverlay("settingsOverlay");
-    });
-    document.getElementById("settingsOverlay").addEventListener("click", (e) => {
-        if (e.target === e.currentTarget) closeOverlay("settingsOverlay");
-    });
-
-    document.querySelectorAll(".settings-option").forEach(btn => {
+    document.querySelectorAll(".lb-lang").forEach(btn => {
         btn.addEventListener("click", () => {
-            if (btn.dataset.lang) {
-                currentLanguage = btn.dataset.lang;
-                document.getElementById("language-indicator").textContent = currentLanguage.toUpperCase();
-                syncLanguageButtons();
-                updateUnlimitedAvailability();
-
-                if (game.hasActiveGame) {
-                    closeOverlay("settingsOverlay");
-                    game.startNewGame();
-                    return;
-                }
-
-                game.updateModeUI();
-                game.updateSidebar();
-                return;
-            }
-
-            if (btn.dataset.gameMode) {
-                const gameMode = btn.dataset.gameMode;
-                if (gameMode === "zen") {
-                    currentPlayMode = "zen";
-                } else if (gameMode === "solo") {
-                    currentPlayMode = "timed";
-                    currentVisualMode = "solo";
-                } else if (gameMode === "group") {
-                    currentPlayMode = "timed";
-                    currentVisualMode = "group";
-                }
-                groupMode = currentVisualMode === "group";
-                syncGameModeButtons();
-
-                if (game.hasActiveGame) {
-                    closeOverlay("settingsOverlay");
-                    game.startNewGame();
-                    return;
-                }
-
-                game.updateModeUI();
-                game.updateSidebar();
-                return;
-            }
-
+            setLeaderboardLanguage(btn.dataset.lbLang);
+            fetchLeaderboard(currentLbType);
         });
+    });
+
+    // ── Home screen ────────────────────────────────────────────────────────
+
+    // Daily card: today's date, and whether this browser has played it.
+    // daily.js writes the localStorage keys; the board rolls over on Helsinki time.
+    const dailyIdleText = document.getElementById("dailyStatus").textContent;
+
+    function readStored(key) {
+        try {
+            return JSON.parse(localStorage.getItem(key));
+        } catch (_) {
+            return null;
+        }
+    }
+
+    function refreshDailyCard() {
+        const now = new Date();
+        const zone = { timeZone: "Europe/Helsinki" };
+        const date = now.toLocaleDateString("sv-SE", zone);
+        document.getElementById("dailyDay").textContent =
+            now.toLocaleDateString("en-GB", { ...zone, day: "numeric" });
+        document.getElementById("dailyMonth").textContent =
+            now.toLocaleDateString("en-GB", { ...zone, month: "short" }).slice(0, 3);
+
+        const result = readStored(`bw_daily_${date}`);
+        const progress = readStored(`bw_daily_progress_${date}`);
+        let status = dailyIdleText;
+        if (result) {
+            const words = result.foundWords?.length ?? 0;
+            status = `Played today \u00b7 ${Number(result.score) || 0} pts, ${words} ${words === 1 ? "word" : "words"}`;
+        } else if (progress?.timeLeft > 0) {
+            status = "In progress \u00b7 tap to resume";
+        }
+        document.getElementById("dailyStatus").textContent = status;
+        document.getElementById("dailyCard").classList.toggle("done", Boolean(result));
+    }
+
+    refreshDailyCard();
+    // Coming back from daily.html may restore this page from cache without reloading it.
+    window.addEventListener("pageshow", refreshDailyCard);
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") refreshDailyCard();
+    });
+
+    document.querySelectorAll("[data-game-mode]").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const isZen = btn.dataset.gameMode === "zen";
+            currentPlayMode = isZen ? "zen" : "timed";
+            currentLanguage = btn.dataset.lang;
+            groupMode = !isZen && document.getElementById("groupToggle").checked;
+            document.getElementById("language-indicator").textContent = currentLanguage.toUpperCase();
+            showView("game");
+            game.startNewGame();
+        });
+    });
+
+    document.getElementById("homeBtn").addEventListener("click", () => {
+        if (game.hasActiveGame && game.foundWords.size > 0 &&
+            !confirm("Quit this game? Your words will be lost.")) return;
+        game.leaveGame();
+        refreshDailyCard();
+        showView("home");
     });
 
     // ── Nickname / score submit ────────────────────────────────────────────
@@ -1395,7 +1415,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const game = new BoggleGame();
 
-    syncGameModeButtons();
-    syncLanguageButtons();
-    updateUnlimitedAvailability();
 });

@@ -177,7 +177,7 @@ async function submitWord() {
     const word = boardInput.word();
     boardInput.clear();
 
-    if (word.length < 3) { flash('Too short — at least 3 letters', '#ff9900', 2000); return; }
+    if (word.length < 3) { flash('Too short — min 3 letters', '#ff9900', 2000); return; }
     if (foundWords.has(word)) { flash('Word already found!', '#ff9900', 2000); return; }
 
     // Validate via server
