@@ -259,6 +259,10 @@ export class Room {
         if (this.round !== round || player.words !== words) return reject('closed');
         if (!exists) return reject('unknown');
         if (words.includes(word)) return reject('duplicate');
+        // As in the solo game: no singular once its plural is in.
+        if (this.settings.lang === 'fi' && words.some(w => this.singularByPlural.get(w) === word)) {
+            return reject('plural');
+        }
         words.push(word);
         this.onChange();
         return { word, ok: true };

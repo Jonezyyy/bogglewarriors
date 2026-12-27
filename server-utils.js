@@ -202,7 +202,11 @@ export function annotateWords(words, ownerCounts, singularByPlural) {
     for (const w of words) {
         const norm = normalizeWordForDedup(w, singularByPlural);
         const score = calculateWordScore(w);
-        if (!best.has(norm) || score > best.get(norm).score) best.set(norm, { word: w, score });
+        // "hai" and "hait" are both worth 1: on equal points the plural wins.
+        const current = best.get(norm);
+        if (!current || score > current.score || (score === current.score && w !== norm)) {
+            best.set(norm, { word: w, score });
+        }
     }
     return words.map(w => {
         const normalized = normalizeWordForDedup(w, singularByPlural);

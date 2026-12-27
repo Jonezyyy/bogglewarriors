@@ -15,6 +15,7 @@
     const WORD_ERRORS = {
         short: 'Too short — min 3 letters',
         duplicate: 'Word already found!',
+        plural: 'Plural already found!',
         unknown: 'Not a word',
         unavailable: 'Could not check, try again',
         closed: 'Time is up',
