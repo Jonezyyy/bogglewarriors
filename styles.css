@@ -643,7 +643,7 @@ li.missed {
     z-index: 1000;
     align-items: center;
     justify-content: center;
-    background: rgba(3, 30, 36, 0.65);
+    background: rgba(3, 30, 36, 0.55);
 }
 
 .modal-overlay.active {
@@ -655,32 +655,45 @@ li.missed {
     box-sizing: border-box;
     width: 90%;
     max-width: 360px;
+    max-height: 92vh;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 12px;
-    padding: 28px 24px 22px;
-    border-radius: 20px;
-    background: var(--night);
+    padding: 24px 20px 22px;
+    border-radius: 24px;
+    background: linear-gradient(165deg, #00c9a7, var(--teal) 55%, #049fbc);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.3);
     text-align: center;
 }
 
 .modal h2 {
     margin: 0;
-    font-size: 22px;
+    padding: 0 36px;
+    font-size: 24px;
+    font-weight: 800;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .modal p {
     margin: 0;
     font-size: 14px;
-    opacity: 0.85;
+    font-weight: 600;
 }
 
 .modal-close {
     position: absolute;
-    top: 12px;
+    top: 14px;
     right: 14px;
-    font-size: 20px;
-    opacity: 0.6;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: var(--panel);
+    font-size: 15px;
+}
+
+.modal-close:hover {
+    background: rgba(4, 58, 66, 0.48);
 }
 
 #nicknameInput {
@@ -689,44 +702,68 @@ li.missed {
     padding: 12px 14px;
     font: inherit;
     font-size: 17px;
-    color: white;
-    border-radius: 12px;
-    border: 2px solid var(--line);
-    background: rgba(255, 255, 255, 0.08);
+    font-weight: 700;
+    text-align: center;
+    color: var(--ink);
+    border-radius: 14px;
+    border: 3px solid white;
+    background: white;
+    box-shadow: 0 4px 0 rgba(4, 58, 66, 0.3);
+}
+
+#nicknameInput::placeholder {
+    color: var(--ink);
+    opacity: 0.45;
 }
 
 #nicknameInput:focus {
     outline: none;
-    border-color: var(--gold);
+    border-color: var(--orange);
 }
 
 #nicknameError {
     min-height: 1em;
     font-size: 13px;
-    color: #ff9a9a;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    color: #ffe3e3;
 }
 
 .nickname-actions {
     display: flex;
 }
 
+/* Same orange as the Daily card on the home screen */
 .nickname-actions button {
     flex: 1;
-    height: 50px;
-    border-radius: 12px;
-    font-size: 17px;
-    background: var(--blue);
+    height: 52px;
+    border-radius: var(--radius);
+    font-size: 18px;
+    font-weight: 800;
+    background: linear-gradient(180deg, #ffb347, #ff9410);
+    box-shadow: 0 5px 0 var(--orange-deep);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.nickname-actions button:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 var(--orange-deep);
 }
 
 .nickname-actions button:disabled {
-    opacity: 0.4;
+    background: var(--panel);
+    box-shadow: none;
+    opacity: 0.8;
 }
 
 .welcome-name-row {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
+    padding: 6px;
+    border-radius: var(--radius);
+    background: var(--panel);
     font-size: 21px;
     font-weight: 800;
 }
