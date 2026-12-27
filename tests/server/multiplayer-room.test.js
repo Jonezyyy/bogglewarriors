@@ -262,6 +262,16 @@ describe('match end', () => {
         expect(room.winners).toEqual([a]);
     });
 
+    it('keeps every round for the end screen and clears them on play again', async () => {
+        const [a, b] = join('a', 'b');
+        await playMatch([a, b], [[[a, 'talo']], [[b, 'son']], [[a, 'ota']]]);
+        const { history } = room.snapshot(a);
+        expect(history.map(results => results.find(r => r.id === a).words.map(w => w.word)))
+            .toEqual([['talo'], [], ['ota']]);
+        room.playAgain(a);
+        expect(room.snapshot(a).history).toEqual([]);
+    });
+
     it('breaks a tie with the longest scoring word, else shares the win', async () => {
         const [a, b] = join('a', 'b');
         // koira is worth 2; son and ota are worth 1 each

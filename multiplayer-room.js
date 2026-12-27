@@ -71,6 +71,7 @@ export class Room {
         this.round = 0;
         this.board = null;
         this.results = null;
+        this.history = []; // the results of every finished round, bonuses included
         this.winners = [];
         this.pending = new Set();
         for (const p of this.players.values()) {
@@ -347,6 +348,7 @@ export class Room {
         if (this.phase !== 'results') return;
         this.clearTimer();
         this.awardBonuses();
+        this.history.push(this.results);
         if (this.round < TOTAL_ROUNDS) this.startCountdown();
         else this.finish();
         this.onChange();
@@ -385,6 +387,10 @@ export class Room {
     /** What one player is allowed to see. */
     snapshot(id) {
         const showResults = !!this.results && this.phase !== 'playing';
+        const plain = results => results.map(r => ({
+            ...r,
+            words: r.words.map(w => ({ ...w, votes: Object.fromEntries(w.votes) })),
+        }));
         return {
             type: 'state',
             you: id,
@@ -401,10 +407,8 @@ export class Room {
             })),
             board: this.phase === 'playing' ? this.board : null,
             myWords: this.phase === 'playing' ? [...(this.players.get(id)?.words ?? [])] : [],
-            results: showResults ? this.results.map(r => ({
-                ...r,
-                words: r.words.map(w => ({ ...w, votes: Object.fromEntries(w.votes) })),
-            })) : null,
+            results: showResults ? plain(this.results) : null,
+            history: this.phase === 'final' ? this.history.map(plain) : [],
             winners: this.phase === 'final' ? this.winners : [],
         };
     }
