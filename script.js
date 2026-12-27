@@ -1285,6 +1285,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // ── Home screen ────────────────────────────────────────────────────────
 
+    // Calendar tile on the Daily card; the daily board rolls over on Helsinki time.
+    const todayParts = { timeZone: "Europe/Helsinki" };
+    document.getElementById("dailyDay").textContent =
+        new Date().toLocaleDateString("en-GB", { ...todayParts, day: "numeric" });
+    document.getElementById("dailyMonth").textContent =
+        new Date().toLocaleDateString("en-GB", { ...todayParts, month: "short" }).slice(0, 3);
+
     document.querySelectorAll("[data-game-mode]").forEach(btn => {
         btn.addEventListener("click", () => {
             const isZen = btn.dataset.gameMode === "zen";
