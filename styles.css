@@ -69,7 +69,6 @@ body {
         background-image: var(--surface);
     }
 
-    .mode-card.featured,
     .lb-row:first-child,
     .nickname-actions button:not(:disabled) {
         filter: brightness(0.92);
@@ -244,72 +243,128 @@ button:disabled {
     font-weight: 800;
 }
 
-.mode-card span {
+.mode-desc {
     display: block;
     font-size: 14px;
     font-weight: 500;
     opacity: 0.75;
 }
 
-.mode-card:hover {
+.mode-card.link {
+    position: relative;
+    padding-right: 44px;
+    cursor: pointer;
+}
+
+/* Chevron marks the cards that start something when tapped */
+.mode-card.link::after {
+    content: "";
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    border: solid currentColor;
+    border-width: 3px 3px 0 0;
+    border-radius: 2px;
+    transform: translateY(-50%) rotate(45deg);
+    opacity: 0.45;
+}
+
+.mode-card.link:hover {
     transform: translateY(-2px);
     box-shadow: 0 7px 0 var(--card-shadow);
 }
 
-.mode-card:active {
+.mode-card.link:active {
     transform: translateY(3px);
     box-shadow: 0 2px 0 var(--card-shadow);
 }
 
-.mode-card.featured {
-    background: linear-gradient(180deg, #ffb347, #ff9410);
-    color: white;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-    box-shadow: 0 5px 0 var(--orange-deep);
-}
-
-.mode-card.featured span {
-    opacity: 1;
-}
-
-.mode-card:disabled {
-    opacity: 0.55;
-    transform: none;
-}
-
-.settings-label {
-    display: block;
-    margin: 8px 0;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    text-align: center;
-}
-
-.settings-options {
+.play-row {
     display: flex;
-    gap: 6px;
-    padding: 6px;
-    border-radius: var(--radius);
-    background: var(--panel);
+    gap: 10px;
+    margin: 12px 0 14px;
 }
 
-.settings-option {
+.play-btn {
     flex: 1;
-    height: 44px;
-    border-radius: 11px;
-    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    height: 52px;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 800;
+    background: var(--blue);
+    box-shadow: 0 5px 0 var(--blue-deep);
+    transition: transform 0.1s, box-shadow 0.1s;
 }
 
-.settings-option.active {
-    background: var(--card);
-    color: var(--ink);
+/* Play triangle */
+.play-btn::before {
+    content: "";
+    border: solid transparent;
+    border-width: 7px 0 7px 11px;
+    border-left-color: currentColor;
 }
 
-.settings-hint {
+.play-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 var(--blue-deep);
+}
+
+.switch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-size: 13px;
-    text-align: center;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.switch input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.switch-track {
+    flex-shrink: 0;
+    position: relative;
+    width: 44px;
+    height: 26px;
+    border-radius: 13px;
+    background: rgba(127, 150, 155, 0.55);
+    transition: background 0.2s;
+}
+
+.switch-track::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s;
+}
+
+.switch input:checked + .switch-track {
+    background: var(--orange);
+}
+
+.switch input:checked + .switch-track::after {
+    transform: translateX(18px);
+}
+
+.switch input:focus-visible + .switch-track {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
 }
 
 /* ─── Game layout ───────────────────────────────────────────────────────── */
@@ -876,7 +931,6 @@ li.missed {
 
 /* Selected toggles need more contrast than a dark card gives */
 @media (prefers-color-scheme: dark) {
-    .settings-options .settings-option.active,
     .lb-tabs .lb-tab.active {
         background: var(--orange);
         color: white;

@@ -8,19 +8,22 @@
     background: var(--panel);
 }
 
-.lb-tab {
+.lb-tab,
+.lb-lang {
     flex: 1;
     height: 40px;
     font-size: 15px;
     border-radius: 11px;
 }
 
-.lb-tab.active {
+.lb-tab.active,
+.lb-lang.active {
     background: var(--card);
     color: var(--ink);
 }
 
-.lb-tab:hover:not(.active) {
+.lb-tab:hover:not(.active),
+.lb-lang:hover:not(.active) {
     background: rgba(255, 255, 255, 0.14);
 }
 

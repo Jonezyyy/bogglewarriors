@@ -39,30 +39,27 @@
             <div class="logo-row"><span>B</span><span>O</span><span>G</span><span>G</span><span>L</span><span>E</span></div>
             <div class="logo-row"><span>W</span><span>A</span><span>R</span><span>R</span><span>I</span><span>O</span><span>R</span><span>S</span></div>
         </div>
-        <a href="daily.html" class="mode-card featured">
-            <strong>Daily Challenge</strong>
-            <span>One Finnish board a day, the same for everyone</span>
-        </a>
-        <button type="button" class="mode-card" data-game-mode="solo">
-            <strong>Solo</strong>
-            <span>Find as many words as you can in 90 seconds</span>
-        </button>
-        <button type="button" class="mode-card" data-game-mode="group">
-            <strong>Group</strong>
-            <span>90 seconds, tiles turned for sharing one screen</span>
-        </button>
-        <button type="button" class="mode-card" data-game-mode="zen" id="zenModeBtn">
-            <strong>Zen</strong>
-            <span>No timer, reveal the words you missed</span>
-        </button>
-        <div class="settings-hint hidden" id="playModeHint">Zen mode is available in Finnish only.</div>
-        <div role="group" aria-labelledby="dictionaryLabel">
-            <span class="settings-label" id="dictionaryLabel">Dictionary</span>
-            <div class="settings-options">
-                <button type="button" class="settings-option active" data-lang="fi" aria-pressed="true">&#127467;&#127470; Finnish</button>
-                <button type="button" class="settings-option" data-lang="en" aria-pressed="false">&#127468;&#127463; English</button>
+        <section class="mode-card classic" aria-labelledby="classicTitle">
+            <strong id="classicTitle">Classic</strong>
+            <span class="mode-desc">Find as many words as you can in 90 seconds</span>
+            <div class="play-row">
+                <button type="button" class="play-btn" data-game-mode="classic" data-lang="fi" aria-label="Play Classic in Finnish">Finnish</button>
+                <button type="button" class="play-btn" data-game-mode="classic" data-lang="en" aria-label="Play Classic in English">English</button>
             </div>
-        </div>
+            <label class="switch">
+                <input type="checkbox" id="groupToggle" role="switch">
+                <span class="switch-track" aria-hidden="true"></span>
+                <span><b>Group mode</b> &ndash; turned tiles, one screen</span>
+            </label>
+        </section>
+        <a href="daily.html" class="mode-card link">
+            <strong>Daily Challenge</strong>
+            <span class="mode-desc">One shared board a day &middot; Finnish</span>
+        </a>
+        <button type="button" class="mode-card link" data-game-mode="zen" data-lang="fi">
+            <strong>Zen</strong>
+            <span class="mode-desc">No timer, see what you missed &middot; Finnish</span>
+        </button>
     </main>
 
     <!-- Main game -->
@@ -112,6 +109,10 @@
         <div class="drawer drawer-right">
             <button class="drawer-close" id="leaderboardClose" aria-label="Close leaderboard">&#10005;</button>
             <h2 id="leaderboardTitle">&#127942; Leaderboard</h2>
+            <div class="lb-tabs">
+                <button class="lb-lang active" data-lb-lang="fi">Finnish</button>
+                <button class="lb-lang" data-lb-lang="en">English</button>
+            </div>
             <div class="lb-tabs">
                 <button class="lb-tab active" data-type="daily">Today</button>
                 <button class="lb-tab" data-type="alltime">All time</button>

@@ -1186,6 +1186,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let currentLbType = "daily";
     let currentLanguage = "fi";
+    let lbLanguage = "fi";
     let currentPlayMode = "timed";
     let currentDict = "sanakirja";
     let groupMode = false;
@@ -1205,7 +1206,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const list = document.getElementById("leaderboardList");
         list.innerHTML = `<li class="lb-loading">Loading...</li>`;
         try {
-            const res = await fetch(`${API}/leaderboard?type=${type}&lang=${currentLanguage}&mode=timed`);
+            const res = await fetch(`${API}/leaderboard?type=${type}&lang=${lbLanguage}&mode=timed`);
             if (!res.ok) throw new Error("Server error");
             const rows = await res.json();
             if (rows.length === 0) {
@@ -1231,18 +1232,13 @@ document.addEventListener("DOMContentLoaded", () => {
         return str.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     }
 
-    function syncLanguageButtons() {
-        document.querySelectorAll("[data-lang]").forEach(btn => {
-            const isActive = btn.dataset.lang === currentLanguage;
+    function setLeaderboardLanguage(lang) {
+        lbLanguage = lang;
+        document.querySelectorAll(".lb-lang").forEach(btn => {
+            const isActive = btn.dataset.lbLang === lang;
             btn.classList.toggle("active", isActive);
             btn.setAttribute("aria-pressed", String(isActive));
         });
-    }
-
-    function updateZenAvailability() {
-        const zenAvailable = currentLanguage === "fi";
-        document.getElementById("zenModeBtn").disabled = !zenAvailable;
-        document.getElementById("playModeHint").classList.toggle("hidden", zenAvailable);
     }
 
     function showView(view) {
@@ -1257,6 +1253,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("leaderboardBtn").addEventListener("click", (e) => {
         e.stopPropagation();
+        setLeaderboardLanguage(currentLanguage);
         openOverlay("leaderboardOverlay");
         fetchLeaderboard(currentLbType);
     });
@@ -1279,24 +1276,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
+    document.querySelectorAll(".lb-lang").forEach(btn => {
+        btn.addEventListener("click", () => {
+            setLeaderboardLanguage(btn.dataset.lbLang);
+            fetchLeaderboard(currentLbType);
+        });
+    });
+
     // ── Home screen ────────────────────────────────────────────────────────
 
     document.querySelectorAll("[data-game-mode]").forEach(btn => {
         btn.addEventListener("click", () => {
-            const gameMode = btn.dataset.gameMode;
-            currentPlayMode = gameMode === "zen" ? "zen" : "timed";
-            groupMode = gameMode === "group";
+            const isZen = btn.dataset.gameMode === "zen";
+            currentPlayMode = isZen ? "zen" : "timed";
+            currentLanguage = btn.dataset.lang;
+            groupMode = !isZen && document.getElementById("groupToggle").checked;
+            document.getElementById("language-indicator").textContent = currentLanguage.toUpperCase();
             showView("game");
             game.startNewGame();
-        });
-    });
-
-    document.querySelectorAll("[data-lang]").forEach(btn => {
-        btn.addEventListener("click", () => {
-            currentLanguage = btn.dataset.lang;
-            document.getElementById("language-indicator").textContent = currentLanguage.toUpperCase();
-            syncLanguageButtons();
-            updateZenAvailability();
         });
     });
 
@@ -1376,6 +1373,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const game = new BoggleGame();
 
-    syncLanguageButtons();
-    updateZenAvailability();
 });
