@@ -358,6 +358,21 @@
         return chip;
     }
 
+    const chipList = (owner, result, voting) =>
+        el('ul', { class: 'chips' }, ...result.words.map(w => wordChip(owner, w, voting)));
+
+    /** The end screen lists every round, so the whole match can be compared. */
+    function roundBlocks(player) {
+        return (state.history ?? []).map((results, index) => {
+            const result = results.find(r => r.id === player.id);
+            if (!result) return null;
+            return el('div', { class: 'round-block' },
+                el('h3', {}, el('span', {}, `Round ${index + 1}`), el('span', {}, `+${result.points + result.bonus}`)),
+                result.words.length ? chipList(player, result, false) : el('p', { class: 'no-words' }, 'No words'),
+            );
+        }).filter(Boolean);
+    }
+
     function renderResults() {
         show('resultsView');
         const final = state.phase === 'final';
@@ -376,7 +391,7 @@
         const standing = [...state.players].sort((a, b) => b.total - a.total || b.longest - a.longest);
         $('resultsList').replaceChildren(...standing.map(player => {
             const result = state.results?.find(r => r.id === player.id);
-            const gained = result ? `+${result.points + result.bonus} this round` : '';
+            const gained = result && !final ? `+${result.points + result.bonus} this round` : '';
             return el('section', { class: `result-card${state.winners.includes(player.id) ? ' winner' : ''}`, 'data-player': player.id },
                 el('div', { class: 'player-head' },
                     Avatars.element(player.avatar),
@@ -384,7 +399,7 @@
                     player.ready && voting ? el('span', { class: 'ready-mark' }, '✓') : null,
                     el('span', { class: 'score' }, String(player.total), el('small', {}, gained)),
                 ),
-                result ? el('ul', { class: 'chips' }, ...result.words.map(w => wordChip(player, w, voting))) : null,
+                ...(final ? roundBlocks(player) : [result ? chipList(player, result, voting) : null]),
             );
         }));
 
