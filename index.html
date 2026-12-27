@@ -8,20 +8,18 @@
     <link rel="stylesheet" href="styles.css?v=31">
     <link rel="stylesheet" href="leaderboard.css?v=4">
 </head>
-<body>
+<body class="view-home">
 
     <!-- Top bar -->
     <div id="top-bar">
-        <button id="hamburgerBtn" class="icon-btn" aria-label="Menu">
+        <button id="homeBtn" class="icon-btn hidden" type="button" aria-label="Back to home">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="3" y1="6" x2="21" y2="6"/>
-                <line x1="3" y1="12" x2="21" y2="12"/>
-                <line x1="3" y1="18" x2="21" y2="18"/>
+                <polyline points="15 18 9 12 15 6"/>
             </svg>
         </button>
-        <div id="language-indicator">FI</div>
-        <div id="timer">1:30</div>
+        <div id="language-indicator" class="hidden">FI</div>
+        <div id="timer" class="hidden">1:30</div>
         <button id="leaderboardBtn" class="icon-btn" aria-label="Leaderboard">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -34,8 +32,41 @@
         </button>
     </div>
 
+    <!-- Home screen -->
+    <main id="home">
+        <h1 class="sr-only">Boggle Warriors</h1>
+        <div class="logo" aria-hidden="true">
+            <div class="logo-row"><span>B</span><span>O</span><span>G</span><span>G</span><span>L</span><span>E</span></div>
+            <div class="logo-row"><span>W</span><span>A</span><span>R</span><span>R</span><span>I</span><span>O</span><span>R</span><span>S</span></div>
+        </div>
+        <a href="daily.html" class="mode-card featured">
+            <strong>Daily Challenge</strong>
+            <span>One Finnish board a day, the same for everyone</span>
+        </a>
+        <button type="button" class="mode-card" data-game-mode="solo">
+            <strong>Solo</strong>
+            <span>Find as many words as you can in 90 seconds</span>
+        </button>
+        <button type="button" class="mode-card" data-game-mode="group">
+            <strong>Group</strong>
+            <span>90 seconds, tiles turned for sharing one screen</span>
+        </button>
+        <button type="button" class="mode-card" data-game-mode="zen" id="zenModeBtn">
+            <strong>Zen</strong>
+            <span>No timer, reveal the words you missed</span>
+        </button>
+        <div class="settings-hint hidden" id="playModeHint">Zen mode is available in Finnish only.</div>
+        <div role="group" aria-labelledby="dictionaryLabel">
+            <span class="settings-label" id="dictionaryLabel">Dictionary</span>
+            <div class="settings-options">
+                <button type="button" class="settings-option active" data-lang="fi" aria-pressed="true">&#127467;&#127470; Finnish</button>
+                <button type="button" class="settings-option" data-lang="en" aria-pressed="false">&#127468;&#127463; English</button>
+            </div>
+        </div>
+    </main>
+
     <!-- Main game -->
-    <div id="game">
+    <div id="game" class="hidden">
         <div id="board-container">
             <div id="board-top-row">
                 <button id="revealBtn" class="hidden">Reveal</button>
@@ -99,33 +130,6 @@
             <div id="nicknameError"></div>
             <div class="nickname-actions">
                 <button id="nicknameSubmit" disabled>Save</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Settings drawer -->
-    <div id="settingsOverlay" class="drawer-overlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" aria-hidden="true">
-        <div class="drawer drawer-left">
-            <button class="drawer-close" id="settingsClose" aria-label="Close menu">&#10005;</button>
-            <h2 id="settingsTitle">Menu</h2>
-            <div class="settings-group">
-                <label class="settings-label">Game Mode</label>
-                <div class="settings-options">
-                    <button class="settings-option active" data-game-mode="solo">Solo</button>
-                    <button class="settings-option" data-game-mode="group" title="Tiles rotate randomly each round to keep things fair when sharing one screen">Group</button>
-                    <button class="settings-option" data-game-mode="zen" id="zenModeBtn">Zen</button>
-                </div>
-                <div class="settings-hint hidden" id="playModeHint">Zen mode is available in Finnish only.</div>
-            </div>
-            <div class="settings-group">
-                <label class="settings-label">Dictionary</label>
-                <div class="settings-options">
-                    <button class="settings-option active" data-lang="fi">&#127467;&#127470; Finnish</button>
-                    <button class="settings-option" data-lang="en">&#127468;&#127463; English</button>
-                </div>
-            </div>
-            <div class="settings-group">
-                <a href="daily.html" class="daily-menu-link">Daily Challenge</a>
             </div>
         </div>
     </div>
