@@ -156,6 +156,38 @@ describe('rounds', () => {
         expect((await room.submit(a, 'talo')).reason).toBe('duplicate');
     });
 
+    it('scores the plural when a player has both forms, whichever came first', async () => {
+        room = makeRoom({ singularByPlural: new Map([['koirat', 'koira']]) });
+        const [a, b] = join('a', 'b');
+        startRound([a, b]);
+        await room.submit(a, 'koira');
+        await room.submit(a, 'koirat');
+        await endRound();
+        const words = room.snapshot(a).results.find(r => r.id === a).words;
+        expect(words.map(w => [w.word, w.status, w.points]))
+            .toEqual([['koira', 'superseded', 0], ['koirat', 'unique', 3]]);
+    });
+
+    it('prefers the plural even when both forms are worth the same', async () => {
+        // Stand-ins for "hai" and "hait": two words worth one point each
+        room = makeRoom({ singularByPlural: new Map([['kat', 'ato']]) });
+        const [a, b] = join('a', 'b');
+        startRound([a, b]);
+        await room.submit(a, 'ato');
+        await room.submit(a, 'kat');
+        await endRound();
+        expect(wordsOf(a).map(w => [w.word, w.status, w.points]))
+            .toEqual([['ato', 'superseded', 0], ['kat', 'unique', 1]]);
+    });
+
+    it('refuses the singular once the plural is found', async () => {
+        room = makeRoom({ singularByPlural: new Map([['koirat', 'koira']]) });
+        const [a, b] = join('a', 'b');
+        startRound([a, b]);
+        await room.submit(a, 'koirat');
+        expect(await room.submit(a, 'koira')).toMatchObject({ ok: false, reason: 'plural' });
+    });
+
     it('treats singular and plural as the same word', async () => {
         room = makeRoom({ singularByPlural: new Map([['koirat', 'koira']]) });
         const [a, b] = join('a', 'b');
