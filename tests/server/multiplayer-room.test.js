@@ -1,0 +1,254 @@
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import {
+    Room, isOnBoard, COUNTDOWN_MS, RESULTS_MS, LOBBY_DROP_MS, BONUS_POINTS,
+} from '../../multiplayer-room.js';
+
+// k o i r
+// a t a l
+// o s o n
+// m e p v
+const BOARD = 'koiratalosonmepv'.split('');
+const WORDS = new Set(['koira', 'koirat', 'talo', 'kat', 'ato', 'son', 'ota']);
+
+let room;
+
+function makeRoom(extra = {}) {
+    return new Room({
+        code: 'TEST1',
+        isWord: async word => WORDS.has(word),
+        onChange: () => {},
+        roll: () => [...BOARD],
+        ...extra,
+    });
+}
+
+function join(...names) {
+    return names.map(name => room.join(name, 0).player.id);
+}
+
+function startRound(ids) {
+    ids.forEach(id => room.setReady(id, true));
+    vi.advanceTimersByTime(COUNTDOWN_MS);
+}
+
+async function endRound() {
+    await vi.advanceTimersByTimeAsync(room.settings.duration * 1000);
+}
+
+const total = id => room.players.get(id).total;
+const wordsOf = id => room.results.find(r => r.id === id).words;
+
+beforeEach(() => {
+    vi.useFakeTimers();
+    room = makeRoom();
+});
+
+afterEach(() => {
+    room.destroy();
+    vi.useRealTimers();
+});
+
+describe('isOnBoard', () => {
+    it('follows adjacent tiles without reusing one', () => {
+        expect(isOnBoard('koi', BOARD)).toBe(true);
+        expect(isOnBoard('kk', BOARD)).toBe(false);
+        expect(isOnBoard('kv', BOARD)).toBe(false);
+    });
+});
+
+describe('lobby', () => {
+    it('takes at most eight players', () => {
+        join('a', 'b', 'c', 'd', 'e', 'f', 'g', 'h');
+        expect(room.join('i', 0).error).toBe('That room is full');
+    });
+
+    it('starts only when at least two players are all ready', () => {
+        const [a] = join('a');
+        room.setReady(a, true);
+        expect(room.phase).toBe('lobby');
+        const [b] = join('b');
+        expect(room.phase).toBe('lobby');
+        room.setReady(b, true);
+        expect(room.phase).toBe('countdown');
+        vi.advanceTimersByTime(COUNTDOWN_MS);
+        expect(room.phase).toBe('playing');
+    });
+
+    it('lets only the host change settings and remove players', () => {
+        const [a, b] = join('a', 'b');
+        room.configure(b, { lang: 'en' });
+        expect(room.settings.lang).toBe('fi');
+        room.configure(a, { lang: 'en', duration: 60 });
+        expect(room.settings).toEqual({ lang: 'en', duration: 60 });
+        expect(room.kick(b, a)).toBe(false);
+        expect(room.kick(a, b)).toBe(true);
+        expect(room.players.size).toBe(1);
+    });
+
+    it('passes the host on and frees the seat of a player who stays away', () => {
+        const [a, b] = join('a', 'b');
+        room.disconnect(a);
+        expect(room.hostId).toBe(b);
+        vi.advanceTimersByTime(LOBBY_DROP_MS);
+        expect(room.players.has(a)).toBe(false);
+    });
+
+    it('is closed to newcomers once the match starts', () => {
+        startRound(join('a', 'b'));
+        expect(room.join('c', 0).error).toBe('That match has already started');
+    });
+});
+
+describe('rounds', () => {
+    it('hides the board until the round starts and other words until it ends', async () => {
+        const [a, b] = join('a', 'b');
+        room.setReady(a, true);
+        room.setReady(b, true);
+        expect(room.snapshot(a).board).toBeNull();
+        vi.advanceTimersByTime(COUNTDOWN_MS);
+        await room.submit(a, 'talo');
+        expect(room.snapshot(a).myWords).toEqual(['talo']);
+        expect(room.snapshot(b).myWords).toEqual([]);
+        expect(room.snapshot(b).results).toBeNull();
+    });
+
+    it('scores only words nobody else found', async () => {
+        const [a, b] = join('a', 'b');
+        startRound([a, b]);
+        await room.submit(a, 'koira');
+        await room.submit(a, 'talo');
+        await room.submit(b, 'talo');
+        await endRound();
+        expect(total(a)).toBe(2);
+        expect(total(b)).toBe(0);
+    });
+
+    it('rejects words that are unknown, off the board or repeated', async () => {
+        const [a, b] = join('a', 'b');
+        startRound([a, b]);
+        expect((await room.submit(a, 'xyz')).reason).toBe('unknown');
+        expect((await room.submit(a, 'ab')).reason).toBe('short');
+        await room.submit(a, 'talo');
+        expect((await room.submit(a, 'talo')).reason).toBe('duplicate');
+    });
+
+    it('treats singular and plural as the same word', async () => {
+        room = makeRoom({ singularByPlural: new Map([['koirat', 'koira']]) });
+        const [a, b] = join('a', 'b');
+        startRound([a, b]);
+        await room.submit(a, 'koirat');
+        await room.submit(b, 'koira');
+        await endRound();
+        expect(total(a)).toBe(0);
+        expect(total(b)).toBe(0);
+    });
+
+    it('counts a word whose lookup finishes after the bell', async () => {
+        room = makeRoom({ isWord: () => new Promise(resolve => setTimeout(() => resolve(true), 500)) });
+        const [a, b] = join('a', 'b');
+        startRound([a, b]);
+        vi.advanceTimersByTime(room.settings.duration * 1000 - 100);
+        const sent = room.submit(a, 'talo');
+        await vi.advanceTimersByTimeAsync(1000);
+        expect((await sent).ok).toBe(true);
+        expect(total(a)).toBe(1);
+    });
+
+    it('moves on after 30 seconds or when everyone is ready', async () => {
+        const [a, b] = join('a', 'b');
+        startRound([a, b]);
+        await endRound();
+        room.setReady(a, true);
+        expect(room.phase).toBe('results');
+        room.setReady(b, true);
+        expect(room.round).toBe(2);
+        vi.advanceTimersByTime(COUNTDOWN_MS);
+        await endRound();
+        vi.advanceTimersByTime(RESULTS_MS);
+        expect(room.round).toBe(3);
+    });
+});
+
+describe('eggplant bonus', () => {
+    let a, b, c;
+
+    beforeEach(async () => {
+        [a, b, c] = join('a', 'b', 'c');
+        startRound([a, b, c]);
+        await room.submit(a, 'talo');
+        await endRound();
+        room.tag(a, 'talo', true);
+    });
+
+    it('is paid when every other player agrees', () => {
+        room.vote(b, a, 'talo', true);
+        room.vote(c, a, 'talo', true);
+        vi.advanceTimersByTime(RESULTS_MS);
+        expect(total(a)).toBe(1 + BONUS_POINTS);
+        // Still visible during the next countdown
+        expect(wordsOf(a)[0].awarded).toBe(true);
+    });
+
+    it.each([
+        ['one player refuses', () => { room.vote(b, a, 'talo', true); room.vote(c, a, 'talo', false); }],
+        ['one player does not vote', () => { room.vote(b, a, 'talo', true); }],
+    ])('is not paid when %s', (_, votes) => {
+        votes();
+        vi.advanceTimersByTime(RESULTS_MS);
+        expect(total(a)).toBe(1);
+    });
+
+    it('ignores players who have disconnected', () => {
+        room.vote(b, a, 'talo', true);
+        room.disconnect(c);
+        vi.advanceTimersByTime(RESULTS_MS);
+        expect(total(a)).toBe(1 + BONUS_POINTS);
+    });
+
+    it('cannot be voted on by its owner', () => {
+        room.vote(a, a, 'talo', true);
+        expect(wordsOf(a)[0].votes.size).toBe(0);
+    });
+
+    it('takes back earlier ready presses when a word is tagged', () => {
+        room.tag(a, 'talo', false);
+        room.setReady(b, true);
+        room.setReady(c, true);
+        room.tag(a, 'talo', true);
+        room.setReady(a, true);
+        expect(room.phase).toBe('results');
+    });
+});
+
+describe('match end', () => {
+    async function playMatch(ids, wordsPerRound) {
+        for (let round = 0; round < 3; round++) {
+            if (round === 0) startRound(ids);
+            else vi.advanceTimersByTime(COUNTDOWN_MS);
+            for (const [id, word] of wordsPerRound[round] ?? []) await room.submit(id, word);
+            await endRound();
+            vi.advanceTimersByTime(RESULTS_MS);
+        }
+    }
+
+    it('adds the three rounds together', async () => {
+        const [a, b] = join('a', 'b');
+        await playMatch([a, b], [[[a, 'talo']], [[b, 'son']], [[a, 'ota']]]);
+        expect(room.phase).toBe('final');
+        expect(total(a)).toBe(2);
+        expect(room.winners).toEqual([a]);
+    });
+
+    it('breaks a tie with the longest scoring word, else shares the win', async () => {
+        const [a, b] = join('a', 'b');
+        // koira is worth 2; son and ota are worth 1 each
+        await playMatch([a, b], [[[a, 'koira']], [[b, 'son']], [[b, 'ota']]]);
+        expect(room.winners).toEqual([a]);
+
+        room.playAgain(a);
+        expect(room.phase).toBe('lobby');
+        expect(total(a)).toBe(0);
+        await playMatch([a, b], [[[a, 'son'], [b, 'ota']]]);
+        expect(room.winners).toEqual([a, b]);
+    });
+});

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boggle Warriors — Play with friends</title>
+    <link rel="icon" type="image/svg+xml" href="images/fav_icon.svg">
+    <link rel="stylesheet" href="styles.css?v=32">
+    <link rel="stylesheet" href="multiplayer.css?v=1">
+</head>
+<body>
+
+    <div id="top-bar">
+        <button id="backBtn" class="icon-btn" type="button" aria-label="Back to home">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"/>
+            </svg>
+        </button>
+        <div id="roundLabel" class="hidden"></div>
+        <div id="timer" class="hidden"></div>
+    </div>
+
+    <div id="notice" class="hidden" role="alert"></div>
+
+    <!-- Nickname, avatar, create or join -->
+    <main id="joinView" class="panel-view">
+        <h1>Play with friends</h1>
+        <section class="mode-card">
+            <label for="nicknameInput">Nickname</label>
+            <input id="nicknameInput" type="text" maxlength="16" placeholder="Nickname..." autocomplete="off">
+            <span class="field-label" id="avatarLabel">Warrior</span>
+            <div id="avatarPicker" role="radiogroup" aria-labelledby="avatarLabel"></div>
+        </section>
+        <div class="nickname-actions"><button type="button" id="createBtn">Create room</button></div>
+        <form id="joinForm" class="mode-card">
+            <label for="codeInput">Have a room code?</label>
+            <div class="join-row">
+                <input id="codeInput" type="text" maxlength="5" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false">
+                <button type="submit" class="small-btn">Join</button>
+            </div>
+        </form>
+    </main>
+
+    <!-- Lobby -->
+    <main id="lobbyView" class="panel-view hidden">
+        <section class="mode-card code-card">
+            <span class="field-label">Room code</span>
+            <strong id="roomCode"></strong>
+            <button type="button" id="inviteBtn" class="small-btn">Copy invite</button>
+        </section>
+        <section class="mode-card">
+            <div class="choice-row" id="langChoice" role="group" aria-label="Language">
+                <button type="button" data-lang="fi">Finnish</button>
+                <button type="button" data-lang="en">English</button>
+            </div>
+            <div class="choice-row" id="durationChoice" role="group" aria-label="Round length">
+                <button type="button" data-duration="60">1 min</button>
+                <button type="button" data-duration="120">2 min</button>
+                <button type="button" data-duration="180">3 min</button>
+            </div>
+            <p class="hint" id="settingsHint"></p>
+        </section>
+        <ul id="lobbyPlayers" class="player-list"></ul>
+        <p class="hint" id="lobbyHint"></p>
+        <div class="nickname-actions"><button type="button" id="readyBtn">I'm ready</button></div>
+    </main>
+
+    <!-- Countdown between rounds -->
+    <main id="countdownView" class="panel-view hidden">
+        <h1 id="countdownTitle"></h1>
+        <div id="countdownNumber" aria-live="assertive"></div>
+        <ul id="bonusNews"></ul>
+    </main>
+
+    <!-- Round -->
+    <div id="game" class="hidden">
+        <div id="board-container">
+            <div id="board-top-row">
+                <div id="selected-word" role="status" aria-live="polite" aria-atomic="true"></div>
+                <div class="board-top-spacer"></div>
+            </div>
+            <div id="board" role="grid" aria-label="Boggle board"></div>
+        </div>
+        <div id="buttons">
+            <button type="button" id="submitWord">Submit</button>
+        </div>
+        <div id="sidebar">
+            <h3 id="foundWordsHeading">Found Words: 0</h3>
+            <ul id="myWords"></ul>
+        </div>
+    </div>
+
+    <!-- Round results and final standings -->
+    <main id="resultsView" class="panel-view hidden">
+        <h1 id="resultsTitle"></h1>
+        <p class="hint" id="resultsHint"></p>
+        <div id="resultsList"></div>
+        <div class="nickname-actions"><button type="button" id="nextBtn"></button></div>
+        <div id="reactionBar" role="group" aria-label="Reactions"></div>
+    </main>
+
+    <div id="reactionLayer" aria-hidden="true"></div>
+
+    <script src="game-utils.browser.js?v=1"></script>
+    <script src="board-input.js?v=1"></script>
+    <script src="avatars.js?v=1"></script>
+    <script src="multiplayer.js?v=1"></script>
+</body>
+</html>

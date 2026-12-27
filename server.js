@@ -6,10 +6,11 @@ import { readFileSync } from 'fs';
 import cors from 'cors';
 import {
     calculateWordScore, isSupersededWord, getScoreMode,
-    normalizeBoardLetters, analyzeFinnishBoard,
+    normalizeBoardLetters, analyzeFinnishBoard, buildSingularByPlural,
     BOARD_CELLS, MAX_WORD_LENGTH
 } from './server-utils.js';
 import { registerDailyRoutes } from './server-daily.js';
+import { attachMultiplayer } from './multiplayer-server.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -284,9 +285,30 @@ function migrateScoresFromLegacyDb() {
 
 function startServer() {
     if (process.env.VITEST) return; // tests use supertest — no real listener needed
-    app.listen(PORT, '0.0.0.0', () => {
+    const server = app.listen(PORT, '0.0.0.0', () => {
         console.log(`Server is running on http://0.0.0.0:${PORT}`);
     });
+    attachMultiplayer(server, {
+        isWord: isMultiplayerWord,
+        singularByPlural: sanakirjaCache ? buildSingularByPlural(sanakirjaCache.metadataByWord) : new Map(),
+    });
+}
+
+// Same dictionaries as the solo game. Throws when the lookup itself fails,
+// so the player is asked to retry instead of being told the word is wrong.
+async function isMultiplayerWord(word, lang) {
+    if (lang === 'en') {
+        const response = await fetch(
+            `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`,
+            { signal: AbortSignal.timeout(4000) }
+        );
+        if (response.status === 404) return false;
+        if (!response.ok) throw new Error(`Dictionary API status ${response.status}`);
+        const data = await response.json();
+        return Array.isArray(data) && !!data[0]?.meanings;
+    }
+    const cache = sanakirjaCache ?? await loadFinnishWordCache();
+    return cache.metadataByWord.has(word);
 }
 
 export { app, sanakirjaCache };
