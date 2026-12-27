@@ -370,7 +370,7 @@ button.mode-card {
 .play-row {
     display: flex;
     gap: 10px;
-    margin: 16px 0 14px;
+    margin-top: 14px;
 }
 
 .play-btn {
@@ -402,6 +402,7 @@ button.mode-card {
 }
 
 .switch {
+    margin-top: 16px;
     display: flex;
     align-items: center;
     gap: 10px;
