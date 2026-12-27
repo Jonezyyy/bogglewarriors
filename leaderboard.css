@@ -2,17 +2,17 @@
 .lb-tabs {
     display: flex;
     gap: 6px;
-    margin-bottom: 16px;
-    padding: 4px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.08);
+    margin-bottom: 14px;
+    padding: 6px;
+    border-radius: var(--radius);
+    background: var(--panel);
 }
 
 .lb-tab {
     flex: 1;
     height: 40px;
     font-size: 15px;
-    border-radius: 9px;
+    border-radius: 11px;
 }
 
 .lb-tab.active {
@@ -21,66 +21,102 @@
 }
 
 .lb-tab:hover:not(.active) {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.14);
 }
 
 #leaderboardList {
     list-style: none;
-    padding: 0;
+    padding: 0 0 6px;
     margin: 0;
 }
 
+/* Rank tile on the left, name over word count, score over date */
 .lb-row {
     display: grid;
-    grid-template-columns: 24px 1fr auto auto;
-    gap: 2px 8px;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    column-gap: 12px;
     align-items: center;
-    padding: 9px 4px;
-    border-bottom: 1px solid var(--line);
-    font-size: 14px;
-}
-
-.lb-row:last-child {
-    border-bottom: none;
+    margin-bottom: 10px;
+    padding: 9px 14px 9px 10px;
+    border-radius: 14px;
+    background: white;
+    color: var(--ink);
+    box-shadow: 0 4px 0 rgba(4, 58, 66, 0.3);
 }
 
 .lb-rank {
-    opacity: 0.6;
-    font-size: 13px;
+    grid-row: 1 / span 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(180deg, #ffc766, var(--orange));
+    box-shadow: 0 3px 0 var(--orange-deep);
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 .lb-name {
-    font-weight: bold;
+    grid-area: 1 / 2;
+    font-size: 16px;
+    font-weight: 800;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
 .lb-score {
-    color: var(--gold);
-    font-weight: bold;
-    white-space: nowrap;
+    grid-area: 1 / 3;
+    justify-self: end;
+    font-size: 18px;
+    font-weight: 800;
 }
 
 .lb-words {
-    font-size: 13px;
-    opacity: 0.75;
-    white-space: nowrap;
+    grid-area: 2 / 2;
+    font-size: 12px;
+    opacity: 0.7;
 }
 
 .lb-date {
-    grid-column: 2 / -1;
+    grid-area: 2 / 3;
+    justify-self: end;
     font-size: 12px;
-    opacity: 0.5;
+    opacity: 0.6;
+}
+
+/* Leader gets the same orange treatment as the Daily card on the home screen */
+.lb-row:first-child {
+    background: linear-gradient(180deg, #ffb347, #ff9410);
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 4px 0 var(--orange-deep);
+}
+
+.lb-row:first-child .lb-rank {
+    background: white;
+    color: var(--orange-deep);
+    text-shadow: none;
+}
+
+.lb-row:first-child .lb-words,
+.lb-row:first-child .lb-date {
+    opacity: 1;
 }
 
 .lb-loading, .lb-empty, .lb-error {
     text-align: center;
     padding: 24px;
-    opacity: 0.7;
+    border-radius: var(--radius);
+    background: var(--panel);
     font-size: 15px;
+    font-weight: 700;
 }
 
 .lb-error {
-    color: #ff9a9a;
+    color: #ffe0e0;
 }

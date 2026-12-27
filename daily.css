@@ -10,49 +10,62 @@
 }
 
 /* ─── Results drawer ────────────────────────────────────────────────────── */
+.drawer-close-row .drawer-close {
+    z-index: 1;
+}
+
 .drawer-subtitle {
     margin: 0 0 4px;
-    opacity: 0.75;
     font-size: 0.88rem;
+    font-weight: 600;
+    text-align: center;
 }
 
 #results-date-row {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     gap: 4px;
-    margin-bottom: 4px;
+    padding: 6px;
+    margin-bottom: 8px;
+    border-radius: var(--radius);
+    background: var(--panel);
 }
 
 #results-date-row #results-date {
     margin: 0;
-    min-width: 150px;
-    text-align: center;
 }
 
 #results-summary {
     font-size: 1.05rem;
-    font-weight: bold;
-    opacity: 1;
-    margin: 6px 0 12px;
+    font-weight: 800;
+    margin: 8px 0 12px;
+}
+
+#results-summary:empty,
+#playing-as-label:empty {
+    display: none;
 }
 
 #players-list {
     max-height: 60vh;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-    padding-right: 4px;
+    margin-top: 10px;
+    padding-bottom: 4px;
 }
 
 .player-card {
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
+    background: white;
+    color: var(--ink);
+    border-radius: 14px;
+    box-shadow: 0 4px 0 rgba(4, 58, 66, 0.3);
     padding: 10px 14px;
     margin-bottom: 10px;
 }
 
 .player-card.is-self {
-    border: 2px solid var(--gold);
+    border: 3px solid var(--orange);
 }
 
 .player-card-header {
@@ -63,19 +76,19 @@
 }
 
 .player-nickname {
-    font-weight: bold;
+    font-weight: 800;
     font-size: 1rem;
     flex: 1;
 }
 
 .player-score {
-    font-size: 0.95rem;
-    color: var(--gold);
+    font-size: 1rem;
+    font-weight: 800;
 }
 
 .player-unique-count {
     font-size: 0.8rem;
-    opacity: 0.65;
+    opacity: 0.7;
 }
 
 .player-words {
@@ -83,22 +96,25 @@
     flex-wrap: wrap;
     gap: 6px;
     font-size: 0.85rem;
+    font-weight: 600;
 }
 
 .word-chip {
-    background: rgba(255, 255, 255, 0.14);
+    background: #ffe2b3;
     border-radius: 6px;
     padding: 2px 7px;
 }
 
 .word-chip.stolen {
+    background: #e8eeef;
     text-decoration: line-through;
-    opacity: 0.45;
+    opacity: 0.6;
 }
 
 /* singular superseded by own plural — faded but not crossed */
 .word-chip.superseded {
-    opacity: 0.4;
+    background: #e8eeef;
+    opacity: 0.6;
     font-style: italic;
 }
 
@@ -106,7 +122,7 @@
 .poll-notice {
     text-align: center;
     font-size: 0.75rem;
-    opacity: 0.5;
+    opacity: 0.85;
     margin: 8px 0 0;
 }
 
@@ -116,14 +132,12 @@
 }
 
 #shareBtn {
-    background: rgba(255, 255, 255, 0.14);
-    padding: 10px 22px;
-    border-radius: 10px;
+    background: white;
+    color: var(--ink);
+    padding: 11px 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 0 rgba(4, 58, 66, 0.3);
     font-size: 0.9rem;
-}
-
-#shareBtn:hover {
-    background: rgba(255, 255, 255, 0.24);
 }
 
 @media (max-width: 500px) {
