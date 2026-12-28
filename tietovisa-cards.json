@@ -303,64 +303,6 @@
   ]
  },
  {
-  "id": "luonto-3",
-  "area": "luonto",
-  "type": "order",
-  "question": "Järjestä järjestysluvun mukaan (1 = pienin)",
-  "options": [
-   {
-    "text": "Hiili",
-    "answer": 3,
-    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
-   },
-   {
-    "text": "Hopea",
-    "answer": 9,
-    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
-   },
-   {
-    "text": "Happi",
-    "answer": 5,
-    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
-   },
-   {
-    "text": "Kulta",
-    "answer": 10,
-    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
-   },
-   {
-    "text": "Helium",
-    "answer": 2,
-    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
-   },
-   {
-    "text": "Natrium",
-    "answer": 6,
-    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
-   },
-   {
-    "text": "Rauta",
-    "answer": 7,
-    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
-   },
-   {
-    "text": "Typpi",
-    "answer": 4,
-    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
-   },
-   {
-    "text": "Vety",
-    "answer": 1,
-    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
-   },
-   {
-    "text": "Kupari",
-    "answer": 8,
-    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
-   }
-  ]
- },
- {
   "id": "kulttuuri-3",
   "area": "kulttuuri",
   "type": "choice",
@@ -2448,64 +2390,6 @@
   ]
  },
  {
-  "id": "luonto-19",
-  "area": "luonto",
-  "type": "truefalse",
-  "question": "Onko tämä alkuaine?",
-  "options": [
-   {
-    "text": "Ilma",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/Chemical_element"
-   },
-   {
-    "text": "Rauta",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/Chemical_element"
-   },
-   {
-    "text": "Uraani",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/Chemical_element"
-   },
-   {
-    "text": "Pronssi",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/Bronze"
-   },
-   {
-    "text": "Helium",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/Chemical_element"
-   },
-   {
-    "text": "Teräs",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/Steel"
-   },
-   {
-    "text": "Happi",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/Chemical_element"
-   },
-   {
-    "text": "Vesi",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/Chemical_element"
-   },
-   {
-    "text": "Suola",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/Salt"
-   },
-   {
-    "text": "Hiili",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/Chemical_element"
-   }
-  ]
- },
- {
   "id": "luonto-20",
   "area": "luonto",
   "type": "truefalse",
@@ -2710,64 +2594,6 @@
   ]
  },
  {
-  "id": "kulttuuri-13",
-  "area": "kulttuuri",
-  "type": "truefalse",
-  "question": "Onko yhtye suomalainen?",
-  "options": [
-   {
-    "text": "Scorpions",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/Scorpions_(band)"
-   },
-   {
-    "text": "Apulanta",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/Apulanta"
-   },
-   {
-    "text": "The Rasmus",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/The_Rasmus"
-   },
-   {
-    "text": "ABBA",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/ABBA"
-   },
-   {
-    "text": "HIM",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/HIM_(Finnish_band)"
-   },
-   {
-    "text": "Lordi",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/Lordi"
-   },
-   {
-    "text": "Metallica",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/Metallica"
-   },
-   {
-    "text": "Nightwish",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/Nightwish"
-   },
-   {
-    "text": "a-ha",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/A-ha"
-   },
-   {
-    "text": "Europe",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/Europe_(band)"
-   }
-  ]
- },
- {
   "id": "kulttuuri-15",
   "area": "kulttuuri",
   "type": "truefalse",
@@ -2945,64 +2771,6 @@
     "text": "Klarinetti",
     "answer": "Puupuhaltimet",
     "source": "https://en.wikipedia.org/wiki/Orchestra"
-   }
-  ]
- },
- {
-  "id": "suomi-11",
-  "area": "suomi",
-  "type": "truefalse",
-  "question": "Onko tämä Suomen kaupunki Lapissa?",
-  "options": [
-   {
-    "text": "Kemijärvi",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/Municipalities_of_Lapland"
-   },
-   {
-    "text": "Oulu",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/Municipalities_of_Lapland"
-   },
-   {
-    "text": "Ylivieska",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/Municipalities_of_Lapland"
-   },
-   {
-    "text": "Kokkola",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/Municipalities_of_Lapland"
-   },
-   {
-    "text": "Kemi",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/Municipalities_of_Lapland"
-   },
-   {
-    "text": "Iisalmi",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/Municipalities_of_Lapland"
-   },
-   {
-    "text": "Kajaani",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/Municipalities_of_Lapland"
-   },
-   {
-    "text": "Tornio",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/Municipalities_of_Lapland"
-   },
-   {
-    "text": "Rovaniemi",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/Municipalities_of_Lapland"
-   },
-   {
-    "text": "Raahe",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/Municipalities_of_Lapland"
    }
   ]
  },
@@ -4323,64 +4091,6 @@
   ]
  },
  {
-  "id": "luonto-21",
-  "area": "luonto",
-  "type": "truefalse",
-  "question": "Onko tämä hyönteinen?",
-  "options": [
-   {
-    "text": "Hämähäkki",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/Arachnid"
-   },
-   {
-    "text": "Sudenkorento",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/List_of_insect_orders"
-   },
-   {
-    "text": "Muurahainen",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/List_of_insect_orders"
-   },
-   {
-    "text": "Leppäkerttu",
-    "answer": true,
-    "source": "https://simple.wikipedia.org/wiki/Lady_beetle"
-   },
-   {
-    "text": "Skorpioni",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/Arachnid"
-   },
-   {
-    "text": "Päiväperhonen",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/List_of_insect_orders"
-   },
-   {
-    "text": "Punkki",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/Arachnid"
-   },
-   {
-    "text": "Torakka",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/List_of_insect_orders"
-   },
-   {
-    "text": "Tuhatjalkainen",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/Millipede"
-   },
-   {
-    "text": "Siira",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/Woodlouse"
-   }
-  ]
- },
- {
   "id": "luonto-22",
   "area": "luonto",
   "type": "choice",
@@ -4839,6 +4549,367 @@
     "text": "MoMA",
     "answer": "New York",
     "source": "https://en.wikipedia.org/wiki/Museum_of_Modern_Art"
+   }
+  ]
+ },
+ {
+  "id": "suomi-26",
+  "area": "suomi",
+  "type": "choice",
+  "question": "Kuka suunnitteli rakennuksen?",
+  "choices": [
+   "R. ja R. Pietilä",
+   "Onni Tarjanne",
+   "T. ja T. Suomalainen",
+   "Eliel Saarinen",
+   "Theodor Höijer",
+   "J. S. Sirén",
+   "Lars Sonck",
+   "Alvar Aalto",
+   "Selim A. Lindqvist",
+   "Aarne Ervi",
+   "Steven Holl",
+   "C. L. Engel",
+   "Viljo Revell"
+  ],
+  "options": [
+   {
+    "text": "Tampereen tuomiokirkko",
+    "answer": "Lars Sonck",
+    "source": "https://en.wikipedia.org/wiki/Lars_Sonck"
+   },
+   {
+    "text": "Ateneum",
+    "answer": "Theodor Höijer",
+    "source": "https://www.finnisharchitecture.fi/projects/ateneum-art-museum"
+   },
+   {
+    "text": "Helsingin tuomiokirkko",
+    "answer": "C. L. Engel",
+    "source": "https://helsingintuomiokirkko.fi/en/index/historyofthecathedral.html"
+   },
+   {
+    "text": "Eduskuntatalo",
+    "answer": "J. S. Sirén",
+    "source": "https://en.wikipedia.org/wiki/Johan_Sigfrid_Sir%C3%A9n"
+   },
+   {
+    "text": "Dipoli",
+    "answer": "R. ja R. Pietilä",
+    "source": "https://en.wikipedia.org/wiki/Dipoli"
+   },
+   {
+    "text": "Temppeliaukion kirkko",
+    "answer": "T. ja T. Suomalainen",
+    "source": "https://en.wikipedia.org/wiki/Temppeliaukio_Church"
+   },
+   {
+    "text": "Finlandia-talo",
+    "answer": "Alvar Aalto",
+    "source": "https://finlandiatalo.fi/wp-content/uploads/2024/01/Alvar-Aalto-and_Finlandia-Hall.pdf"
+   },
+   {
+    "text": "Rautatieasema (Hki)",
+    "answer": "Eliel Saarinen",
+    "source": "https://structurae.net/en/structures/helsinki-central-station"
+   },
+   {
+    "text": "Kiasma",
+    "answer": "Steven Holl",
+    "source": "https://en.wikipedia.org/wiki/Kiasma"
+   },
+   {
+    "text": "Kansallisteatteri",
+    "answer": "Onni Tarjanne",
+    "source": "https://en.wikipedia.org/wiki/Finnish_National_Theatre"
+   }
+  ]
+ },
+ {
+  "id": "kulttuuri-26",
+  "area": "kulttuuri",
+  "type": "choice",
+  "question": "Mistä maasta yhtye on kotoisin?",
+  "choices": [
+   "Yhdysvallat",
+   "Irlanti",
+   "Britannia",
+   "Islanti",
+   "Norja",
+   "Italia",
+   "Ranska",
+   "Ruotsi",
+   "Brasilia",
+   "Alankomaat",
+   "Saksa",
+   "Australia",
+   "Kanada",
+   "Tanska"
+  ],
+  "options": [
+   {
+    "text": "Sepultura",
+    "answer": "Brasilia",
+    "source": "https://en.wikipedia.org/wiki/Sepultura"
+   },
+   {
+    "text": "U2",
+    "answer": "Irlanti",
+    "source": "https://en.wikipedia.org/wiki/U2"
+   },
+   {
+    "text": "Arcade Fire",
+    "answer": "Kanada",
+    "source": "https://www.thecanadianencyclopedia.ca/en/article/arcade-fire"
+   },
+   {
+    "text": "Sigur Rós",
+    "answer": "Islanti",
+    "source": "https://snl.no/Sigur_R%C3%B3s"
+   },
+   {
+    "text": "Rammstein",
+    "answer": "Saksa",
+    "source": "https://en.wikipedia.org/wiki/Rammstein"
+   },
+   {
+    "text": "Daft Punk",
+    "answer": "Ranska",
+    "source": "https://en.wikipedia.org/wiki/Daft_Punk"
+   },
+   {
+    "text": "a-ha",
+    "answer": "Norja",
+    "source": "https://snl.no/a-ha"
+   },
+   {
+    "text": "Roxette",
+    "answer": "Ruotsi",
+    "source": "https://snl.no/Roxette"
+   },
+   {
+    "text": "Måneskin",
+    "answer": "Italia",
+    "source": "https://en.wikipedia.org/wiki/Maneskin"
+   },
+   {
+    "text": "AC/DC",
+    "answer": "Australia",
+    "source": "https://en.wikipedia.org/wiki/AC/DC"
+   }
+  ]
+ },
+ {
+  "id": "luonto-25",
+  "area": "luonto",
+  "type": "choice",
+  "question": "Mitä tämä tieteenala tutkii?",
+  "choices": [
+   "Matelijat",
+   "Keuhkot",
+   "Levät",
+   "Fossiilit",
+   "Maanjäristykset",
+   "Nisäkkäät",
+   "Linnut",
+   "Hyönteiset",
+   "Sienet",
+   "Kalat",
+   "Munuaiset",
+   "Veri",
+   "Syöpä"
+  ],
+  "options": [
+   {
+    "text": "Onkologia",
+    "answer": "Syöpä",
+    "source": "https://en.wikipedia.org/wiki/Oncology"
+   },
+   {
+    "text": "Seismologia",
+    "answer": "Maanjäristykset",
+    "source": "https://en.wikipedia.org/wiki/Seismology"
+   },
+   {
+    "text": "Entomologia",
+    "answer": "Hyönteiset",
+    "source": "https://www.newworldencyclopedia.org/entry/Entomology"
+   },
+   {
+    "text": "Herpetologia",
+    "answer": "Matelijat",
+    "source": "https://en.wikipedia.org/wiki/Herpetology"
+   },
+   {
+    "text": "Ornitologia",
+    "answer": "Linnut",
+    "source": "https://en.wikipedia.org/wiki/Ornithology"
+   },
+   {
+    "text": "Iktyologia",
+    "answer": "Kalat",
+    "source": "https://en.wikipedia.org/wiki/Ichthyology"
+   },
+   {
+    "text": "Hematologia",
+    "answer": "Veri",
+    "source": "https://hopkinsmedicine.org/health/treatment-tests-and-therapies/hematology"
+   },
+   {
+    "text": "Mykologia",
+    "answer": "Sienet",
+    "source": "https://en.wikipedia.org/wiki/Mycology"
+   },
+   {
+    "text": "Nefrologia",
+    "answer": "Munuaiset",
+    "source": "https://en.wikipedia.org/wiki/Nephrology"
+   },
+   {
+    "text": "Paleontologia",
+    "answer": "Fossiilit",
+    "source": "https://education.nationalgeographic.org/resource/paleontology/"
+   }
+  ]
+ },
+ {
+  "id": "luonto-26",
+  "area": "luonto",
+  "type": "choice",
+  "question": "Minkä taivaankappaleen kuu tämä on?",
+  "choices": [
+   "Uranus",
+   "Saturnus",
+   "Mars",
+   "Maa",
+   "Neptunus",
+   "Pluto",
+   "Venus",
+   "Jupiter"
+  ],
+  "options": [
+   {
+    "text": "Io",
+    "answer": "Jupiter",
+    "source": "https://en.wikipedia.org/wiki/Galilean_moon"
+   },
+   {
+    "text": "Europa",
+    "answer": "Jupiter",
+    "source": "https://en.wikipedia.org/wiki/Galilean_moon"
+   },
+   {
+    "text": "Triton",
+    "answer": "Neptunus",
+    "source": "https://science.nasa.gov/neptune/moons/triton"
+   },
+   {
+    "text": "Enceladus",
+    "answer": "Saturnus",
+    "source": "https://science.nasa.gov/resource/saturns-moons-titan-and-enceladus/"
+   },
+   {
+    "text": "Kharon",
+    "answer": "Pluto",
+    "source": "https://science.nasa.gov/dwarf-planets/pluto/moons/charon"
+   },
+   {
+    "text": "Miranda",
+    "answer": "Uranus",
+    "source": "https://science.nasa.gov/uranus/moons/facts"
+   },
+   {
+    "text": "Phobos",
+    "answer": "Mars",
+    "source": "https://www.planetary.org/worlds/phobos-and-deimos"
+   },
+   {
+    "text": "Titan",
+    "answer": "Saturnus",
+    "source": "https://science.nasa.gov/resource/saturns-moons-titan-and-enceladus/"
+   },
+   {
+    "text": "Ganymedes",
+    "answer": "Jupiter",
+    "source": "https://en.wikipedia.org/wiki/Galilean_moon"
+   },
+   {
+    "text": "Titania",
+    "answer": "Uranus",
+    "source": "https://science.nasa.gov/uranus/moons/facts"
+   }
+  ]
+ },
+ {
+  "id": "luonto-27",
+  "area": "luonto",
+  "type": "choice",
+  "question": "Mistä kasvista tämä saadaan tai tehdään?",
+  "choices": [
+   "Unikko",
+   "Ohra",
+   "Riisi",
+   "Seesami",
+   "Kookospalmu",
+   "Maissi",
+   "Agaave",
+   "Orkidea",
+   "Krookus",
+   "Maniokki",
+   "Bambu",
+   "Soijapapu",
+   "Sokeriruoko"
+  ],
+  "options": [
+   {
+    "text": "Oopiumi",
+    "answer": "Unikko",
+    "source": "https://en.wikipedia.org/wiki/Opium"
+   },
+   {
+    "text": "Vanilja",
+    "answer": "Orkidea",
+    "source": "https://en.wikipedia.org/wiki/Vanilla_(genus)"
+   },
+   {
+    "text": "Tahini",
+    "answer": "Seesami",
+    "source": "https://en.wikipedia.org/wiki/Tahini"
+   },
+   {
+    "text": "Kopra",
+    "answer": "Kookospalmu",
+    "source": "https://en.wikipedia.org/wiki/Copra"
+   },
+   {
+    "text": "Tequila",
+    "answer": "Agaave",
+    "source": "https://en.wikipedia.org/wiki/Tequila"
+   },
+   {
+    "text": "Rommi",
+    "answer": "Sokeriruoko",
+    "source": "https://en.wikipedia.org/wiki/Rum"
+   },
+   {
+    "text": "Sake",
+    "answer": "Riisi",
+    "source": "https://en.wikipedia.org/wiki/Sake"
+   },
+   {
+    "text": "Tofu",
+    "answer": "Soijapapu",
+    "source": "https://en.wikipedia.org/wiki/Tofu"
+   },
+   {
+    "text": "Sahrami",
+    "answer": "Krookus",
+    "source": "https://en.wikipedia.org/wiki/Crocus_sativus"
+   },
+   {
+    "text": "Tapioka",
+    "answer": "Maniokki",
+    "source": "https://en.wikipedia.org/wiki/Tapioca"
    }
   ]
  }
