@@ -70,6 +70,22 @@
 #roundEnd input:checked + span { background: var(--gold); }
 #reportStatus { text-align: center; }
 
+/* Short screens (iPhone SE): all ten tiles must show above the pass button. */
+@media (max-height: 620px) {
+    .q-top { padding: calc(4px + env(safe-area-inset-top)) 0 4px; }
+    #scores { margin-bottom: 6px; }
+    #scores li { padding: 3px 10px; }
+    #question { padding: 7px 12px; font-size: 17px; line-height: 1.2; }
+    #status { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 8px; margin-bottom: 6px; }
+    #status span { min-height: 0; }
+    #status span:empty { display: none; }
+    #status strong { font-size: 15px; }
+    #tiles { gap: 8px; }
+    #tiles button { min-height: 44px; padding: 4px 6px; font-size: 14px; box-shadow: 0 3px 0 var(--orange-deep); }
+    #quizGame .q-bar { padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+    #quizGame .q-primary { min-height: 46px; }
+}
+
 /* ─── Answer sheet ──────────────────────────────────────────────────────── */
 .q-sheet-wrap { position: fixed; inset: 0; z-index: 200; display: flex; align-items: flex-end; justify-content: center; background: rgba(2, 25, 30, 0.55); }
 .q-sheet { width: 100%; max-width: 520px; max-height: 85vh; max-height: 85dvh; overflow-y: auto; padding: 14px 14px calc(10px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: var(--card); color: var(--ink); text-align: center; }
@@ -81,6 +97,14 @@
 .q-choices.truefalse { grid-template-columns: 1fr; }
 .q-choice { min-height: 48px; padding: 6px; border-radius: 12px; white-space: normal; background: var(--blue); }
 .q-choice:disabled { opacity: 0.25; }
+
+@media (max-height: 620px) {
+    .q-sheet { max-height: 95vh; max-height: 95dvh; }
+    .q-sheet h3 { margin: 2px 0 8px; font-size: 19px; }
+    .q-choices { gap: 6px; }
+    .q-choice { min-height: 44px; }
+    .q-sheet .q-link { margin-top: 2px; }
+}
 
 /* ─── Final ─────────────────────────────────────────────────────────────── */
 #standings { list-style-position: inside; margin: 16px 0; padding: 0; }
