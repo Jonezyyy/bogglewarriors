@@ -488,5 +488,3058 @@
     "source": "https://en.wikipedia.org/wiki/P%C3%A9tanque"
    }
   ]
+ },
+ {
+  "id": "suomi-12",
+  "area": "suomi",
+  "type": "truefalse",
+  "question": "Rajoittuuko maakunta mereen?",
+  "options": [
+   {
+    "text": "Keski-Suomi",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Central_Finland"
+   },
+   {
+    "text": "Päijät-Häme",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/P%C3%A4ij%C3%A4t-H%C3%A4me"
+   },
+   {
+    "text": "Kymenlaakso",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Hamina"
+   },
+   {
+    "text": "Kainuu",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Kainuu"
+   },
+   {
+    "text": "Pohjanmaa",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Ostrobothnia_(region)"
+   },
+   {
+    "text": "Pirkanmaa",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Pirkanmaa"
+   },
+   {
+    "text": "Lappi",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Finnish_Lapland"
+   },
+   {
+    "text": "Uusimaa",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Uusimaa"
+   },
+   {
+    "text": "Satakunta",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Satakunta"
+   },
+   {
+    "text": "Pohjois-Savo",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/North_Savo"
+   }
+  ]
+ },
+ {
+  "id": "suomi-13",
+  "area": "suomi",
+  "type": "truefalse",
+  "question": "Onko hän ollut Suomen presidentti?",
+  "options": [
+   {
+    "text": "Paavo Lipponen",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/List_of_presidents_of_Finland"
+   },
+   {
+    "text": "Väinö Tanner",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/List_of_presidents_of_Finland"
+   },
+   {
+    "text": "Elisabeth Rehn",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/List_of_presidents_of_Finland"
+   },
+   {
+    "text": "J. V. Snellman",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/List_of_presidents_of_Finland"
+   },
+   {
+    "text": "Johannes Virolainen",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/List_of_presidents_of_Finland"
+   },
+   {
+    "text": "Risto Ryti",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_presidents_of_Finland"
+   },
+   {
+    "text": "K. J. Ståhlberg",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_presidents_of_Finland"
+   },
+   {
+    "text": "P. E. Svinhufvud",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_presidents_of_Finland"
+   },
+   {
+    "text": "Mauno Koivisto",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_presidents_of_Finland"
+   },
+   {
+    "text": "Kyösti Kallio",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_presidents_of_Finland"
+   }
+  ]
+ },
+ {
+  "id": "suomi-14",
+  "area": "suomi",
+  "type": "order",
+  "question": "Järjestä presidentit virkaan astumisen mukaan (1 = ensimmäinen)",
+  "options": [
+   {
+    "text": "Ahtisaari",
+    "answer": 10,
+    "source": "https://en.wikipedia.org/wiki/List_of_presidents_of_Finland"
+   },
+   {
+    "text": "Ryti",
+    "answer": 5,
+    "source": "https://en.wikipedia.org/wiki/List_of_presidents_of_Finland"
+   },
+   {
+    "text": "Kallio",
+    "answer": 4,
+    "source": "https://en.wikipedia.org/wiki/List_of_presidents_of_Finland"
+   },
+   {
+    "text": "Svinhufvud",
+    "answer": 3,
+    "source": "https://en.wikipedia.org/wiki/List_of_presidents_of_Finland"
+   },
+   {
+    "text": "Ståhlberg",
+    "answer": 1,
+    "source": "https://en.wikipedia.org/wiki/List_of_presidents_of_Finland"
+   },
+   {
+    "text": "Kekkonen",
+    "answer": 8,
+    "source": "https://en.wikipedia.org/wiki/List_of_presidents_of_Finland"
+   },
+   {
+    "text": "Koivisto",
+    "answer": 9,
+    "source": "https://en.wikipedia.org/wiki/List_of_presidents_of_Finland"
+   },
+   {
+    "text": "Paasikivi",
+    "answer": 7,
+    "source": "https://en.wikipedia.org/wiki/List_of_presidents_of_Finland"
+   },
+   {
+    "text": "Mannerheim",
+    "answer": 6,
+    "source": "https://en.wikipedia.org/wiki/List_of_presidents_of_Finland"
+   },
+   {
+    "text": "Relander",
+    "answer": 2,
+    "source": "https://en.wikipedia.org/wiki/List_of_presidents_of_Finland"
+   }
+  ]
+ },
+ {
+  "id": "suomi-16",
+  "area": "suomi",
+  "type": "choice",
+  "question": "Missä maakunnassa kaupunki on?",
+  "choices": [
+   "Pirkanmaa",
+   "Satakunta",
+   "Kymenlaakso",
+   "Etelä-Savo",
+   "Kainuu",
+   "Varsinais-Suomi",
+   "Etelä-Karjala",
+   "Pohjois-Savo",
+   "Kanta-Häme"
+  ],
+  "options": [
+   {
+    "text": "Rauma",
+    "answer": "Satakunta",
+    "source": "https://en.wikipedia.org/wiki/Rauma,_Finland"
+   },
+   {
+    "text": "Nokia",
+    "answer": "Pirkanmaa",
+    "source": "https://en.wikipedia.org/wiki/Pirkanmaa"
+   },
+   {
+    "text": "Mikkeli",
+    "answer": "Etelä-Savo",
+    "source": "https://en.wikipedia.org/wiki/South_Savo"
+   },
+   {
+    "text": "Savonlinna",
+    "answer": "Etelä-Savo",
+    "source": "https://en.wikipedia.org/wiki/South_Savo"
+   },
+   {
+    "text": "Imatra",
+    "answer": "Etelä-Karjala",
+    "source": "https://en.wikipedia.org/wiki/South_Karelia"
+   },
+   {
+    "text": "Valkeakoski",
+    "answer": "Pirkanmaa",
+    "source": "https://en.wikipedia.org/wiki/Pirkanmaa"
+   },
+   {
+    "text": "Hamina",
+    "answer": "Kymenlaakso",
+    "source": "https://en.wikipedia.org/wiki/Hamina"
+   },
+   {
+    "text": "Kouvola",
+    "answer": "Kymenlaakso",
+    "source": "https://en.wikipedia.org/wiki/Kymenlaakso"
+   },
+   {
+    "text": "Kuhmo",
+    "answer": "Kainuu",
+    "source": "https://en.wikipedia.org/wiki/Kainuu"
+   },
+   {
+    "text": "Salo",
+    "answer": "Varsinais-Suomi",
+    "source": "https://en.wikipedia.org/wiki/Salo,_Finland"
+   }
+  ]
+ },
+ {
+  "id": "suomi-18",
+  "area": "suomi",
+  "type": "number",
+  "question": "Minä vuonna?",
+  "options": [
+   {
+    "text": "Itsenäisyysjulistus",
+    "answer": 1917,
+    "source": "https://finland.fi/?p=3141"
+   },
+   {
+    "text": "Talvisota alkoi",
+    "answer": 1939,
+    "source": "https://finland.fi/?p=3141"
+   },
+   {
+    "text": "Olympialaiset Hki",
+    "answer": 1952,
+    "source": "https://finland.fi/?p=3141"
+   },
+   {
+    "text": "Suomi liittyi EU:hun",
+    "answer": 1995,
+    "source": "https://finland.fi/?p=3141"
+   },
+   {
+    "text": "Lordi voitti viisut",
+    "answer": 2006,
+    "source": "https://finland.fi/?p=106589"
+   },
+   {
+    "text": "YK:n jäseneksi",
+    "answer": 1955,
+    "source": "https://finland.fi/?p=3141"
+   },
+   {
+    "text": "Eurot käteisenä",
+    "answer": 2002,
+    "source": "https://ecb.europa.eu/euro/changeover/2002/html/index.fi.html"
+   },
+   {
+    "text": "Suomi Natoon",
+    "answer": 2023,
+    "source": "https://finland.fi/?p=3141"
+   },
+   {
+    "text": "1. lätkän MM-kulta",
+    "answer": 1995,
+    "source": "https://www.iihf.com/en/events/2021/ww/news/67399/history"
+   },
+   {
+    "text": "Sisällissota alkoi",
+    "answer": 1918,
+    "source": "https://finland.fi/?p=3141"
+   }
+  ]
+ },
+ {
+  "id": "suomi-19",
+  "area": "suomi",
+  "type": "truefalse",
+  "question": "Onko tämä Suomen kansallispuisto?",
+  "options": [
+   {
+    "text": "Pallas-Yllästunturi",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_national_parks_of_Finland"
+   },
+   {
+    "text": "Ahvenisto",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/List_of_national_parks_of_Finland"
+   },
+   {
+    "text": "Seurasaari",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/List_of_national_parks_of_Finland"
+   },
+   {
+    "text": "Korkeasaari",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/List_of_national_parks_of_Finland"
+   },
+   {
+    "text": "Repovesi",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_national_parks_of_Finland"
+   },
+   {
+    "text": "Oulanka",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_national_parks_of_Finland"
+   },
+   {
+    "text": "Linnansaari",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_national_parks_of_Finland"
+   },
+   {
+    "text": "Nuuksio",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_national_parks_of_Finland"
+   },
+   {
+    "text": "Koli",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_national_parks_of_Finland"
+   },
+   {
+    "text": "Pyynikki",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/List_of_national_parks_of_Finland"
+   }
+  ]
+ },
+ {
+  "id": "suomi-21",
+  "area": "suomi",
+  "type": "order",
+  "question": "Järjestä asukasluvun mukaan (1 = suurin)",
+  "options": [
+   {
+    "text": "Turku",
+    "answer": 6,
+    "source": "https://tietolahde.fi/kunnat/"
+   },
+   {
+    "text": "Espoo",
+    "answer": 2,
+    "source": "https://tietolahde.fi/kunnat/"
+   },
+   {
+    "text": "Oulu",
+    "answer": 5,
+    "source": "https://tietolahde.fi/kunnat/"
+   },
+   {
+    "text": "Kuopio",
+    "answer": 8,
+    "source": "https://tietolahde.fi/kunnat/"
+   },
+   {
+    "text": "Helsinki",
+    "answer": 1,
+    "source": "https://tietolahde.fi/kunnat/"
+   },
+   {
+    "text": "Pori",
+    "answer": 10,
+    "source": "https://tietolahde.fi/kunnat/"
+   },
+   {
+    "text": "Jyväskylä",
+    "answer": 7,
+    "source": "https://tietolahde.fi/kunnat/"
+   },
+   {
+    "text": "Vantaa",
+    "answer": 4,
+    "source": "https://tietolahde.fi/kunnat/"
+   },
+   {
+    "text": "Tampere",
+    "answer": 3,
+    "source": "https://tietolahde.fi/kunnat/"
+   },
+   {
+    "text": "Lahti",
+    "answer": 9,
+    "source": "https://tietolahde.fi/kunnat/"
+   }
+  ]
+ },
+ {
+  "id": "maantiede-11",
+  "area": "maantiede",
+  "type": "choice",
+  "question": "Minkä maan pääkaupunki?",
+  "choices": [
+   "Australia",
+   "Kanada",
+   "Turkki",
+   "Brasilia",
+   "Marokko",
+   "Vietnam",
+   "Peru",
+   "Kenia",
+   "Norja",
+   "Islanti",
+   "Argentiina",
+   "Egypti",
+   "Thaimaa",
+   "Chile"
+  ],
+  "options": [
+   {
+    "text": "Brasília",
+    "answer": "Brasilia",
+    "source": "https://en.wikipedia.org/wiki/List_of_national_capitals_by_latitude"
+   },
+   {
+    "text": "Rabat",
+    "answer": "Marokko",
+    "source": "https://en.wikipedia.org/wiki/List_of_national_capitals_by_latitude"
+   },
+   {
+    "text": "Ankara",
+    "answer": "Turkki",
+    "source": "https://en.wikipedia.org/wiki/List_of_national_capitals_by_latitude"
+   },
+   {
+    "text": "Oslo",
+    "answer": "Norja",
+    "source": "https://en.wikipedia.org/wiki/List_of_national_capitals_by_latitude"
+   },
+   {
+    "text": "Canberra",
+    "answer": "Australia",
+    "source": "https://en.wikipedia.org/wiki/List_of_national_capitals_by_latitude"
+   },
+   {
+    "text": "Reykjavík",
+    "answer": "Islanti",
+    "source": "https://en.wikipedia.org/wiki/List_of_national_capitals_by_latitude"
+   },
+   {
+    "text": "Hanoi",
+    "answer": "Vietnam",
+    "source": "https://en.wikipedia.org/wiki/List_of_national_capitals_by_latitude"
+   },
+   {
+    "text": "Lima",
+    "answer": "Peru",
+    "source": "https://en.wikipedia.org/wiki/List_of_national_capitals_by_latitude"
+   },
+   {
+    "text": "Ottawa",
+    "answer": "Kanada",
+    "source": "https://en.wikipedia.org/wiki/List_of_national_capitals_by_latitude"
+   },
+   {
+    "text": "Nairobi",
+    "answer": "Kenia",
+    "source": "https://en.wikipedia.org/wiki/List_of_national_capitals_by_latitude"
+   }
+  ]
+ },
+ {
+  "id": "maantiede-12",
+  "area": "maantiede",
+  "type": "truefalse",
+  "question": "Onko maalla merenrantaa?",
+  "options": [
+   {
+    "text": "Portugali",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_length_of_coastline"
+   },
+   {
+    "text": "Nepal",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_length_of_coastline"
+   },
+   {
+    "text": "Vietnam",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_length_of_coastline"
+   },
+   {
+    "text": "Mongolia",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_length_of_coastline"
+   },
+   {
+    "text": "Jordania",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_length_of_coastline"
+   },
+   {
+    "text": "Namibia",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_length_of_coastline"
+   },
+   {
+    "text": "Slovenia",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_length_of_coastline"
+   },
+   {
+    "text": "Bolivia",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_length_of_coastline"
+   },
+   {
+    "text": "Sveitsi",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_length_of_coastline"
+   },
+   {
+    "text": "Itävalta",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_length_of_coastline"
+   }
+  ]
+ },
+ {
+  "id": "maantiede-13",
+  "area": "maantiede",
+  "type": "truefalse",
+  "question": "Kulkeeko päiväntasaaja maan läpi?",
+  "options": [
+   {
+    "text": "Intia",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Equator"
+   },
+   {
+    "text": "Kenia",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Equator"
+   },
+   {
+    "text": "Brasilia",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Equator"
+   },
+   {
+    "text": "Thaimaa",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Equator"
+   },
+   {
+    "text": "Ecuador",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Equator"
+   },
+   {
+    "text": "Uganda",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Equator"
+   },
+   {
+    "text": "Indonesia",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Equator"
+   },
+   {
+    "text": "Kolumbia",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Equator"
+   },
+   {
+    "text": "Egypti",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Equator"
+   },
+   {
+    "text": "Meksiko",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Equator"
+   }
+  ]
+ },
+ {
+  "id": "maantiede-14",
+  "area": "maantiede",
+  "type": "choice",
+  "question": "Missä maassa vuori on?",
+  "choices": [
+   "Japani",
+   "Tansania",
+   "Italia",
+   "Kreikka",
+   "Ruotsi",
+   "Argentiina",
+   "Venäjä",
+   "Norja",
+   "Yhdysvallat",
+   "Chile",
+   "Turkki",
+   "Sveitsi"
+  ],
+  "options": [
+   {
+    "text": "Elbrus",
+    "answer": "Venäjä",
+    "source": "https://en.wikipedia.org/wiki/Mount_Elbrus"
+   },
+   {
+    "text": "Olympos",
+    "answer": "Kreikka",
+    "source": "https://en.wikipedia.org/wiki/Mount_Olympus"
+   },
+   {
+    "text": "Vesuvius",
+    "answer": "Italia",
+    "source": "https://en.wikipedia.org/wiki/Mount_Vesuvius"
+   },
+   {
+    "text": "Denali",
+    "answer": "Yhdysvallat",
+    "source": "https://en.wikipedia.org/wiki/List_of_mountain_peaks_by_prominence"
+   },
+   {
+    "text": "Fuji",
+    "answer": "Japani",
+    "source": "https://en.wikipedia.org/wiki/List_of_mountain_peaks_by_prominence"
+   },
+   {
+    "text": "Kilimanjaro",
+    "answer": "Tansania",
+    "source": "https://en.wikipedia.org/wiki/List_of_mountain_peaks_by_prominence"
+   },
+   {
+    "text": "Kebnekaise",
+    "answer": "Ruotsi",
+    "source": "https://en.wikipedia.org/wiki/Kebnekaise"
+   },
+   {
+    "text": "Aconcagua",
+    "answer": "Argentiina",
+    "source": "https://en.wikipedia.org/wiki/List_of_mountain_peaks_by_prominence"
+   },
+   {
+    "text": "Galdhøpiggen",
+    "answer": "Norja",
+    "source": "https://en.wikipedia.org/wiki/Galdh%C3%B8piggen"
+   },
+   {
+    "text": "Etna",
+    "answer": "Italia",
+    "source": "https://en.wikipedia.org/wiki/List_of_mountain_peaks_by_prominence"
+   }
+  ]
+ },
+ {
+  "id": "maantiede-15",
+  "area": "maantiede",
+  "type": "order",
+  "question": "Järjestä asukasluvun mukaan (1 = suurin)",
+  "options": [
+   {
+    "text": "Australia",
+    "answer": 7,
+    "source": "https://www.worldometers.info/world-population/population-by-country/"
+   },
+   {
+    "text": "Yhdysvallat",
+    "answer": 2,
+    "source": "https://www.worldometers.info/world-population/population-by-country/"
+   },
+   {
+    "text": "Saksa",
+    "answer": 5,
+    "source": "https://www.worldometers.info/world-population/population-by-country/"
+   },
+   {
+    "text": "Espanja",
+    "answer": 6,
+    "source": "https://www.worldometers.info/world-population/population-by-country/"
+   },
+   {
+    "text": "Intia",
+    "answer": 1,
+    "source": "https://www.worldometers.info/world-population/population-by-country/"
+   },
+   {
+    "text": "Brasilia",
+    "answer": 3,
+    "source": "https://www.worldometers.info/world-population/population-by-country/"
+   },
+   {
+    "text": "Islanti",
+    "answer": 10,
+    "source": "https://www.worldometers.info/world-population/population-by-country/"
+   },
+   {
+    "text": "Viro",
+    "answer": 9,
+    "source": "https://www.worldometers.info/world-population/population-by-country/"
+   },
+   {
+    "text": "Meksiko",
+    "answer": 4,
+    "source": "https://www.worldometers.info/world-population/population-by-country/"
+   },
+   {
+    "text": "Ruotsi",
+    "answer": 8,
+    "source": "https://www.worldometers.info/world-population/population-by-country/"
+   }
+  ]
+ },
+ {
+  "id": "maantiede-16",
+  "area": "maantiede",
+  "type": "order",
+  "question": "Järjestä pääkaupungit pohjoisesta etelään (1 = pohjoisin)",
+  "options": [
+   {
+    "text": "Pretoria",
+    "answer": 9,
+    "source": "https://en.wikipedia.org/wiki/List_of_national_capitals_by_latitude"
+   },
+   {
+    "text": "Kairo",
+    "answer": 7,
+    "source": "https://en.wikipedia.org/wiki/List_of_national_capitals_by_latitude"
+   },
+   {
+    "text": "Wellington",
+    "answer": 10,
+    "source": "https://en.wikipedia.org/wiki/List_of_national_capitals_by_latitude"
+   },
+   {
+    "text": "Pariisi",
+    "answer": 5,
+    "source": "https://en.wikipedia.org/wiki/List_of_national_capitals_by_latitude"
+   },
+   {
+    "text": "Helsinki",
+    "answer": 2,
+    "source": "https://en.wikipedia.org/wiki/List_of_national_capitals_by_latitude"
+   },
+   {
+    "text": "Rooma",
+    "answer": 6,
+    "source": "https://en.wikipedia.org/wiki/List_of_national_capitals_by_latitude"
+   },
+   {
+    "text": "Nairobi",
+    "answer": 8,
+    "source": "https://en.wikipedia.org/wiki/List_of_national_capitals_by_latitude"
+   },
+   {
+    "text": "Reykjavík",
+    "answer": 1,
+    "source": "https://en.wikipedia.org/wiki/List_of_national_capitals_by_latitude"
+   },
+   {
+    "text": "Berliini",
+    "answer": 4,
+    "source": "https://en.wikipedia.org/wiki/List_of_national_capitals_by_latitude"
+   },
+   {
+    "text": "Kööpenhamina",
+    "answer": 3,
+    "source": "https://en.wikipedia.org/wiki/List_of_national_capitals_by_latitude"
+   }
+  ]
+ },
+ {
+  "id": "maantiede-18",
+  "area": "maantiede",
+  "type": "truefalse",
+  "question": "Kuuluuko maa Euroopan unioniin?",
+  "options": [
+   {
+    "text": "Serbia",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Member_state_of_the_European_Union"
+   },
+   {
+    "text": "Bulgaria",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Member_state_of_the_European_Union"
+   },
+   {
+    "text": "Kroatia",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Member_state_of_the_European_Union"
+   },
+   {
+    "text": "Albania",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Member_state_of_the_European_Union"
+   },
+   {
+    "text": "Sveitsi",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Member_state_of_the_European_Union"
+   },
+   {
+    "text": "Norja",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Member_state_of_the_European_Union"
+   },
+   {
+    "text": "Slovakia",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Member_state_of_the_European_Union"
+   },
+   {
+    "text": "Malta",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Member_state_of_the_European_Union"
+   },
+   {
+    "text": "Kypros",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Member_state_of_the_European_Union"
+   },
+   {
+    "text": "Islanti",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Member_state_of_the_European_Union"
+   }
+  ]
+ },
+ {
+  "id": "maantiede-19",
+  "area": "maantiede",
+  "type": "choice",
+  "question": "Minkä meren tai valtameren saari?",
+  "choices": [
+   "Välimeri",
+   "Itämeri",
+   "Intian valtameri",
+   "Tyyni valtameri",
+   "Atlantti",
+   "Karibianmeri"
+  ],
+  "options": [
+   {
+    "text": "Saarenmaa",
+    "answer": "Itämeri",
+    "source": "https://en.wikipedia.org/wiki/Saaremaa"
+   },
+   {
+    "text": "Gotlanti",
+    "answer": "Itämeri",
+    "source": "https://en.wikipedia.org/wiki/Gotland"
+   },
+   {
+    "text": "Mauritius",
+    "answer": "Intian valtameri",
+    "source": "https://en.wikipedia.org/wiki/Mauritius"
+   },
+   {
+    "text": "Fidži",
+    "answer": "Tyyni valtameri",
+    "source": "https://en.wikipedia.org/wiki/Fiji"
+   },
+   {
+    "text": "Sisilia",
+    "answer": "Välimeri",
+    "source": "https://en.wikipedia.org/wiki/Sicily"
+   },
+   {
+    "text": "Kreeta",
+    "answer": "Välimeri",
+    "source": "https://en.wikipedia.org/wiki/Crete"
+   },
+   {
+    "text": "Bornholm",
+    "answer": "Itämeri",
+    "source": "https://en.wikipedia.org/wiki/Bornholm"
+   },
+   {
+    "text": "Madagaskar",
+    "answer": "Intian valtameri",
+    "source": "https://en.wikipedia.org/wiki/Madagascar"
+   },
+   {
+    "text": "Mallorca",
+    "answer": "Välimeri",
+    "source": "https://en.wikipedia.org/wiki/Mallorca"
+   },
+   {
+    "text": "Havaiji",
+    "answer": "Tyyni valtameri",
+    "source": "https://en.wikipedia.org/wiki/Hawaii"
+   }
+  ]
+ },
+ {
+  "id": "maantiede-20",
+  "area": "maantiede",
+  "type": "order",
+  "question": "Järjestä korkeuden mukaan (1 = korkein)",
+  "options": [
+   {
+    "text": "Galdhøpiggen",
+    "answer": 8,
+    "source": "https://en.wikipedia.org/wiki/Galdh%C3%B8piggen"
+   },
+   {
+    "text": "Elbrus",
+    "answer": 5,
+    "source": "https://en.wikipedia.org/wiki/Mount_Elbrus"
+   },
+   {
+    "text": "Kilimanjaro",
+    "answer": 4,
+    "source": "https://en.wikipedia.org/wiki/List_of_mountain_peaks_by_prominence"
+   },
+   {
+    "text": "Kebnekaise",
+    "answer": 9,
+    "source": "https://en.wikipedia.org/wiki/Kebnekaise"
+   },
+   {
+    "text": "Denali",
+    "answer": 3,
+    "source": "https://en.wikipedia.org/wiki/List_of_mountain_peaks_by_prominence"
+   },
+   {
+    "text": "Mount Everest",
+    "answer": 1,
+    "source": "https://en.wikipedia.org/wiki/List_of_mountain_peaks_by_prominence"
+   },
+   {
+    "text": "Aconcagua",
+    "answer": 2,
+    "source": "https://en.wikipedia.org/wiki/List_of_mountain_peaks_by_prominence"
+   },
+   {
+    "text": "Fuji",
+    "answer": 7,
+    "source": "https://en.wikipedia.org/wiki/List_of_mountain_peaks_by_prominence"
+   },
+   {
+    "text": "Mont Blanc",
+    "answer": 6,
+    "source": "https://en.wikipedia.org/wiki/List_of_mountain_peaks_by_prominence"
+   },
+   {
+    "text": "Halti",
+    "answer": 10,
+    "source": "https://en.wikipedia.org/wiki/Halti"
+   }
+  ]
+ },
+ {
+  "id": "historia-12",
+  "area": "historia",
+  "type": "number",
+  "question": "Minä vuonna?",
+  "options": [
+   {
+    "text": "Bastiljin valtaus",
+    "answer": 1789,
+    "source": "https://en.wikipedia.org/wiki/Storming_of_the_Bastille"
+   },
+   {
+    "text": "Kolumbus Amerikkaan",
+    "answer": 1492,
+    "source": "https://en.wikipedia.org/wiki/Christopher_Columbus"
+   },
+   {
+    "text": "Titanic upposi",
+    "answer": 1912,
+    "source": "https://en.wikipedia.org/wiki/Titanic"
+   },
+   {
+    "text": "Waterloon taistelu",
+    "answer": 1815,
+    "source": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   },
+   {
+    "text": "1. maailmansota alkoi",
+    "answer": 1914,
+    "source": "https://en.wikipedia.org/wiki/World_War_I"
+   },
+   {
+    "text": "Neuvostoliitto hajosi",
+    "answer": 1991,
+    "source": "https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union"
+   },
+   {
+    "text": "WTC-iskut",
+    "answer": 2001,
+    "source": "https://en.wikipedia.org/wiki/September_11_attacks"
+   },
+   {
+    "text": "Berliinin muuri murtui",
+    "answer": 1989,
+    "source": "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall"
+   },
+   {
+    "text": "Ihminen Kuuhun",
+    "answer": 1969,
+    "source": "https://en.wikipedia.org/wiki/Apollo_11"
+   },
+   {
+    "text": "2. maailmansota päättyi",
+    "answer": 1945,
+    "source": "https://en.wikipedia.org/wiki/World_War_II"
+   }
+  ]
+ },
+ {
+  "id": "historia-13",
+  "area": "historia",
+  "type": "truefalse",
+  "question": "Oliko hän Rooman keisari?",
+  "options": [
+   {
+    "text": "Augustus",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_Roman_emperors"
+   },
+   {
+    "text": "Hannibal",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Hannibal"
+   },
+   {
+    "text": "Perikles",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Pericles"
+   },
+   {
+    "text": "Nero",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_Roman_emperors"
+   },
+   {
+    "text": "Cicero",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Cicero"
+   },
+   {
+    "text": "Trajanus",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_Roman_emperors"
+   },
+   {
+    "text": "Julius Caesar",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Roman_emperor"
+   },
+   {
+    "text": "Spartacus",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Spartacus"
+   },
+   {
+    "text": "Hadrianus",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_Roman_emperors"
+   },
+   {
+    "text": "Caligula",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_Roman_emperors"
+   }
+  ]
+ },
+ {
+  "id": "historia-14",
+  "area": "historia",
+  "type": "choice",
+  "question": "Minkä maan hallitsija tai johtaja?",
+  "choices": [
+   "Ranska",
+   "Venäjä",
+   "Englanti",
+   "Ruotsi",
+   "Intia",
+   "Etelä-Afrikka",
+   "Saksa",
+   "Kiina",
+   "Espanja",
+   "Itävalta"
+  ],
+  "options": [
+   {
+    "text": "Ludvig XIV",
+    "answer": "Ranska",
+    "source": "https://en.wikipedia.org/wiki/Louis_XIV"
+   },
+   {
+    "text": "Kustaa II Aadolf",
+    "answer": "Ruotsi",
+    "source": "https://en.wikipedia.org/wiki/Gustavus_Adolphus"
+   },
+   {
+    "text": "Henrik VIII",
+    "answer": "Englanti",
+    "source": "https://en.wikipedia.org/wiki/Henry_VIII"
+   },
+   {
+    "text": "Mao Zedong",
+    "answer": "Kiina",
+    "source": "https://en.wikipedia.org/wiki/Mao_Zedong"
+   },
+   {
+    "text": "Katariina Suuri",
+    "answer": "Venäjä",
+    "source": "https://en.wikipedia.org/wiki/Catherine_the_Great"
+   },
+   {
+    "text": "Indira Gandhi",
+    "answer": "Intia",
+    "source": "https://en.wikipedia.org/wiki/Indira_Gandhi"
+   },
+   {
+    "text": "Bismarck",
+    "answer": "Saksa",
+    "source": "https://en.wikipedia.org/wiki/Otto_von_Bismarck"
+   },
+   {
+    "text": "Nelson Mandela",
+    "answer": "Etelä-Afrikka",
+    "source": "https://en.wikipedia.org/wiki/Presidency_of_Nelson_Mandela"
+   },
+   {
+    "text": "Pietari Suuri",
+    "answer": "Venäjä",
+    "source": "https://en.wikipedia.org/wiki/Peter_the_Great"
+   },
+   {
+    "text": "Napoleon",
+    "answer": "Ranska",
+    "source": "https://en.wikipedia.org/wiki/Napoleon"
+   }
+  ]
+ },
+ {
+  "id": "historia-15",
+  "area": "historia",
+  "type": "order",
+  "question": "Järjestä ajallisesti (1 = vanhin)",
+  "options": [
+   {
+    "text": "Isaac Newton",
+    "answer": 6,
+    "source": "https://en.wikipedia.org/wiki/Isaac_Newton"
+   },
+   {
+    "text": "Kleopatra",
+    "answer": 1,
+    "source": "https://en.wikipedia.org/wiki/Cleopatra"
+   },
+   {
+    "text": "Jeanne d'Arc",
+    "answer": 4,
+    "source": "https://en.wikipedia.org/wiki/Joan_of_Arc"
+   },
+   {
+    "text": "Leonardo da Vinci",
+    "answer": 5,
+    "source": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci"
+   },
+   {
+    "text": "Albert Einstein",
+    "answer": 9,
+    "source": "https://en.wikipedia.org/wiki/Albert_Einstein"
+   },
+   {
+    "text": "Napoleon",
+    "answer": 7,
+    "source": "https://en.wikipedia.org/wiki/Napoleon"
+   },
+   {
+    "text": "Elvis Presley",
+    "answer": 10,
+    "source": "https://en.wikipedia.org/wiki/Elvis_Presley"
+   },
+   {
+    "text": "Tšingis-kaani",
+    "answer": 3,
+    "source": "https://en.wikipedia.org/wiki/Genghis_Khan"
+   },
+   {
+    "text": "Charles Darwin",
+    "answer": 8,
+    "source": "https://en.wikipedia.org/wiki/Charles_Darwin"
+   },
+   {
+    "text": "Kaarle Suuri",
+    "answer": 2,
+    "source": "https://en.wikipedia.org/wiki/Charlemagne"
+   }
+  ]
+ },
+ {
+  "id": "historia-16",
+  "area": "historia",
+  "type": "truefalse",
+  "question": "Tapahtuiko tämä ennen vuotta 1500?",
+  "options": [
+   {
+    "text": "Uskonpuhdistus",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Reformation"
+   },
+   {
+    "text": "Musta surma",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Black_Death"
+   },
+   {
+    "text": "30-vuotinen sota",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Thirty_Years%27_War"
+   },
+   {
+    "text": "Kolumbuksen matka",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Christopher_Columbus"
+   },
+   {
+    "text": "Lontoon suurpalo",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Great_Fire_of_London"
+   },
+   {
+    "text": "Gutenbergin Raamattu",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Gutenberg_Bible"
+   },
+   {
+    "text": "Magna Carta",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Magna_Carta"
+   },
+   {
+    "text": "Amerikan itsenäisyys",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/American_Revolution"
+   },
+   {
+    "text": "Ristiretket alkoivat",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Crusades"
+   },
+   {
+    "text": "Ranskan vallankumous",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/French_Revolution"
+   }
+  ]
+ },
+ {
+  "id": "historia-17",
+  "area": "historia",
+  "type": "choice",
+  "question": "Mille sivilisaatiolle tämä kuului?",
+  "choices": [
+   "Egypti",
+   "Rooma",
+   "Kreikka",
+   "Maya",
+   "Inka",
+   "Kiina",
+   "Viikingit",
+   "Persia",
+   "Atsteekit"
+  ],
+  "options": [
+   {
+    "text": "Machu Picchu",
+    "answer": "Inka",
+    "source": "https://en.wikipedia.org/wiki/Machu_Picchu"
+   },
+   {
+    "text": "Chichén Itzá",
+    "answer": "Maya",
+    "source": "https://en.wikipedia.org/wiki/Chichen_Itza"
+   },
+   {
+    "text": "Terrakotta-armeija",
+    "answer": "Kiina",
+    "source": "https://en.wikipedia.org/wiki/Terracotta_Army"
+   },
+   {
+    "text": "Gladiaattorit",
+    "answer": "Rooma",
+    "source": "https://en.wikipedia.org/wiki/Gladiator"
+   },
+   {
+    "text": "Riimukivet",
+    "answer": "Viikingit",
+    "source": "https://en.wikipedia.org/wiki/Runestone"
+   },
+   {
+    "text": "Parthenon",
+    "answer": "Kreikka",
+    "source": "https://en.wikipedia.org/wiki/Parthenon"
+   },
+   {
+    "text": "Colosseum",
+    "answer": "Rooma",
+    "source": "https://en.wikipedia.org/wiki/Colosseum"
+   },
+   {
+    "text": "Demokratian synty",
+    "answer": "Kreikka",
+    "source": "https://en.wikipedia.org/wiki/Democracy"
+   },
+   {
+    "text": "Hieroglyfit",
+    "answer": "Egypti",
+    "source": "https://en.wikipedia.org/wiki/Egyptian_hieroglyphs"
+   },
+   {
+    "text": "Faaraot",
+    "answer": "Egypti",
+    "source": "https://en.wikipedia.org/wiki/Pharaoh"
+   }
+  ]
+ },
+ {
+  "id": "historia-18",
+  "area": "historia",
+  "type": "truefalse",
+  "question": "Osallistuiko maa toiseen maailmansotaan?",
+  "options": [
+   {
+    "text": "Portugali",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Participants_in_World_War_II"
+   },
+   {
+    "text": "Australia",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Participants_in_World_War_II"
+   },
+   {
+    "text": "Brasilia",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Participants_in_World_War_II"
+   },
+   {
+    "text": "Sveitsi",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Participants_in_World_War_II"
+   },
+   {
+    "text": "Italia",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Participants_in_World_War_II"
+   },
+   {
+    "text": "Japani",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Participants_in_World_War_II"
+   },
+   {
+    "text": "Puola",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Participants_in_World_War_II"
+   },
+   {
+    "text": "Kanada",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Participants_in_World_War_II"
+   },
+   {
+    "text": "Irlanti",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Participants_in_World_War_II"
+   },
+   {
+    "text": "Ruotsi",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Participants_in_World_War_II"
+   }
+  ]
+ },
+ {
+  "id": "historia-20",
+  "area": "historia",
+  "type": "order",
+  "question": "Järjestä ajallisesti (1 = vanhin)",
+  "options": [
+   {
+    "text": "Viikinkiaika alkoi",
+    "answer": 6,
+    "source": "https://en.wikipedia.org/wiki/Viking_Age"
+   },
+   {
+    "text": "Renessanssi",
+    "answer": 7,
+    "source": "https://en.wikipedia.org/wiki/Renaissance"
+   },
+   {
+    "text": "Antiikin olympiakisat",
+    "answer": 3,
+    "source": "https://en.wikipedia.org/wiki/Ancient_Olympic_Games"
+   },
+   {
+    "text": "Länsi-Rooma kaatui",
+    "answer": 5,
+    "source": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire"
+   },
+   {
+    "text": "Rooman tasavalta",
+    "answer": 4,
+    "source": "https://en.wikipedia.org/wiki/Roman_Republic"
+   },
+   {
+    "text": "Teollinen vallankumous",
+    "answer": 9,
+    "source": "https://en.wikipedia.org/wiki/Industrial_Revolution"
+   },
+   {
+    "text": "Kivikausi alkoi",
+    "answer": 1,
+    "source": "https://en.wikipedia.org/wiki/Stone_Age"
+   },
+   {
+    "text": "Valistuksen aika",
+    "answer": 8,
+    "source": "https://en.wikipedia.org/wiki/Age_of_Enlightenment"
+   },
+   {
+    "text": "Kylmä sota",
+    "answer": 10,
+    "source": "https://en.wikipedia.org/wiki/Cold_War"
+   },
+   {
+    "text": "Pronssikausi alkoi",
+    "answer": 2,
+    "source": "https://en.wikipedia.org/wiki/Bronze_Age"
+   }
+  ]
+ },
+ {
+  "id": "historia-21",
+  "area": "historia",
+  "type": "truefalse",
+  "question": "Oliko alue joskus Rooman valtakunnassa?",
+  "options": [
+   {
+    "text": "Irlanti",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Hiberno-Roman_relations"
+   },
+   {
+    "text": "Islanti",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/History_of_Iceland"
+   },
+   {
+    "text": "Englanti",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Roman_Empire"
+   },
+   {
+    "text": "Israel",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Roman_Empire"
+   },
+   {
+    "text": "Japani",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/History_of_Japan"
+   },
+   {
+    "text": "Kreikka",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Roman_Empire"
+   },
+   {
+    "text": "Norja",
+    "answer": false,
+    "source": "https://roman-empire.net/?p=13997"
+   },
+   {
+    "text": "Suomi",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/History_of_Finland"
+   },
+   {
+    "text": "Espanja",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Roman_Empire"
+   },
+   {
+    "text": "Egypti",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Roman_Empire"
+   }
+  ]
+ },
+ {
+  "id": "luonto-11",
+  "area": "luonto",
+  "type": "truefalse",
+  "question": "Onko eläin nisäkäs?",
+  "options": [
+   {
+    "text": "Mursu",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Walrus"
+   },
+   {
+    "text": "Hai",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Shark"
+   },
+   {
+    "text": "Mustekala",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Octopus"
+   },
+   {
+    "text": "Lepakko",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Mammal"
+   },
+   {
+    "text": "Krokotiili",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Mammal"
+   },
+   {
+    "text": "Vesinokkaeläin",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Mammal"
+   },
+   {
+    "text": "Siili",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Mammal"
+   },
+   {
+    "text": "Delfiini",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Mammal"
+   },
+   {
+    "text": "Sammakko",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Frog"
+   },
+   {
+    "text": "Pingviini",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Penguin"
+   }
+  ]
+ },
+ {
+  "id": "luonto-12",
+  "area": "luonto",
+  "type": "truefalse",
+  "question": "Onko puu havupuu?",
+  "options": [
+   {
+    "text": "Vaahtera",
+    "answer": false,
+    "source": "https://www.upmmetsa.fi/siteassets/yhteiset/pdft/opasvihkoset/metsiemme-puita-upm-opasvihko.pdf"
+   },
+   {
+    "text": "Koivu",
+    "answer": false,
+    "source": "https://www.upmmetsa.fi/siteassets/yhteiset/pdft/opasvihkoset/metsiemme-puita-upm-opasvihko.pdf"
+   },
+   {
+    "text": "Kataja",
+    "answer": true,
+    "source": "https://www.upmmetsa.fi/siteassets/yhteiset/pdft/opasvihkoset/metsiemme-puita-upm-opasvihko.pdf"
+   },
+   {
+    "text": "Haapa",
+    "answer": false,
+    "source": "https://www.upmmetsa.fi/siteassets/yhteiset/pdft/opasvihkoset/metsiemme-puita-upm-opasvihko.pdf"
+   },
+   {
+    "text": "Pihlaja",
+    "answer": false,
+    "source": "https://www.upmmetsa.fi/siteassets/yhteiset/pdft/opasvihkoset/metsiemme-puita-upm-opasvihko.pdf"
+   },
+   {
+    "text": "Mänty",
+    "answer": true,
+    "source": "https://www.upmmetsa.fi/siteassets/yhteiset/pdft/opasvihkoset/metsiemme-puita-upm-opasvihko.pdf"
+   },
+   {
+    "text": "Marjakuusi",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Taxus_baccata"
+   },
+   {
+    "text": "Kuusi",
+    "answer": true,
+    "source": "https://www.upmmetsa.fi/siteassets/yhteiset/pdft/opasvihkoset/metsiemme-puita-upm-opasvihko.pdf"
+   },
+   {
+    "text": "Tammi",
+    "answer": false,
+    "source": "https://www.upmmetsa.fi/siteassets/yhteiset/pdft/opasvihkoset/metsiemme-puita-upm-opasvihko.pdf"
+   },
+   {
+    "text": "Lehtikuusi",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Larch"
+   }
+  ]
+ },
+ {
+  "id": "luonto-13",
+  "area": "luonto",
+  "type": "order",
+  "question": "Järjestä keskietäisyyden mukaan Auringosta (1 = lähin)",
+  "options": [
+   {
+    "text": "Mars",
+    "answer": 4,
+    "source": "https://science.nasa.gov/solar-system/planet-sizes-and-locations-in-our-solar-system/"
+   },
+   {
+    "text": "Neptunus",
+    "answer": 9,
+    "source": "https://science.nasa.gov/solar-system/planet-sizes-and-locations-in-our-solar-system/"
+   },
+   {
+    "text": "Ceres",
+    "answer": 5,
+    "source": "https://science.nasa.gov/solar-system/planet-sizes-and-locations-in-our-solar-system/"
+   },
+   {
+    "text": "Venus",
+    "answer": 2,
+    "source": "https://science.nasa.gov/solar-system/planet-sizes-and-locations-in-our-solar-system/"
+   },
+   {
+    "text": "Maa",
+    "answer": 3,
+    "source": "https://science.nasa.gov/solar-system/planet-sizes-and-locations-in-our-solar-system/"
+   },
+   {
+    "text": "Pluto",
+    "answer": 10,
+    "source": "https://science.nasa.gov/solar-system/planet-sizes-and-locations-in-our-solar-system/"
+   },
+   {
+    "text": "Jupiter",
+    "answer": 6,
+    "source": "https://science.nasa.gov/solar-system/planet-sizes-and-locations-in-our-solar-system/"
+   },
+   {
+    "text": "Merkurius",
+    "answer": 1,
+    "source": "https://science.nasa.gov/solar-system/planet-sizes-and-locations-in-our-solar-system/"
+   },
+   {
+    "text": "Uranus",
+    "answer": 8,
+    "source": "https://science.nasa.gov/solar-system/planet-sizes-and-locations-in-our-solar-system/"
+   },
+   {
+    "text": "Saturnus",
+    "answer": 7,
+    "source": "https://science.nasa.gov/solar-system/planet-sizes-and-locations-in-our-solar-system/"
+   }
+  ]
+ },
+ {
+  "id": "luonto-14",
+  "area": "luonto",
+  "type": "choice",
+  "question": "Mikä on alkuaineen kemiallinen merkki?",
+  "choices": [
+   "Au",
+   "Ag",
+   "Fe",
+   "Cu",
+   "Pb",
+   "Sn",
+   "Na",
+   "K",
+   "Hg",
+   "W",
+   "Ku",
+   "Ra",
+   "Ho",
+   "Ti"
+  ],
+  "options": [
+   {
+    "text": "Kupari",
+    "answer": "Cu",
+    "source": "https://www.loc.gov/everyday-mysteries/chemistry/item/chemical-elements/"
+   },
+   {
+    "text": "Tina",
+    "answer": "Sn",
+    "source": "https://www.loc.gov/everyday-mysteries/chemistry/item/chemical-elements/"
+   },
+   {
+    "text": "Natrium",
+    "answer": "Na",
+    "source": "https://www.loc.gov/everyday-mysteries/chemistry/item/chemical-elements/"
+   },
+   {
+    "text": "Hopea",
+    "answer": "Ag",
+    "source": "https://www.loc.gov/everyday-mysteries/chemistry/item/chemical-elements/"
+   },
+   {
+    "text": "Elohopea",
+    "answer": "Hg",
+    "source": "https://www.loc.gov/everyday-mysteries/chemistry/item/chemical-elements/"
+   },
+   {
+    "text": "Rauta",
+    "answer": "Fe",
+    "source": "https://www.loc.gov/everyday-mysteries/chemistry/item/chemical-elements/"
+   },
+   {
+    "text": "Volframi",
+    "answer": "W",
+    "source": "https://www.loc.gov/everyday-mysteries/chemistry/item/chemical-elements/"
+   },
+   {
+    "text": "Lyijy",
+    "answer": "Pb",
+    "source": "https://www.loc.gov/everyday-mysteries/chemistry/item/chemical-elements/"
+   },
+   {
+    "text": "Kalium",
+    "answer": "K",
+    "source": "https://www.loc.gov/everyday-mysteries/chemistry/item/chemical-elements/"
+   },
+   {
+    "text": "Kulta",
+    "answer": "Au",
+    "source": "https://www.loc.gov/everyday-mysteries/chemistry/item/chemical-elements/"
+   }
+  ]
+ },
+ {
+  "id": "luonto-16",
+  "area": "luonto",
+  "type": "truefalse",
+  "question": "Nukkuuko eläin Suomessa talviunta tai horrosta?",
+  "options": [
+   {
+    "text": "Orava",
+    "answer": false,
+    "source": "https://www.hel.fi/static/ymk/esitteet/talventaikaa.pdf"
+   },
+   {
+    "text": "Hirvi",
+    "answer": false,
+    "source": "https://www.hel.fi/static/ymk/esitteet/talventaikaa.pdf"
+   },
+   {
+    "text": "Kettu",
+    "answer": false,
+    "source": "https://www.hel.fi/static/ymk/esitteet/talventaikaa.pdf"
+   },
+   {
+    "text": "Karhu",
+    "answer": true,
+    "source": "https://www.hel.fi/static/ymk/esitteet/talventaikaa.pdf"
+   },
+   {
+    "text": "Susi",
+    "answer": false,
+    "source": "https://www.hel.fi/static/ymk/esitteet/talventaikaa.pdf"
+   },
+   {
+    "text": "Jänis",
+    "answer": false,
+    "source": "https://www.hel.fi/static/ymk/esitteet/talventaikaa.pdf"
+   },
+   {
+    "text": "Sammakko",
+    "answer": true,
+    "source": "https://www.hel.fi/static/ymk/esitteet/talventaikaa.pdf"
+   },
+   {
+    "text": "Lepakko",
+    "answer": true,
+    "source": "https://www.hel.fi/static/ymk/esitteet/talventaikaa.pdf"
+   },
+   {
+    "text": "Siili",
+    "answer": true,
+    "source": "https://www.hel.fi/static/ymk/esitteet/talventaikaa.pdf"
+   },
+   {
+    "text": "Kyy",
+    "answer": true,
+    "source": "https://www.hel.fi/static/ymk/esitteet/talventaikaa.pdf"
+   }
+  ]
+ },
+ {
+  "id": "luonto-17",
+  "area": "luonto",
+  "type": "order",
+  "question": "Järjestä täysikasvuisen painon mukaan (1 = painavin)",
+  "options": [
+   {
+    "text": "Afrikannorsu",
+    "answer": 2,
+    "source": "https://en.wikipedia.org/wiki/List_of_largest_mammals"
+   },
+   {
+    "text": "Päästäinen",
+    "answer": 9,
+    "source": "https://en.wikipedia.org/wiki/Common_shrew"
+   },
+   {
+    "text": "Kirahvi",
+    "answer": 3,
+    "source": "https://en.wikipedia.org/wiki/List_of_largest_mammals"
+   },
+   {
+    "text": "Kettu",
+    "answer": 7,
+    "source": "https://en.wikipedia.org/wiki/Red_fox"
+   },
+   {
+    "text": "Hirvi",
+    "answer": 4,
+    "source": "https://en.wikipedia.org/wiki/List_of_largest_mammals"
+   },
+   {
+    "text": "Orava",
+    "answer": 8,
+    "source": "https://en.wikipedia.org/wiki/Red_squirrel"
+   },
+   {
+    "text": "Tiikeri",
+    "answer": 5,
+    "source": "https://en.wikipedia.org/wiki/List_of_largest_mammals"
+   },
+   {
+    "text": "Kimalainen",
+    "answer": 10,
+    "source": "https://www.sare.org/publications/managing-alternative-pollinators/chapter-five-bumble-bees/natural-history-of-bumble-bees/"
+   },
+   {
+    "text": "Sinivalas",
+    "answer": 1,
+    "source": "https://en.wikipedia.org/wiki/List_of_largest_mammals"
+   },
+   {
+    "text": "Susi",
+    "answer": 6,
+    "source": "https://en.wikipedia.org/wiki/List_of_largest_mammals"
+   }
+  ]
+ },
+ {
+  "id": "luonto-18",
+  "area": "luonto",
+  "type": "choice",
+  "question": "Mikä elin tekee tämän?",
+  "choices": [
+   "Sydän",
+   "Keuhkot",
+   "Munuaiset",
+   "Maksa",
+   "Haima",
+   "Aivot",
+   "Mahalaukku",
+   "Ohutsuoli",
+   "Iho",
+   "Kilpirauhanen",
+   "Perna",
+   "Sappirakko"
+  ],
+  "options": [
+   {
+    "text": "Tuottaa insuliinia",
+    "answer": "Haima",
+    "source": "https://www.merckmanuals.com/home/hormonal-and-metabolic-disorders/biology-of-the-endocrine-system/endocrine-glands"
+   },
+   {
+    "text": "Haihduttaa hikeä",
+    "answer": "Iho",
+    "source": "https://en.wikipedia.org/wiki/Perspiration"
+   },
+   {
+    "text": "Ohjaa ajattelua",
+    "answer": "Aivot",
+    "source": "https://www.merckmanuals.com/home/multimedia/table/major-organ-systems"
+   },
+   {
+    "text": "Imee ravinteet",
+    "answer": "Ohutsuoli",
+    "source": "https://peda.net/id/eb13798394ae1:file/download/defd94e2e75bd3d27351cbf855fdfb1c99971d66/Tiivistelm%C3%A4t%20ihmisen%20biologia%201.pdf"
+   },
+   {
+    "text": "Tuottaa tyroksiinia",
+    "answer": "Kilpirauhanen",
+    "source": "https://en.wikipedia.org/wiki/Thyroid"
+   },
+   {
+    "text": "Vaihtaa kaasut",
+    "answer": "Keuhkot",
+    "source": "https://peda.net/id/eb13798394ae1:file/download/defd94e2e75bd3d27351cbf855fdfb1c99971d66/Tiivistelm%C3%A4t%20ihmisen%20biologia%201.pdf"
+   },
+   {
+    "text": "Muodostaa virtsan",
+    "answer": "Munuaiset",
+    "source": "https://peda.net/id/eb13798394ae1:file/download/defd94e2e75bd3d27351cbf855fdfb1c99971d66/Tiivistelm%C3%A4t%20ihmisen%20biologia%201.pdf"
+   },
+   {
+    "text": "Erittää suolahappoa",
+    "answer": "Mahalaukku",
+    "source": "https://en.wikipedia.org/wiki/Stomach"
+   },
+   {
+    "text": "Pumppaa verta",
+    "answer": "Sydän",
+    "source": "https://peda.net/id/eb13798394ae1:file/download/defd94e2e75bd3d27351cbf855fdfb1c99971d66/Tiivistelm%C3%A4t%20ihmisen%20biologia%201.pdf"
+   },
+   {
+    "text": "Tuottaa sappea",
+    "answer": "Maksa",
+    "source": "https://peda.net/id/eb13798394ae1:file/download/defd94e2e75bd3d27351cbf855fdfb1c99971d66/Tiivistelm%C3%A4t%20ihmisen%20biologia%201.pdf"
+   }
+  ]
+ },
+ {
+  "id": "luonto-19",
+  "area": "luonto",
+  "type": "truefalse",
+  "question": "Onko tämä alkuaine?",
+  "options": [
+   {
+    "text": "Ilma",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Chemical_element"
+   },
+   {
+    "text": "Rauta",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Chemical_element"
+   },
+   {
+    "text": "Uraani",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Chemical_element"
+   },
+   {
+    "text": "Pronssi",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Bronze"
+   },
+   {
+    "text": "Helium",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Chemical_element"
+   },
+   {
+    "text": "Teräs",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Steel"
+   },
+   {
+    "text": "Happi",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Chemical_element"
+   },
+   {
+    "text": "Vesi",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Chemical_element"
+   },
+   {
+    "text": "Suola",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Salt"
+   },
+   {
+    "text": "Hiili",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Chemical_element"
+   }
+  ]
+ },
+ {
+  "id": "luonto-20",
+  "area": "luonto",
+  "type": "truefalse",
+  "question": "Onko lintu Suomessa muuttolintu?",
+  "options": [
+   {
+    "text": "Haarapääsky",
+    "answer": true,
+    "source": "https://www.birdlife.fi/havainnot/muuttolintujen-saapuminen/"
+   },
+   {
+    "text": "Teeri",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Black_grouse"
+   },
+   {
+    "text": "Kiuru",
+    "answer": true,
+    "source": "https://www.birdlife.fi/havainnot/muuttolintujen-saapuminen/"
+   },
+   {
+    "text": "Laulujoutsen",
+    "answer": true,
+    "source": "https://www.birdlife.fi/havainnot/muuttolintujen-saapuminen/"
+   },
+   {
+    "text": "Talitiainen",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Great_tit"
+   },
+   {
+    "text": "Korppi",
+    "answer": false,
+    "source": "https://www.vaasa.fi/en/living/freetime/naturevaasa/birdlife/vaasa-birdlife/coniferous-forest-birds/common-raven/"
+   },
+   {
+    "text": "Tervapääsky",
+    "answer": true,
+    "source": "https://www.birdlife.fi/havainnot/muuttolintujen-saapuminen/"
+   },
+   {
+    "text": "Metso",
+    "answer": false,
+    "source": "https://metsa.fi/wp-content/uploads/2024/10/lintukortit.pdf"
+   },
+   {
+    "text": "Närhi",
+    "answer": false,
+    "source": "https://www.vaasa.fi/en/living/freetime/naturevaasa/birdlife/vaasa-birdlife/coniferous-forest-birds/eurasian-jay/"
+   },
+   {
+    "text": "Kurki",
+    "answer": true,
+    "source": "https://www.birdlife.fi/havainnot/muuttolintujen-saapuminen/"
+   }
+  ]
+ },
+ {
+  "id": "kulttuuri-11",
+  "area": "kulttuuri",
+  "type": "choice",
+  "question": "Kuka maalasi tai veisti teoksen?",
+  "choices": [
+   "da Vinci",
+   "van Gogh",
+   "Munch",
+   "Picasso",
+   "Michelangelo",
+   "Gallen-Kallela",
+   "Edelfelt",
+   "Simberg",
+   "Dalí",
+   "Vermeer",
+   "Monet",
+   "Rembrandt",
+   "Schjerfbeck"
+  ],
+  "options": [
+   {
+    "text": "Huuto",
+    "answer": "Munch",
+    "source": "https://en.wikipedia.org/wiki/The_Scream"
+   },
+   {
+    "text": "Tyttö ja helmikorvakoru",
+    "answer": "Vermeer",
+    "source": "https://en.wikipedia.org/wiki/Girl_with_a_Pearl_Earring"
+   },
+   {
+    "text": "Tähtikirkas yö",
+    "answer": "van Gogh",
+    "source": "https://en.wikipedia.org/wiki/The_Starry_Night"
+   },
+   {
+    "text": "Daavid-patsas",
+    "answer": "Michelangelo",
+    "source": "https://en.wikipedia.org/wiki/David_(Michelangelo)"
+   },
+   {
+    "text": "Muistin pysyvyys",
+    "answer": "Dalí",
+    "source": "https://en.wikipedia.org/wiki/The_Persistence_of_Memory"
+   },
+   {
+    "text": "Aino-taru",
+    "answer": "Gallen-Kallela",
+    "source": "https://en.wikipedia.org/wiki/Akseli_Gallen-Kallela"
+   },
+   {
+    "text": "Haavoittunut enkeli",
+    "answer": "Simberg",
+    "source": "https://en.wikipedia.org/wiki/The_Wounded_Angel"
+   },
+   {
+    "text": "Lapsen ruumissaatto",
+    "answer": "Edelfelt",
+    "source": "https://en.wikipedia.org/wiki/Albert_Edelfelt"
+   },
+   {
+    "text": "Mona Lisa",
+    "answer": "da Vinci",
+    "source": "https://en.wikipedia.org/wiki/Mona_Lisa"
+   },
+   {
+    "text": "Guernica",
+    "answer": "Picasso",
+    "source": "https://en.wikipedia.org/wiki/Guernica_(Picasso)"
+   }
+  ]
+ },
+ {
+  "id": "kulttuuri-12",
+  "area": "kulttuuri",
+  "type": "choice",
+  "question": "Kuka sävelsi teoksen?",
+  "choices": [
+   "Sibelius",
+   "Beethoven",
+   "Mozart",
+   "Vivaldi",
+   "Tšaikovski",
+   "Bizet",
+   "Ravel",
+   "Grieg",
+   "J. Strauss nuor.",
+   "Verdi",
+   "Bach",
+   "Chopin",
+   "Wagner"
+  ],
+  "options": [
+   {
+    "text": "Carmen",
+    "answer": "Bizet",
+    "source": "https://en.wikipedia.org/wiki/Carmen"
+   },
+   {
+    "text": "Neljä vuodenaikaa",
+    "answer": "Vivaldi",
+    "source": "https://en.wikipedia.org/wiki/The_Four_Seasons_(Vivaldi)"
+   },
+   {
+    "text": "Kuutamosonaatti",
+    "answer": "Beethoven",
+    "source": "https://en.wikipedia.org/wiki/Piano_Sonata_No._14_(Beethoven)"
+   },
+   {
+    "text": "Finlandia",
+    "answer": "Sibelius",
+    "source": "https://en.wikipedia.org/wiki/Finlandia"
+   },
+   {
+    "text": "Joutsenlampi",
+    "answer": "Tšaikovski",
+    "source": "https://en.wikipedia.org/wiki/Swan_Lake"
+   },
+   {
+    "text": "Peer Gynt",
+    "answer": "Grieg",
+    "source": "https://en.wikipedia.org/wiki/Peer_Gynt_(Grieg)"
+   },
+   {
+    "text": "Boléro",
+    "answer": "Ravel",
+    "source": "https://en.wikipedia.org/wiki/Bol%C3%A9ro"
+   },
+   {
+    "text": "Aida",
+    "answer": "Verdi",
+    "source": "https://en.wikipedia.org/wiki/Aida"
+   },
+   {
+    "text": "Tonava kaunoinen",
+    "answer": "J. Strauss nuor.",
+    "source": "https://en.wikipedia.org/wiki/The_Blue_Danube"
+   },
+   {
+    "text": "Taikahuilu",
+    "answer": "Mozart",
+    "source": "https://en.wikipedia.org/wiki/The_Magic_Flute"
+   }
+  ]
+ },
+ {
+  "id": "kulttuuri-13",
+  "area": "kulttuuri",
+  "type": "truefalse",
+  "question": "Onko yhtye suomalainen?",
+  "options": [
+   {
+    "text": "Scorpions",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Scorpions_(band)"
+   },
+   {
+    "text": "Apulanta",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Apulanta"
+   },
+   {
+    "text": "The Rasmus",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/The_Rasmus"
+   },
+   {
+    "text": "ABBA",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/ABBA"
+   },
+   {
+    "text": "HIM",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/HIM_(Finnish_band)"
+   },
+   {
+    "text": "Lordi",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Lordi"
+   },
+   {
+    "text": "Metallica",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Metallica"
+   },
+   {
+    "text": "Nightwish",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Nightwish"
+   },
+   {
+    "text": "a-ha",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/A-ha"
+   },
+   {
+    "text": "Europe",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Europe_(band)"
+   }
+  ]
+ },
+ {
+  "id": "kulttuuri-15",
+  "area": "kulttuuri",
+  "type": "truefalse",
+  "question": "Onko laji kesäolympialaisissa 2024 mukana?",
+  "options": [
+   {
+    "text": "Skeittaus",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/2024_Summer_Olympics"
+   },
+   {
+    "text": "Pesäpallo",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/2024_Summer_Olympics"
+   },
+   {
+    "text": "Squash",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/2024_Summer_Olympics"
+   },
+   {
+    "text": "Keilailu",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/2024_Summer_Olympics"
+   },
+   {
+    "text": "Miekkailu",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/2024_Summer_Olympics"
+   },
+   {
+    "text": "Suunnistus",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/2024_Summer_Olympics"
+   },
+   {
+    "text": "Curling",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/2024_Summer_Olympics"
+   },
+   {
+    "text": "Surffaus",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/2024_Summer_Olympics"
+   },
+   {
+    "text": "Golf",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/2024_Summer_Olympics"
+   },
+   {
+    "text": "Breaking",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/2024_Summer_Olympics"
+   }
+  ]
+ },
+ {
+  "id": "kulttuuri-17",
+  "area": "kulttuuri",
+  "type": "truefalse",
+  "question": "Onko tämä Shakespearen näytelmä?",
+  "options": [
+   {
+    "text": "Kuningas Lear",
+    "answer": true,
+    "source": "https://folger.edu/explore/shakespeares-works/all-works"
+   },
+   {
+    "text": "Macbeth",
+    "answer": true,
+    "source": "https://folger.edu/explore/shakespeares-works/all-works"
+   },
+   {
+    "text": "Kirsikkapuisto",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/The_Cherry_Orchard"
+   },
+   {
+    "text": "Faust",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Goethe%27s_Faust"
+   },
+   {
+    "text": "Myrsky",
+    "answer": true,
+    "source": "https://folger.edu/explore/shakespeares-works/all-works"
+   },
+   {
+    "text": "Saituri",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/The_Miser"
+   },
+   {
+    "text": "Othello",
+    "answer": true,
+    "source": "https://folger.edu/explore/shakespeares-works/all-works"
+   },
+   {
+    "text": "Nukkekoti",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/A_Doll%27s_House"
+   },
+   {
+    "text": "Hamlet",
+    "answer": true,
+    "source": "https://folger.edu/explore/shakespeares-works/all-works"
+   },
+   {
+    "text": "Seitsemän veljestä",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Seitsem%C3%A4n_veljest%C3%A4"
+   }
+  ]
+ },
+ {
+  "id": "kulttuuri-18",
+  "area": "kulttuuri",
+  "type": "choice",
+  "question": "Mihin soitinryhmään soitin kuuluu?",
+  "choices": [
+   "Jousisoittimet",
+   "Puupuhaltimet",
+   "Vaskipuhaltimet",
+   "Lyömäsoittimet",
+   "Kosketinsoittimet"
+  ],
+  "options": [
+   {
+    "text": "Trumpetti",
+    "answer": "Vaskipuhaltimet",
+    "source": "https://en.wikipedia.org/wiki/Orchestra"
+   },
+   {
+    "text": "Kontrabasso",
+    "answer": "Jousisoittimet",
+    "source": "https://en.wikipedia.org/wiki/Orchestra"
+   },
+   {
+    "text": "Ksylofoni",
+    "answer": "Lyömäsoittimet",
+    "source": "https://en.wikipedia.org/wiki/Orchestra"
+   },
+   {
+    "text": "Viulu",
+    "answer": "Jousisoittimet",
+    "source": "https://en.wikipedia.org/wiki/Orchestra"
+   },
+   {
+    "text": "Patarummut",
+    "answer": "Lyömäsoittimet",
+    "source": "https://en.wikipedia.org/wiki/Orchestra"
+   },
+   {
+    "text": "Huilu",
+    "answer": "Puupuhaltimet",
+    "source": "https://en.wikipedia.org/wiki/Orchestra"
+   },
+   {
+    "text": "Saksofoni",
+    "answer": "Puupuhaltimet",
+    "source": "https://en.wikipedia.org/wiki/Saxophone"
+   },
+   {
+    "text": "Tuuba",
+    "answer": "Vaskipuhaltimet",
+    "source": "https://en.wikipedia.org/wiki/Orchestra"
+   },
+   {
+    "text": "Sello",
+    "answer": "Jousisoittimet",
+    "source": "https://en.wikipedia.org/wiki/Orchestra"
+   },
+   {
+    "text": "Klarinetti",
+    "answer": "Puupuhaltimet",
+    "source": "https://en.wikipedia.org/wiki/Orchestra"
+   }
+  ]
+ },
+ {
+  "id": "suomi-11",
+  "area": "suomi",
+  "type": "truefalse",
+  "question": "Onko tämä Suomen kaupunki Lapissa?",
+  "options": [
+   {
+    "text": "Kemijärvi",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Municipalities_of_Lapland"
+   },
+   {
+    "text": "Oulu",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Municipalities_of_Lapland"
+   },
+   {
+    "text": "Ylivieska",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Municipalities_of_Lapland"
+   },
+   {
+    "text": "Kokkola",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Municipalities_of_Lapland"
+   },
+   {
+    "text": "Kemi",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Municipalities_of_Lapland"
+   },
+   {
+    "text": "Iisalmi",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Municipalities_of_Lapland"
+   },
+   {
+    "text": "Kajaani",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Municipalities_of_Lapland"
+   },
+   {
+    "text": "Tornio",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Municipalities_of_Lapland"
+   },
+   {
+    "text": "Rovaniemi",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Municipalities_of_Lapland"
+   },
+   {
+    "text": "Raahe",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Municipalities_of_Lapland"
+   }
+  ]
+ },
+ {
+  "id": "suomi-15",
+  "area": "suomi",
+  "type": "order",
+  "question": "Järjestä paikkakunnat etelästä pohjoiseen (1 = eteläisin)",
+  "options": [
+   {
+    "text": "Oulu",
+    "answer": 7,
+    "source": "https://time-ok.com/coordinates/finland"
+   },
+   {
+    "text": "Turku",
+    "answer": 2,
+    "source": "https://time-ok.com/coordinates/finland"
+   },
+   {
+    "text": "Sodankylä",
+    "answer": 9,
+    "source": "https://ndacc.larc.nasa.gov/stations/sodankyla-finland"
+   },
+   {
+    "text": "Rovaniemi",
+    "answer": 8,
+    "source": "https://www.geodatos.net/en/coordinates/finland/rovaniemi"
+   },
+   {
+    "text": "Kuopio",
+    "answer": 5,
+    "source": "https://time-ok.com/coordinates/finland"
+   },
+   {
+    "text": "Ivalo",
+    "answer": 10,
+    "source": "https://www.gps-latitude-longitude.com/gps-coordinates-of-ivalo"
+   },
+   {
+    "text": "Kajaani",
+    "answer": 6,
+    "source": "https://www.geodatos.net/en/coordinates/finland/kajaani"
+   },
+   {
+    "text": "Jyväskylä",
+    "answer": 4,
+    "source": "https://time-ok.com/coordinates/finland"
+   },
+   {
+    "text": "Hanko",
+    "answer": 1,
+    "source": "https://www.latlong.net/place/hanko-finland-631.html"
+   },
+   {
+    "text": "Tampere",
+    "answer": 3,
+    "source": "https://time-ok.com/coordinates/finland"
+   }
+  ]
+ },
+ {
+  "id": "suomi-17",
+  "area": "suomi",
+  "type": "choice",
+  "question": "Missä kaupungissa nähtävyys on?",
+  "choices": [
+   "Savonlinna",
+   "Turku",
+   "Rovaniemi",
+   "Tampere",
+   "Naantali",
+   "Vantaa",
+   "Helsinki",
+   "Hämeenlinna",
+   "Porvoo",
+   "Lahti"
+  ],
+  "options": [
+   {
+    "text": "Olavinlinna",
+    "answer": "Savonlinna",
+    "source": "https://www.sttinfo.fi/tiedote/70275196/30-kotimaan-matkailuvinkkia-katso-kesaloman-suosikkikohteet?lang=fi"
+   },
+   {
+    "text": "Sibeliustalo",
+    "answer": "Lahti",
+    "source": "https://en.wikipedia.org/wiki/Sibelius_Hall"
+   },
+   {
+    "text": "Muumimaailma",
+    "answer": "Naantali",
+    "source": "https://en.wikipedia.org/wiki/Moominworld"
+   },
+   {
+    "text": "Aboa Vetus",
+    "answer": "Turku",
+    "source": "https://www.visitfinland.com/en/articles/must-visit-museums-in-finland/"
+   },
+   {
+    "text": "Heureka",
+    "answer": "Vantaa",
+    "source": "https://www.visitfinland.com/en/articles/must-visit-museums-in-finland/"
+   },
+   {
+    "text": "Ateneum",
+    "answer": "Helsinki",
+    "source": "https://www.visitfinland.com/en/articles/must-visit-museums-in-finland/"
+   },
+   {
+    "text": "Muumimuseo",
+    "answer": "Tampere",
+    "source": "https://www.visitfinland.com/en/articles/must-visit-museums-in-finland/"
+   },
+   {
+    "text": "Hämeen linna",
+    "answer": "Hämeenlinna",
+    "source": "https://www.sttinfo.fi/tiedote/70275196/30-kotimaan-matkailuvinkkia-katso-kesaloman-suosikkikohteet?lang=fi"
+   },
+   {
+    "text": "Arktikum",
+    "answer": "Rovaniemi",
+    "source": "https://www.visitfinland.com/en/articles/must-visit-museums-in-finland/"
+   },
+   {
+    "text": "Näsinneula",
+    "answer": "Tampere",
+    "source": "https://en.wikipedia.org/wiki/N%C3%A4sinneula"
+   }
+  ]
+ },
+ {
+  "id": "maantiede-17",
+  "area": "maantiede",
+  "type": "choice",
+  "question": "Minkä maan valuutta tämä on?",
+  "choices": [
+   "Japani",
+   "Iso-Britannia",
+   "Ruotsi",
+   "Puola",
+   "Intia",
+   "Kiina",
+   "Etelä-Afrikka",
+   "Unkari",
+   "Thaimaa",
+   "Sveitsi",
+   "Meksiko",
+   "Turkki",
+   "Brasilia"
+  ],
+  "options": [
+   {
+    "text": "Punta",
+    "answer": "Iso-Britannia",
+    "source": "https://ipfs.ssi.eecc.de/ipns/en.wikipedia-on-ipfs.org/wiki/List_of_circulating_currencies"
+   },
+   {
+    "text": "Kruunu",
+    "answer": "Ruotsi",
+    "source": "https://ipfs.ssi.eecc.de/ipns/en.wikipedia-on-ipfs.org/wiki/List_of_circulating_currencies"
+   },
+   {
+    "text": "Juan",
+    "answer": "Kiina",
+    "source": "https://ipfs.ssi.eecc.de/ipns/en.wikipedia-on-ipfs.org/wiki/List_of_circulating_currencies"
+   },
+   {
+    "text": "Jeni",
+    "answer": "Japani",
+    "source": "https://ipfs.ssi.eecc.de/ipns/en.wikipedia-on-ipfs.org/wiki/List_of_circulating_currencies"
+   },
+   {
+    "text": "Zloty",
+    "answer": "Puola",
+    "source": "https://ipfs.ssi.eecc.de/ipns/en.wikipedia-on-ipfs.org/wiki/List_of_circulating_currencies"
+   },
+   {
+    "text": "Rupia",
+    "answer": "Intia",
+    "source": "https://ipfs.ssi.eecc.de/ipns/en.wikipedia-on-ipfs.org/wiki/List_of_circulating_currencies"
+   },
+   {
+    "text": "Forintti",
+    "answer": "Unkari",
+    "source": "https://ipfs.ssi.eecc.de/ipns/en.wikipedia-on-ipfs.org/wiki/List_of_circulating_currencies"
+   },
+   {
+    "text": "Randi",
+    "answer": "Etelä-Afrikka",
+    "source": "https://ipfs.ssi.eecc.de/ipns/en.wikipedia-on-ipfs.org/wiki/List_of_circulating_currencies"
+   },
+   {
+    "text": "Baht",
+    "answer": "Thaimaa",
+    "source": "https://ipfs.ssi.eecc.de/ipns/en.wikipedia-on-ipfs.org/wiki/List_of_circulating_currencies"
+   },
+   {
+    "text": "Frangi",
+    "answer": "Sveitsi",
+    "source": "https://ipfs.ssi.eecc.de/ipns/en.wikipedia-on-ipfs.org/wiki/List_of_circulating_currencies"
+   }
+  ]
+ },
+ {
+  "id": "kulttuuri-14",
+  "area": "kulttuuri",
+  "type": "choice",
+  "question": "Missä lajissa hän kilpaili?",
+  "choices": [
+   "Keihäänheitto",
+   "Mäkihyppy",
+   "Formula 1",
+   "Nyrkkeily",
+   "Jalkapallo",
+   "Jääkiekko",
+   "Hiihto",
+   "Juoksu",
+   "Uinti",
+   "Suunnistus",
+   "Paini",
+   "Golf",
+   "Koripallo"
+  ],
+  "options": [
+   {
+    "text": "Hanna-Maria Seppälä",
+    "answer": "Uinti",
+    "source": "https://www.wikiwand.com/en/articles/Finnish_Sports_Personality_of_the_Year"
+   },
+   {
+    "text": "Minna Kauppi",
+    "answer": "Suunnistus",
+    "source": "https://www.wikiwand.com/en/articles/Finnish_Sports_Personality_of_the_Year"
+   },
+   {
+    "text": "Jari Litmanen",
+    "answer": "Jalkapallo",
+    "source": "https://www.wikiwand.com/en/articles/Finnish_Sports_Personality_of_the_Year"
+   },
+   {
+    "text": "Matti Nykänen",
+    "answer": "Mäkihyppy",
+    "source": "https://en.wikipedia.org/wiki/Matti_Nyk%C3%A4nen"
+   },
+   {
+    "text": "Lasse Virén",
+    "answer": "Juoksu",
+    "source": "https://en.wikipedia.org/wiki/Lasse_Vir%C3%A9n"
+   },
+   {
+    "text": "Teemu Selänne",
+    "answer": "Jääkiekko",
+    "source": "https://en.wikipedia.org/wiki/Teemu_Sel%C3%A4nne"
+   },
+   {
+    "text": "Robert Helenius",
+    "answer": "Nyrkkeily",
+    "source": "https://en.wikipedia.org/wiki/Robert_Helenius"
+   },
+   {
+    "text": "Kimi Räikkönen",
+    "answer": "Formula 1",
+    "source": "https://en.wikipedia.org/wiki/Kimi_R%C3%A4ikk%C3%B6nen"
+   },
+   {
+    "text": "Marja-Liisa Kirvesniemi",
+    "answer": "Hiihto",
+    "source": "https://en.wikipedia.org/wiki/Marja-Liisa_Kirvesniemi"
+   },
+   {
+    "text": "Tero Pitkämäki",
+    "answer": "Keihäänheitto",
+    "source": "https://www.wikiwand.com/en/articles/Finnish_Sports_Personality_of_the_Year"
+   }
+  ]
+ },
+ {
+  "id": "kulttuuri-16",
+  "area": "kulttuuri",
+  "type": "choice",
+  "question": "Kuka on kirjasarjan kirjoittaja?",
+  "choices": [
+   "J. K. Rowling",
+   "Tolkien",
+   "Astrid Lindgren",
+   "A. A. Milne",
+   "C. S. Lewis",
+   "Agatha Christie",
+   "Conan Doyle",
+   "Ian Fleming",
+   "Mauri Kunnas",
+   "Roald Dahl",
+   "Enid Blyton",
+   "Jules Verne",
+   "Tove Jansson"
+  ],
+  "options": [
+   {
+    "text": "Koiramäki",
+    "answer": "Mauri Kunnas",
+    "source": "https://www.sttinfo.fi/tiedote/72344841/mauri-kunnaksen-rakastetut-koiramaki-tarinat-nyt-yksissa-kansissa?lang=fi"
+   },
+   {
+    "text": "Peppi Pitkätossu",
+    "answer": "Astrid Lindgren",
+    "source": "https://en.wikipedia.org/wiki/List_of_children%27s_book_series"
+   },
+   {
+    "text": "Nalle Puh",
+    "answer": "A. A. Milne",
+    "source": "https://en.wikipedia.org/wiki/List_of_children%27s_book_series"
+   },
+   {
+    "text": "Sherlock Holmes",
+    "answer": "Conan Doyle",
+    "source": "https://en.wikipedia.org/wiki/Sherlock_Holmes"
+   },
+   {
+    "text": "Taru sormusten herrasta",
+    "answer": "Tolkien",
+    "source": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings"
+   },
+   {
+    "text": "Muumit",
+    "answer": "Tove Jansson",
+    "source": "https://en.wikipedia.org/wiki/Moomins"
+   },
+   {
+    "text": "James Bond",
+    "answer": "Ian Fleming",
+    "source": "https://en.wikipedia.org/wiki/James_Bond"
+   },
+   {
+    "text": "Harry Potter",
+    "answer": "J. K. Rowling",
+    "source": "https://en.wikipedia.org/wiki/List_of_children%27s_book_series"
+   },
+   {
+    "text": "Narnian tarinat",
+    "answer": "C. S. Lewis",
+    "source": "https://en.wikipedia.org/wiki/List_of_children%27s_book_series"
+   },
+   {
+    "text": "Hercule Poirot",
+    "answer": "Agatha Christie",
+    "source": "https://en.wikipedia.org/wiki/Hercule_Poirot"
+   }
+  ]
+ },
+ {
+  "id": "kulttuuri-19",
+  "area": "kulttuuri",
+  "type": "choice",
+  "question": "Mistä maasta ruokalaji on kotoisin?",
+  "choices": [
+   "Italia",
+   "Espanja",
+   "Japani",
+   "Meksiko",
+   "Unkari",
+   "Iso-Britannia",
+   "Etelä-Korea",
+   "Sveitsi",
+   "Vietnam",
+   "Intia",
+   "Ranska",
+   "Turkki",
+   "Thaimaa"
+  ],
+  "options": [
+   {
+    "text": "Risotto",
+    "answer": "Italia",
+    "source": "https://en.wikipedia.org/wiki/Risotto"
+   },
+   {
+    "text": "Pho",
+    "answer": "Vietnam",
+    "source": "https://en.wikipedia.org/wiki/Pho"
+   },
+   {
+    "text": "Kimchi",
+    "answer": "Etelä-Korea",
+    "source": "https://en.wikipedia.org/wiki/Kimchi"
+   },
+   {
+    "text": "Rösti",
+    "answer": "Sveitsi",
+    "source": "https://en.wikipedia.org/wiki/R%C3%B6sti"
+   },
+   {
+    "text": "Fish and chips",
+    "answer": "Iso-Britannia",
+    "source": "https://www.remitly.com/blog/lifestyle-culture/national-dishes-around-the-world-guide/"
+   },
+   {
+    "text": "Masala dosa",
+    "answer": "Intia",
+    "source": "https://en.wikipedia.org/wiki/Masala_dosa"
+   },
+   {
+    "text": "Paella",
+    "answer": "Espanja",
+    "source": "https://www.remitly.com/blog/lifestyle-culture/national-dishes-around-the-world-guide/"
+   },
+   {
+    "text": "Sushi",
+    "answer": "Japani",
+    "source": "https://en.wikipedia.org/wiki/Sushi"
+   },
+   {
+    "text": "Gulassi",
+    "answer": "Unkari",
+    "source": "https://www.remitly.com/blog/lifestyle-culture/national-dishes-around-the-world-guide/"
+   },
+   {
+    "text": "Guacamole",
+    "answer": "Meksiko",
+    "source": "https://en.wikipedia.org/wiki/Guacamole"
+   }
+  ]
+ },
+ {
+  "id": "kulttuuri-20",
+  "area": "kulttuuri",
+  "type": "order",
+  "question": "Järjestä elokuvat julkaisun mukaan (1 = vanhin)",
+  "options": [
+   {
+    "text": "Tähtien sota",
+    "answer": 5,
+    "source": "https://en.wikipedia.org/wiki/List_of_highest-grossing_films"
+   },
+   {
+    "text": "Tuulen viemää",
+    "answer": 1,
+    "source": "https://en.wikipedia.org/wiki/List_of_highest-grossing_films"
+   },
+   {
+    "text": "Kummisetä",
+    "answer": 4,
+    "source": "https://cs.uwaterloo.ca/~dtompkin/archive/dvdlib/pages/afi-afi100.html"
+   },
+   {
+    "text": "E.T.",
+    "answer": 6,
+    "source": "https://en.wikipedia.org/wiki/List_of_highest-grossing_films"
+   },
+   {
+    "text": "Psyko",
+    "answer": 3,
+    "source": "https://cs.uwaterloo.ca/~dtompkin/archive/dvdlib/pages/afi-afi100.html"
+   },
+   {
+    "text": "Titanic",
+    "answer": 7,
+    "source": "https://en.wikipedia.org/wiki/List_of_highest-grossing_films"
+   },
+   {
+    "text": "Barbie",
+    "answer": 10,
+    "source": "https://en.wikipedia.org/wiki/List_of_highest-grossing_films"
+   },
+   {
+    "text": "Frozen",
+    "answer": 9,
+    "source": "https://en.wikipedia.org/wiki/List_of_highest-grossing_films"
+   },
+   {
+    "text": "Avatar",
+    "answer": 8,
+    "source": "https://en.wikipedia.org/wiki/List_of_highest-grossing_films"
+   },
+   {
+    "text": "Casablanca",
+    "answer": 2,
+    "source": "https://cs.uwaterloo.ca/~dtompkin/archive/dvdlib/pages/afi-afi100.html"
+   }
+  ]
+ },
+ {
+  "id": "kulttuuri-21",
+  "area": "kulttuuri",
+  "type": "truefalse",
+  "question": "Käytetäänkö lajissa palloa?",
+  "options": [
+   {
+    "text": "Keilailu",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_ball_games"
+   },
+   {
+    "text": "Pesäpallo",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_ball_games"
+   },
+   {
+    "text": "Uinti",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Swimming_(sport)"
+   },
+   {
+    "text": "Jääkiekko",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Hockey_puck"
+   },
+   {
+    "text": "Keihäänheitto",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Javelin_throw"
+   },
+   {
+    "text": "Frisbeegolf",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Disc_golf"
+   },
+   {
+    "text": "Curling",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Curling"
+   },
+   {
+    "text": "Biljardi",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_ball_games"
+   },
+   {
+    "text": "Golf",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_ball_games"
+   },
+   {
+    "text": "Vesipallo",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/List_of_ball_games"
+   }
+  ]
  }
 ]
