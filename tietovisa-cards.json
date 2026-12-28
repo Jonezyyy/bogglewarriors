@@ -995,24 +995,24 @@
   "question": "Tapahtuiko tämä ennen vuotta 1900?",
   "options": [
    {
-    "text": "Naisten äänioikeus",
+    "text": "Fazerin Sininen syntyi",
     "answer": false,
-    "source": "https://finlandabroad.fi/web/grc/current-affairs/-/asset_publisher/h5w4iTUJhNne/content/suomi-demokratian-edellakavija-naisten-aanioikeudessa/384951"
+    "source": "https://en.wikipedia.org/wiki/Fazer_Blue"
    },
    {
     "text": "Nokia perustettiin",
     "answer": true,
-    "source": "https://business.time.com/2011/06/16/10-companies-that-radically-transformed-their-businesses/slide/nokia/"
+    "source": "https://en.wikipedia.org/wiki/Nokia"
    },
    {
     "text": "Markka käyttöön",
     "answer": true,
-    "source": "https://suomenpankki.fi/en/money-and-payments/the-markka2/historical-finnish-banknotes-and-coins"
+    "source": "https://en.wikipedia.org/wiki/Finnish_markka"
    },
    {
     "text": "Kalevala ilmestyi",
     "answer": true,
-    "source": "https://kalevalaseura.fi/en/elias-lonnrot-1802-1884/"
+    "source": "https://www.Wikipedia.org/wiki/Kalevala"
    },
    {
     "text": "Kieltolaki voimaan",
@@ -1032,7 +1032,7 @@
    {
     "text": "Suomen sota",
     "answer": true,
-    "source": "https://en.wikipedia.org/wiki/Finnish_War"
+    "source": "https://en.wikipedia.com/wiki/Finnish_War"
    },
    {
     "text": "Helsinki perustettiin",

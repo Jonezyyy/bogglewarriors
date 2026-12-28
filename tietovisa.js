@@ -73,6 +73,8 @@ function updateSetup() {
     const pick = lengths.includes(chosen) ? chosen : lengths[0];
     $('lengths').replaceChildren(...lengths.map(n => toggle('radio', 'length', n, String(n), n === pick)));
     const players = names().length;
+    // An empty second row must not start a solo game unnoticed.
+    $('startBtn').textContent = players === 1 ? 'Aloita yksinpeli' : 'Aloita peli';
     $('startBtn').disabled = !(checkedAreas().length >= 2 && players >= 1 && players <= 8 && lengths.length);
 }
 
@@ -106,7 +108,7 @@ $('setupForm').addEventListener('submit', event => {
 
 function show(id) {
     for (const section of ['setup', 'quizGame', 'final']) $(section).classList.toggle('hidden', section !== id);
-    if (id !== 'quizGame') $('roundInfo').textContent = 'Tietovisa';
+    if (id !== 'quizGame') $('roundInfo').textContent = 'Stupid 10';
     window.scrollTo(0, 0);
 }
 

@@ -1,4 +1,4 @@
-# Tietovisa (työnimi)
+# Stupid 10 (koodissa ja tiedostonimissä tietovisa)
 
 Smart10-henkinen tietovisa osana Boggle Warriors -sivustoa.
 
