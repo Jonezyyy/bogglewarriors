@@ -1,0 +1,42 @@
+/* ─── Layout ────────────────────────────────────────────────────────────── */
+#quiz { width: var(--column); margin: 0 auto; padding: 12px 0 32px; text-align: center; }
+#quiz h1, #quiz h2 { margin: 10px 0; }
+#quiz h2 { font-size: 20px; }
+#quiz .back { display: block; text-align: left; color: white; text-decoration: none; font-weight: 700; }
+#quiz form, #setup form { display: flex; flex-direction: column; gap: 10px; }
+#quiz textarea, #quiz input[type="number"] {
+    font: inherit; font-size: 18px; border: 0; border-radius: var(--radius); padding: 12px;
+    background: var(--card); color: CanvasText;
+}
+#quiz fieldset { border: 0; border-radius: var(--radius); background: var(--panel); display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+#quiz fieldset label { padding: 8px; font-weight: 700; }
+
+/* ─── Buttons ───────────────────────────────────────────────────────────── */
+#quiz .primary { background: var(--blue); box-shadow: 0 4px 0 var(--blue-deep); border-radius: var(--radius); padding: 12px 20px; margin-top: 10px; }
+#quiz .primary:disabled { opacity: 0.5; }
+#quiz .link-btn { display: block; margin: 16px auto 4px; text-decoration: underline; font-weight: 500; }
+
+/* ─── Scores and tiles ──────────────────────────────────────────────────── */
+#scores { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+#scores li { background: var(--panel); border-radius: 10px; padding: 4px 10px; font-size: 14px; }
+#scores li.turn { background: var(--gold); color: #073b44; font-weight: 800; }
+#scores li.out, #scores li.passed { opacity: 0.55; }
+#status { min-height: 1.3em; margin: 8px 0; font-weight: 700; }
+#tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#tiles button {
+    min-height: 56px; padding: 6px; white-space: normal; overflow-wrap: anywhere; border-radius: var(--radius);
+    background: linear-gradient(180deg, #ffc766, var(--orange)); box-shadow: 0 4px 0 var(--orange-deep);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+#tiles button small { display: block; font-size: 13px; }
+#tiles button:disabled { opacity: 1; }
+#tiles button.right { background: #1f8f4e; box-shadow: 0 4px 0 #125c31; }
+#tiles button.wrong { background: #b3362f; box-shadow: 0 4px 0 #75201b; }
+#tiles button.unopened { background: var(--panel); box-shadow: none; }
+#tiles button.selected { outline: 3px solid white; }
+#answer { position: sticky; bottom: 0; background: var(--card); color: CanvasText; border-radius: var(--radius); padding: 12px; margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+#answer p { width: 100%; margin: 0; font-weight: 800; }
+#answer button { background: var(--blue); border-radius: 10px; padding: 10px 14px; min-width: 44px; }
+#answer button.cancel { background: #6b7a80; }
+#answer input { width: 8em; border: 2px solid var(--blue) !important; }
+#standings { list-style-position: inside; padding: 0; font-size: 20px; }

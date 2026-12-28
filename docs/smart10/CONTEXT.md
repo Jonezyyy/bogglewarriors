@@ -1,0 +1,45 @@
+# Tietovisa (työnimi)
+
+Smart10-henkinen tietovisa osana Boggle Warriors -sivustoa.
+
+## Sanasto
+
+**Kortti**:
+Yksi kysymys ja sen kymmenen vaihtoehtoa.
+
+**Vaihtoehto**:
+Yksi kortin kymmenestä arvattavasta kohdasta, jolla on oma oikea vastauksensa ja lähteensä. Enintään noin 20 merkkiä, jotta se mahtuu laattaan.
+
+**Luonnos**:
+Tekoälyn tuottama kortti, jota tarkistava agentti ei ole vielä hyväksynyt. Ei pelattavissa.
+
+**Tarkistettu kortti**:
+Kortti, jonka tarkistava agentti on ratkaissut sokkona lähteiden perusteella samoin kuin luonnostelija. Yksikin ero tai puuttuva lähde hylkää koko kortin. Vain nämä ovat pelattavissa.
+
+**Virheilmoitus**:
+Pelaajan pelistä tekemä ilmoitus, että kortissa on virhe.
+
+**Peli**:
+Aloittajan valitsema määrä kierroksia (5, 10 tai 15). Eniten pisteitä kerännyt voittaa.
+
+**Kierros**:
+Yhden kortin pelaaminen. Vuoro kiertää vastaus kerrallaan. Jos kaikki vaihtoehdot avataan, mukana olevat tallettavat pisteensä.
+
+**Kierroksen pisteet**:
+Oikeista vastauksista kertyneet pisteet, joita ei ole vielä talletettu.
+
+**Passaus**:
+Pelaaja tallettaa kierroksen pisteensä ja jää pois loppukierrokselta.
+
+**Putoaminen**:
+Väärä vastaus vie kierroksen pisteet ja jättää pelaajan pois loppukierrokselta. Vaihtoehdon oikea vastaus paljastetaan, ja se poistuu pelistä. Kierroksen lopussa paljastetaan loputkin.
+
+**Korttityyppi**:
+Tapa, jolla kortin vaihtoehtoihin vastataan:
+- *Oikein vai väärin*: etsitään kymmenestä väitteestä todet.
+- *Valinta*: kullekin vaihtoehdolle valitaan vastaus kortin yhteisestä listasta.
+- *Järjestys*: kullekin vaihtoehdolle annetaan sen sija.
+- *Numero*: kullekin vaihtoehdolle annetaan luku.
+
+**Aihealue**:
+Jokainen kortti kuuluu yhteen: Suomi, maantiede, historia, luonto ja tiede tai kulttuuri ja urheilu. Aloittaja valitsee ennen peliä, mitkä ovat mukana, vähintään kaksi.

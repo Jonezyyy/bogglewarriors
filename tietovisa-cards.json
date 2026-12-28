@@ -1,0 +1,485 @@
+[
+ {
+  "id": "suomi-1",
+  "area": "suomi",
+  "type": "truefalse",
+  "question": "Onko kaupunki meren rannalla?",
+  "options": [
+   {
+    "text": "Kuopio",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Kuopio"
+   },
+   {
+    "text": "Rauma",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Rauma,_Finland"
+   },
+   {
+    "text": "Lahti",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Lahti"
+   },
+   {
+    "text": "Joensuu",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Joensuu"
+   },
+   {
+    "text": "Jyväskylä",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Jyv%C3%A4skyl%C3%A4"
+   },
+   {
+    "text": "Vaasa",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Vaasa"
+   },
+   {
+    "text": "Hanko",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Hanko,_Finland"
+   },
+   {
+    "text": "Kokkola",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Kokkola"
+   },
+   {
+    "text": "Tampere",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Tampere"
+   },
+   {
+    "text": "Kotka",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Kotka"
+   }
+  ]
+ },
+ {
+  "id": "maantiede-1",
+  "area": "maantiede",
+  "type": "choice",
+  "question": "Millä mantereella maa on?",
+  "choices": [
+   "Afrikka",
+   "Aasia",
+   "Etelä-Amerikka",
+   "Eurooppa"
+  ],
+  "options": [
+   {
+    "text": "Albania",
+    "answer": "Eurooppa",
+    "source": "https://en.wikipedia.org/wiki/List_of_sovereign_states_and_dependent_territories_by_continent"
+   },
+   {
+    "text": "Oman",
+    "answer": "Aasia",
+    "source": "https://en.wikipedia.org/wiki/List_of_sovereign_states_and_dependent_territories_by_continent"
+   },
+   {
+    "text": "Benin",
+    "answer": "Afrikka",
+    "source": "https://en.wikipedia.org/wiki/List_of_sovereign_states_and_dependent_territories_by_continent"
+   },
+   {
+    "text": "Guyana",
+    "answer": "Etelä-Amerikka",
+    "source": "https://en.wikipedia.org/wiki/List_of_sovereign_states_and_dependent_territories_by_continent"
+   },
+   {
+    "text": "Suriname",
+    "answer": "Etelä-Amerikka",
+    "source": "https://en.wikipedia.org/wiki/List_of_sovereign_states_and_dependent_territories_by_continent"
+   },
+   {
+    "text": "Moldova",
+    "answer": "Eurooppa",
+    "source": "https://en.wikipedia.org/wiki/List_of_sovereign_states_and_dependent_territories_by_continent"
+   },
+   {
+    "text": "Paraguay",
+    "answer": "Etelä-Amerikka",
+    "source": "https://en.wikipedia.org/wiki/List_of_sovereign_states_and_dependent_territories_by_continent"
+   },
+   {
+    "text": "Bhutan",
+    "answer": "Aasia",
+    "source": "https://en.wikipedia.org/wiki/List_of_sovereign_states_and_dependent_territories_by_continent"
+   },
+   {
+    "text": "Malawi",
+    "answer": "Afrikka",
+    "source": "https://en.wikipedia.org/wiki/List_of_sovereign_states_and_dependent_territories_by_continent"
+   },
+   {
+    "text": "Laos",
+    "answer": "Aasia",
+    "source": "https://en.wikipedia.org/wiki/List_of_sovereign_states_and_dependent_territories_by_continent"
+   }
+  ]
+ },
+ {
+  "id": "maantiede-2",
+  "area": "maantiede",
+  "type": "order",
+  "question": "Järjestä pinta-alan mukaan (1 = suurin)",
+  "options": [
+   {
+    "text": "Japani",
+    "answer": 10,
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   },
+   {
+    "text": "Venäjä",
+    "answer": 1,
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   },
+   {
+    "text": "Saudi-Arabia",
+    "answer": 7,
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   },
+   {
+    "text": "Egypti",
+    "answer": 9,
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   },
+   {
+    "text": "Kanada",
+    "answer": 2,
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   },
+   {
+    "text": "Kazakstan",
+    "answer": 6,
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   },
+   {
+    "text": "Brasilia",
+    "answer": 3,
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   },
+   {
+    "text": "Australia",
+    "answer": 4,
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   },
+   {
+    "text": "Iran",
+    "answer": 8,
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   },
+   {
+    "text": "Intia",
+    "answer": 5,
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   }
+  ]
+ },
+ {
+  "id": "historia-2",
+  "area": "historia",
+  "type": "truefalse",
+  "question": "Tapahtuiko tämä 1900-luvulla?",
+  "options": [
+   {
+    "text": "Panaman kanava auki",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Panama_Canal"
+   },
+   {
+    "text": "Kuuban ohjuskriisi",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Cuban_Missile_Crisis"
+   },
+   {
+    "text": "Napoleonin kuolema",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Napoleon"
+   },
+   {
+    "text": "Tshernobylin turma",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Chernobyl_disaster"
+   },
+   {
+    "text": "Krimin sota",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Crimean_War"
+   },
+   {
+    "text": "Waterloon taistelu",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   },
+   {
+    "text": "Korean sota alkoi",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Korean_War"
+   },
+   {
+    "text": "USA:n sisällissota",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/American_Civil_War"
+   },
+   {
+    "text": "Neuvostoliitto hajosi",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union"
+   },
+   {
+    "text": "WTC-iskut",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/September_11_attacks"
+   }
+  ]
+ },
+ {
+  "id": "luonto-1",
+  "area": "luonto",
+  "type": "choice",
+  "question": "Mihin ryhmään eläin kuuluu?",
+  "choices": [
+   "Nisäkäs",
+   "Lintu",
+   "Kala",
+   "Matelija",
+   "Sammakkoeläin"
+  ],
+  "options": [
+   {
+    "text": "Merihevonen",
+    "answer": "Kala",
+    "source": "https://en.wikipedia.org/wiki/Seahorse"
+   },
+   {
+    "text": "Delfiini",
+    "answer": "Nisäkäs",
+    "source": "https://en.wikipedia.org/wiki/Dolphin"
+   },
+   {
+    "text": "Pingviini",
+    "answer": "Lintu",
+    "source": "https://en.wikipedia.org/wiki/Penguin"
+   },
+   {
+    "text": "Vesinokkaeläin",
+    "answer": "Nisäkäs",
+    "source": "https://en.wikipedia.org/wiki/Platypus"
+   },
+   {
+    "text": "Krokotiili",
+    "answer": "Matelija",
+    "source": "https://en.wikipedia.org/wiki/Crocodile"
+   },
+   {
+    "text": "Valashai",
+    "answer": "Kala",
+    "source": "https://en.wikipedia.org/wiki/Whale_shark"
+   },
+   {
+    "text": "Salamanteri",
+    "answer": "Sammakkoeläin",
+    "source": "https://en.wikipedia.org/wiki/Salamander"
+   },
+   {
+    "text": "Lepakko",
+    "answer": "Nisäkäs",
+    "source": "https://en.wikipedia.org/wiki/Bat"
+   },
+   {
+    "text": "Merikilpikonna",
+    "answer": "Matelija",
+    "source": "https://en.wikipedia.org/wiki/Sea_turtle"
+   },
+   {
+    "text": "Strutsi",
+    "answer": "Lintu",
+    "source": "https://en.wikipedia.org/wiki/Common_ostrich"
+   }
+  ]
+ },
+ {
+  "id": "luonto-2",
+  "area": "luonto",
+  "type": "number",
+  "question": "Mikä on alkuaineen järjestysluku?",
+  "options": [
+   {
+    "text": "Hiili",
+    "answer": 6,
+    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
+   },
+   {
+    "text": "Hopea",
+    "answer": 47,
+    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
+   },
+   {
+    "text": "Happi",
+    "answer": 8,
+    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
+   },
+   {
+    "text": "Kulta",
+    "answer": 79,
+    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
+   },
+   {
+    "text": "Helium",
+    "answer": 2,
+    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
+   },
+   {
+    "text": "Natrium",
+    "answer": 11,
+    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
+   },
+   {
+    "text": "Rauta",
+    "answer": 26,
+    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
+   },
+   {
+    "text": "Typpi",
+    "answer": 7,
+    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
+   },
+   {
+    "text": "Vety",
+    "answer": 1,
+    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
+   },
+   {
+    "text": "Kupari",
+    "answer": 29,
+    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
+   }
+  ]
+ },
+ {
+  "id": "kulttuuri-1",
+  "area": "kulttuuri",
+  "type": "choice",
+  "question": "Kuka kirjoitti teoksen?",
+  "choices": [
+   "Aleksis Kivi",
+   "Tove Jansson",
+   "Väinö Linna",
+   "Mika Waltari"
+  ],
+  "options": [
+   {
+    "text": "Sinuhe egyptiläinen",
+    "answer": "Mika Waltari",
+    "source": "https://en.wikipedia.org/wiki/Mika_Waltari"
+   },
+   {
+    "text": "Nummisuutarit",
+    "answer": "Aleksis Kivi",
+    "source": "https://en.wikipedia.org/wiki/Aleksis_Kivi"
+   },
+   {
+    "text": "Pohjantähden alla",
+    "answer": "Väinö Linna",
+    "source": "https://en.wikipedia.org/wiki/V%C3%A4in%C3%B6_Linna"
+   },
+   {
+    "text": "Kihlaus",
+    "answer": "Aleksis Kivi",
+    "source": "https://www.gutenberg.org/ebooks/12795"
+   },
+   {
+    "text": "Taikatalvi",
+    "answer": "Tove Jansson",
+    "source": "https://www.celianet.fi/en/work/145184"
+   },
+   {
+    "text": "Seitsemän veljestä",
+    "answer": "Aleksis Kivi",
+    "source": "https://en.wikipedia.org/wiki/Aleksis_Kivi"
+   },
+   {
+    "text": "Mikael Karvajalka",
+    "answer": "Mika Waltari",
+    "source": "https://en.wikipedia.org/wiki/Mika_Waltari"
+   },
+   {
+    "text": "Turms, kuolematon",
+    "answer": "Mika Waltari",
+    "source": "https://en.wikipedia.org/wiki/Mika_Waltari"
+   },
+   {
+    "text": "Tuntematon sotilas",
+    "answer": "Väinö Linna",
+    "source": "https://en.wikipedia.org/wiki/V%C3%A4in%C3%B6_Linna"
+   },
+   {
+    "text": "Kesäkirja",
+    "answer": "Tove Jansson",
+    "source": "https://en.wikipedia.org/wiki/Tove_Jansson"
+   }
+  ]
+ },
+ {
+  "id": "kulttuuri-2",
+  "area": "kulttuuri",
+  "type": "truefalse",
+  "question": "Käytetäänkö lajissa mailaa?",
+  "options": [
+   {
+    "text": "Salibandy",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Floorball"
+   },
+   {
+    "text": "Squash",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Squash_(sport)"
+   },
+   {
+    "text": "Tennis",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Tennis"
+   },
+   {
+    "text": "Lentopallo",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Volleyball"
+   },
+   {
+    "text": "Koripallo",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Basketball"
+   },
+   {
+    "text": "Curling",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Curling"
+   },
+   {
+    "text": "Jääkiekko",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Ice_hockey"
+   },
+   {
+    "text": "Golf",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Golf"
+   },
+   {
+    "text": "Käsipallo",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Handball"
+   },
+   {
+    "text": "Pétanque",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/P%C3%A9tanque"
+   }
+  ]
+ }
+]

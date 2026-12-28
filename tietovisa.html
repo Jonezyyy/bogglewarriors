@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tietovisa – Boggle Warriors</title>
+    <meta name="description" content="Tietovisa 2–8 pelaajalle yhdellä puhelimella. Vastaa tai passaa.">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="images/fav_icon.svg">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="stylesheet" href="styles.css?v=32">
+    <link rel="stylesheet" href="tietovisa.css?v=1">
+</head>
+<body>
+    <main id="quiz">
+        <a class="back" href="index.html">&larr; Etusivu</a>
+
+        <section id="setup">
+            <h1>Tietovisa</h1>
+            <form id="setupForm">
+                <label for="names">Pelaajat (2–8), yksi nimi riville</label>
+                <textarea id="names" rows="4" placeholder="Aino&#10;Eero"></textarea>
+                <fieldset id="areas"><legend>Aiheet (vähintään kaksi)</legend></fieldset>
+                <fieldset id="lengths"><legend>Kierroksia</legend></fieldset>
+                <p id="setupError" role="alert"></p>
+                <button type="submit" class="primary" id="startBtn" disabled>Aloita</button>
+            </form>
+        </section>
+
+        <section id="game" class="hidden">
+            <p id="roundInfo"></p>
+            <h2 id="question"></h2>
+            <ul id="scores"></ul>
+            <p id="status" role="status" aria-live="polite"></p>
+            <div id="tiles"></div>
+            <div id="answer" class="hidden"></div>
+            <button type="button" class="primary" id="passBtn">Passaa</button>
+            <button type="button" class="primary hidden" id="nextBtn"></button>
+            <button type="button" class="link-btn" id="reportBtn">Ilmoita virhe</button>
+            <form id="reportForm" class="hidden">
+                <label for="reportText">Mikä kortissa on vialla?</label>
+                <textarea id="reportText" rows="3" maxlength="300"></textarea>
+                <button type="submit" class="primary">Lähetä</button>
+            </form>
+            <p id="reportStatus" role="status"></p>
+        </section>
+
+        <section id="final" class="hidden">
+            <h1 id="winner"></h1>
+            <ol id="standings"></ol>
+            <button type="button" class="primary" id="againBtn">Uusi peli</button>
+        </section>
+    </main>
+    <script src="tietovisa-rules.js?v=1"></script>
+    <script src="tietovisa.js?v=1"></script>
+</body>
+</html>

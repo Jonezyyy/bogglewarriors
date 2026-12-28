@@ -10,6 +10,7 @@ import {
     BOARD_CELLS, MAX_WORD_LENGTH
 } from './server-utils.js';
 import { registerDailyRoutes } from './server-daily.js';
+import { registerQuizRoutes } from './tietovisa-server.js';
 import { attachMultiplayer } from './multiplayer-server.js';
 
 const app = express();
@@ -319,6 +320,7 @@ export const dbReady = new Promise(resolve => { _resolveDbReady = resolve; });
 
 // Daily Challenge routes (registered after sanakirjaCache is ready)
 registerDailyRoutes(app, scoresDb, sanakirjaCache);
+registerQuizRoutes(app, scoresDb, requireAdmin);
 
 // Serve daily.html for /daily/* deep-links
 app.get('/daily/:date', (req, res) => {
