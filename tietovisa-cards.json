@@ -303,29 +303,29 @@
   ]
  },
  {
-  "id": "luonto-2",
+  "id": "luonto-3",
   "area": "luonto",
-  "type": "number",
-  "question": "Mikä on alkuaineen järjestysluku?",
+  "type": "order",
+  "question": "Järjestä järjestysluvun mukaan (1 = pienin)",
   "options": [
    {
     "text": "Hiili",
-    "answer": 6,
+    "answer": 3,
     "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
    },
    {
     "text": "Hopea",
-    "answer": 47,
+    "answer": 9,
     "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
    },
    {
     "text": "Happi",
-    "answer": 8,
+    "answer": 5,
     "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
    },
    {
     "text": "Kulta",
-    "answer": 79,
+    "answer": 10,
     "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
    },
    {
@@ -335,17 +335,17 @@
    },
    {
     "text": "Natrium",
-    "answer": 11,
+    "answer": 6,
     "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
    },
    {
     "text": "Rauta",
-    "answer": 26,
+    "answer": 7,
     "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
    },
    {
     "text": "Typpi",
-    "answer": 7,
+    "answer": 4,
     "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
    },
    {
@@ -355,7 +355,7 @@
    },
    {
     "text": "Kupari",
-    "answer": 29,
+    "answer": 8,
     "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
    }
   ]

@@ -39,7 +39,7 @@ Tapa, jolla kortin vaihtoehtoihin vastataan:
 - *Oikein vai väärin*: etsitään kymmenestä väitteestä todet.
 - *Valinta*: kullekin vaihtoehdolle valitaan vastaus kortin yhteisestä listasta.
 - *Järjestys*: kullekin vaihtoehdolle annetaan sen sija.
-- *Numero*: kullekin vaihtoehdolle annetaan luku.
+- *Numero*: kullekin vaihtoehdolle annetaan luku. Käytetään vain, kun tarkan luvun voi kohtuudella tietää. Muuten kortti tehdään järjestyskorttina.
 
 **Aihealue**:
 Jokainen kortti kuuluu yhteen: Suomi, maantiede, historia, luonto ja tiede tai kulttuuri ja urheilu. Aloittaja valitsee ennen peliä, mitkä ovat mukana, vähintään kaksi.
