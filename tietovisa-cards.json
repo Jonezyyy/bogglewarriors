@@ -303,64 +303,6 @@
   ]
  },
  {
-  "id": "luonto-3",
-  "area": "luonto",
-  "type": "order",
-  "question": "Järjestä järjestysluvun mukaan (1 = pienin)",
-  "options": [
-   {
-    "text": "Hiili",
-    "answer": 3,
-    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
-   },
-   {
-    "text": "Hopea",
-    "answer": 9,
-    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
-   },
-   {
-    "text": "Happi",
-    "answer": 5,
-    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
-   },
-   {
-    "text": "Kulta",
-    "answer": 10,
-    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
-   },
-   {
-    "text": "Helium",
-    "answer": 2,
-    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
-   },
-   {
-    "text": "Natrium",
-    "answer": 6,
-    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
-   },
-   {
-    "text": "Rauta",
-    "answer": 7,
-    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
-   },
-   {
-    "text": "Typpi",
-    "answer": 4,
-    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
-   },
-   {
-    "text": "Vety",
-    "answer": 1,
-    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
-   },
-   {
-    "text": "Kupari",
-    "answer": 8,
-    "source": "https://en.wikipedia.org/wiki/List_of_chemical_elements"
-   }
-  ]
- },
- {
   "id": "kulttuuri-3",
   "area": "kulttuuri",
   "type": "choice",
