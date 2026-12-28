@@ -10,7 +10,7 @@
     <link rel="icon" type="image/svg+xml" href="images/fav_icon.svg">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <link rel="stylesheet" href="styles.css?v=32">
-    <link rel="stylesheet" href="tietovisa.css?v=9">
+    <link rel="stylesheet" href="tietovisa.css?v=10">
 </head>
 <body class="quiz-page">
     <header class="q-top">
@@ -21,7 +21,7 @@
     <main id="quiz">
         <section id="setup">
             <form id="setupForm">
-                <p class="q-lead">Yksi puhelin, 2–8 pelaajaa. Vastaa tai passaa.</p>
+                <p class="q-lead">Yksi puhelin, 1–8 pelaajaa. Vastaa tai passaa.</p>
                 <fieldset class="q-group">
                     <legend>Pelaajat</legend>
                     <div id="names"></div>
@@ -66,6 +66,7 @@
 
         <section id="final" class="hidden">
             <h1 id="winner"></h1>
+            <p id="best" class="q-lead hidden"></p>
             <ol id="standings"></ol>
             <div class="q-bar"><button type="button" class="q-primary" id="againBtn">Uusi peli</button></div>
         </section>
@@ -73,7 +74,7 @@
 
     <div id="answer" class="q-sheet-wrap hidden"><div class="q-sheet" role="dialog" aria-modal="true" aria-label="Vastaa"></div></div>
 
-    <script src="tietovisa-rules.js?v=1"></script>
-    <script src="tietovisa.js?v=2"></script>
+    <script src="tietovisa-rules.js?v=2"></script>
+    <script src="tietovisa.js?v=3"></script>
 </body>
 </html>

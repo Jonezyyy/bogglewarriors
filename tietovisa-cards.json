@@ -375,7 +375,7 @@
  },
  {
   "id": "kulttuuri-2",
-  "area": "kulttuuri",
+  "area": "urheilu",
   "type": "truefalse",
   "question": "Käytetäänkö lajissa mailaa?",
   "options": [
@@ -2595,7 +2595,7 @@
  },
  {
   "id": "kulttuuri-15",
-  "area": "kulttuuri",
+  "area": "urheilu",
   "type": "truefalse",
   "question": "Onko laji kesäolympialaisissa 2024 mukana?",
   "options": [
@@ -2977,7 +2977,7 @@
  },
  {
   "id": "kulttuuri-14",
-  "area": "kulttuuri",
+  "area": "urheilu",
   "type": "choice",
   "question": "Missä lajissa hän kilpaili?",
   "choices": [
@@ -3254,7 +3254,7 @@
  },
  {
   "id": "kulttuuri-21",
-  "area": "kulttuuri",
+  "area": "urheilu",
   "type": "truefalse",
   "question": "Käytetäänkö lajissa palloa?",
   "options": [
@@ -4364,7 +4364,7 @@
  },
  {
   "id": "kulttuuri-23",
-  "area": "kulttuuri",
+  "area": "urheilu",
   "type": "order",
   "question": "Järjestä kesäolympialaiset ajallisesti (1 = vanhin)",
   "options": [

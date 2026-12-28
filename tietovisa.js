@@ -1,12 +1,13 @@
 // Quiz page. Rules live in tietovisa-rules.js (window.TietovisaRules).
 const Rules = window.TietovisaRules;
 const API = 'https://bogglewarriors-production.up.railway.app';
-const AREAS = { suomi: 'Suomi', maantiede: 'Maantiede', historia: 'Historia', luonto: 'Luonto ja tiede', kulttuuri: 'Kulttuuri ja urheilu' };
+const AREAS = { suomi: 'Suomi', maantiede: 'Maantiede', historia: 'Historia', luonto: 'Luonto ja tiede', kulttuuri: 'Kulttuuri', urheilu: 'Urheilu' };
 const LENGTHS = [5, 10, 15];
 const PLAYED_KEY = 'bw_quiz_played';
 const HIDDEN_KEY = 'bw_quiz_hidden';
 const PENDING_KEY = 'bw_quiz_pending_ratings';
 const NAMES_KEY = 'bw_quiz_names';
+const BEST_KEY = 'bw_quiz_best';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
@@ -22,11 +23,11 @@ function readList(key) {
     } catch { return []; }
 }
 
-function writeList(key, list) {
-    try { localStorage.setItem(key, JSON.stringify(list)); } catch { /* private mode */ }
+function store(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode */ }
 }
 
-const addOnce = (key, value) => writeList(key, [...new Set([...readList(key), value])]);
+const addOnce = (key, value) => store(key, [...new Set([...readList(key), value])]);
 const playable = () => cards.filter(c => !readList(HIDDEN_KEY).includes(c.id));
 
 // ── Setup ──────────────────────────────────────────────────────────────
@@ -51,7 +52,7 @@ function numberRows() {
     inputs.forEach((input, i) => {
         input.placeholder = `Pelaaja ${i + 1}`;
         input.setAttribute('aria-label', `Pelaaja ${i + 1}`);
-        input.nextElementSibling.disabled = inputs.length <= 2;
+        input.nextElementSibling.disabled = inputs.length <= 1;
     });
     $('addPlayer').classList.toggle('hidden', inputs.length >= 8);
 }
@@ -72,12 +73,12 @@ function updateSetup() {
     const pick = lengths.includes(chosen) ? chosen : lengths[0];
     $('lengths').replaceChildren(...lengths.map(n => toggle('radio', 'length', n, String(n), n === pick)));
     const players = names().length;
-    $('startBtn').disabled = !(checkedAreas().length >= 2 && players >= 2 && players <= 8 && lengths.length);
+    $('startBtn').disabled = !(checkedAreas().length >= 2 && players >= 1 && players <= 8 && lengths.length);
 }
 
 async function init() {
     const saved = readList(NAMES_KEY);
-    (saved.length >= 2 ? saved.slice(0, 8) : ['', '']).forEach(name => addNameRow(name));
+    (saved.length >= 1 ? saved.slice(0, 8) : ['', '']).forEach(name => addNameRow(name));
     $('areas').append(...Object.entries(AREAS).map(([value, text]) => toggle('checkbox', 'area', value, text, true)));
     try {
         const response = await fetch('tietovisa-cards.json');
@@ -97,7 +98,7 @@ $('setupForm').addEventListener('submit', event => {
     event.preventDefault();
     if ($('startBtn').disabled) return;
     const count = Number(document.querySelector('#lengths input:checked').value);
-    writeList(NAMES_KEY, names());
+    store(NAMES_KEY, names());
     state = Rules.newGame(names(), Rules.pickCards(playable(), checkedAreas(), count, readList(PLAYED_KEY)));
     show('quizGame');
     render();
@@ -129,7 +130,7 @@ function render(message = '') {
         item.append(el('span', { textContent: mark + p.name }), el('b', { textContent: `${p.total}${extra}` }));
         return item;
     }));
-    const turn = roundOver ? 'Kierros päättyi.' : `Vuorossa ${state.players[state.turn].name}`;
+    const turn = roundOver ? 'Kierros päättyi.' : state.players.length === 1 ? 'Sinun vuorosi' : `Vuorossa ${state.players[state.turn].name}`;
     $('status').replaceChildren(el('span', { textContent: message }), el('strong', { textContent: turn }));
     $('tiles').replaceChildren(...card.options.map((option, i) => {
         const tile = el('button', { type: 'button', textContent: option.text });
@@ -154,15 +155,36 @@ function play(index, value) {
     const name = state.players[state.turn].name;
     const correct = Rules.guess(state, index, value);
     if (correct === null) return;
-    render(correct ? `${name}: oikein!` : `${name}: väärin.`);
+    const message = correct ? `${name}: oikein!` : `${name}: väärin.`;
+    if (correct || state.card.type !== 'choice') return render(message);
+    showMistake(state.card.options[index], value, message);
+}
+
+/** Marks the tapped answer and the right one before the game goes on. */
+function showMistake(option, value, message) {
+    const sheet = $('answer').firstElementChild;
+    for (const b of sheet.querySelectorAll('.q-choice')) {
+        b.disabled = true;
+        if (b.textContent === value) b.classList.add('wrong');
+        if (b.textContent === option.answer) b.classList.add('right');
+    }
+    sheet.querySelector('.q-hint').textContent = message;
+    const next = el('button', { type: 'button', className: 'q-primary', textContent: 'Jatka' });
+    next.addEventListener('click', () => render(message));
+    sheet.append(next);
+    next.focus();
 }
 
 function closeSheet() {
     $('answer').classList.add('hidden');
+    $('quiz').inert = false;
     document.querySelectorAll('#tiles button').forEach(b => b.classList.remove('selected'));
 }
 
-/** Every answer is confirmed, so a stray tap on a shared phone costs nothing. */
+/** Seeing the answers of a choice card is a commitment: there is no way back.
+    The other types can be cancelled, so a stray tap costs nothing. */
+const canCancel = () => state.card.type !== 'choice';
+
 function choose(index, tile) {
     const { card, opened } = state;
     selected = index;
@@ -176,7 +198,7 @@ function choose(index, tile) {
     if (card.type === 'truefalse') {
         choices.append(button('Totta!', () => play(selected)));
     } else if (card.type === 'choice') {
-        choices.append(...card.choices.map(c => button(c, () => play(selected, c))));
+        choices.append(...Rules.choicesFor(card, index).map(c => button(c, () => play(selected, c))));
     } else if (card.type === 'order') {
         const used = new Set(Object.keys(opened).map(i => card.options[i].answer));
         // Taken places stay in the grid, so the numbers do not move around.
@@ -195,15 +217,16 @@ function choose(index, tile) {
         el('p', { className: 'q-hint', textContent: `${state.players[state.turn].name} vastaa` }),
         el('h3', { textContent: card.options[index].text }),
         choices,
-        button('Peruuta', closeSheet, 'q-link'),
+        ...(canCancel() ? [button('Peruuta', closeSheet, 'q-link')] : []),
     );
     $('answer').classList.remove('hidden');
+    $('quiz').inert = true;
     $('answer').querySelector('input')?.focus();
 }
 
-// Tapping outside the sheet, or Escape, cancels.
-$('answer').addEventListener('click', event => { if (event.target === $('answer')) closeSheet(); });
-document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSheet(); });
+// Tapping outside the sheet, or Escape, cancels where that is allowed.
+$('answer').addEventListener('click', event => { if (event.target === $('answer') && canCancel()) closeSheet(); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape' && state && canCancel()) closeSheet(); });
 
 // ── Ratings ────────────────────────────────────────────────────────────
 function showRating() {
@@ -226,7 +249,7 @@ async function flushRatings() {
             });
             // A rejected rating would block the queue for ever; drop it.
             if (!response.ok && response.status !== 400) break;
-            writeList(PENDING_KEY, readList(PENDING_KEY).slice(1));
+            store(PENDING_KEY, readList(PENDING_KEY).slice(1));
         }
     } catch (err) {
         console.error('Rating not sent yet:', err);
@@ -238,7 +261,7 @@ async function flushRatings() {
 function saveRating(cardId) {
     if (!rating) return;
     if (rating === 1) addOnce(HIDDEN_KEY, cardId);
-    writeList(PENDING_KEY, [...readList(PENDING_KEY), { cardId, rating }].slice(-200));
+    store(PENDING_KEY, [...readList(PENDING_KEY), { cardId, rating }].slice(-200));
     rating = 0;
     flushRatings();
 }
@@ -267,10 +290,30 @@ $('nextBtn').addEventListener('click', () => {
         return;
     }
     show('final');
+    const solo = state.players.length === 1;
+    $('standings').classList.toggle('hidden', solo);
+    $('best').classList.toggle('hidden', !solo);
+    if (solo) return showSoloResult(state.players[0].total, state.cards.length);
     $('winner').textContent = `Voittaja: ${Rules.winners(state).map(p => p.name).join(' ja ')}`;
     $('standings').replaceChildren(...[...state.players].sort((a, b) => b.total - a.total)
         .map(p => el('li', { textContent: `${p.name} – ${p.total} p` })));
 });
+
+/** One player plays against their own best score for the same game length. */
+function showSoloResult(total, rounds) {
+    let best = {};
+    try { best = JSON.parse(localStorage.getItem(BEST_KEY)) || {}; } catch { /* start over */ }
+    const previous = best[rounds];
+    $('winner').textContent = `Sait ${total} p`;
+    if (previous === undefined || total > previous) {
+        store(BEST_KEY, { ...best, [rounds]: total });
+        $('best').textContent = previous === undefined
+            ? `Tämä on ensimmäinen tuloksesi ${rounds} kierroksen pelissä.`
+            : `Uusi ennätys! Edellinen oli ${previous} p.`;
+    } else {
+        $('best').textContent = `Ennätyksesi ${rounds} kierroksen pelissä on ${previous} p.`;
+    }
+}
 
 $('againBtn').addEventListener('click', () => {
     show('setup');
