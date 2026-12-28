@@ -7,6 +7,7 @@ scores, and mounts a date-seeded competitive mode:
 
 - **Timed / Zen** (`index.html`, `script.js`, `styles.css`): classic play, scores in `scores`.
 - **Play with friends** (`multiplayer.html`, `multiplayer.js`, `multiplayer.css`, `avatars.js`, `multiplayer-server.js`, `multiplayer-room.js`): live rooms for 2–8 players over a WebSocket at `/multiplayer`; three rounds, unique-word scoring, voted bonus words. Rooms live in memory, so a restart ends running games.
+- **Tietovisa** (`tietovisa.html`, `tietovisa.js`, `tietovisa-rules.js`, `tietovisa-cards.json`, `tietovisa-server.js`): pass-and-play quiz checked in the browser; only error reports and 1–5 card ratings reach the server (`POST /quiz/report`, `POST /quiz/rating`, admin `GET /quiz/reports`, `GET /quiz/ratings`). Terms and decisions in `docs/smart10/`.
 - **Daily Challenge** (`daily.html`, `daily.js`, `daily.css`, `server-daily.js`): one shared board per Helsinki date, one submission per `uuid` per day, ranked by unique-word scoring.
 
 Front-end is plain browser JS (no bundler). `leaderboard.css` is shared styling.
