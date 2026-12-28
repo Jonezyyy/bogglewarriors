@@ -145,6 +145,13 @@ html:has(.quiz-page) { background: #f6f3ec; }
 .quiz-page .q-choice { min-height: 48px; padding: 6px; border-radius: 12px; white-space: normal; font-size: 17px; font-weight: 600; color: var(--ink); border: 1px solid var(--line); background: var(--q-tile); }
 .quiz-page .q-choice:disabled { color: var(--q-soft); background: none; border-color: transparent; text-decoration: line-through; }
 
+.quiz-page .q-choice.right { color: var(--q-on-right); background: var(--q-right); border-color: var(--q-on-right); text-decoration: none; }
+.quiz-page .q-choice.wrong { color: var(--q-on-wrong); background: var(--q-wrong); border-color: var(--q-on-wrong); text-decoration: none; }
+.quiz-page .choice .q-choice:disabled { text-decoration: none; }
+.q-choice.right::before { content: "✓ "; }
+.q-choice.wrong::before { content: "✕ "; }
+.q-sheet .q-primary { margin: 12px 0 6px; }
+
 @media (max-height: 620px) {
     .q-sheet { max-height: 95vh; max-height: 95dvh; }
     .q-sheet h3 { margin: 2px 0 8px; font-size: 19px; }

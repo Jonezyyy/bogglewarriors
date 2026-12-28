@@ -20,9 +20,33 @@
         return shuffle(pool.slice(0, count), random);
     }
 
+    const TILES = 10;
+    const CHOICES = 8;
+    const TRUE_COUNTS = [5, 6, 7];
+
+    /** A truefalse card may hold more options than fit; the number of true ones
+        varies, so players cannot count their way to the end. */
+    function dealOptions(card, random = Math.random) {
+        if (card.type !== 'truefalse') return shuffle(card.options, random);
+        const right = shuffle(card.options.filter(o => o.answer), random);
+        const wrong = shuffle(card.options.filter(o => !o.answer), random);
+        const counts = TRUE_COUNTS.filter(n => n <= right.length && TILES - n <= wrong.length);
+        if (!counts.length) return shuffle(card.options, random);
+        const count = counts[Math.floor(random() * counts.length)];
+        return shuffle([...right.slice(0, count), ...wrong.slice(0, TILES - count)], random);
+    }
+
+    /** The right answer and random wrong ones from the card's list, in
+        alphabetical order so that the order gives nothing away. */
+    function choicesFor(card, index, random = Math.random) {
+        const { answer } = card.options[index];
+        const wrong = shuffle(card.choices.filter(c => c !== answer), random);
+        return [answer, ...wrong.slice(0, CHOICES - 1)].sort((a, b) => a.localeCompare(b, 'fi', { numeric: true }));
+    }
+
     function startRound(state) {
         state.card = state.cards[state.round];
-        state.card = { ...state.card, options: shuffle(state.card.options, state.random) };
+        state.card = { ...state.card, options: dealOptions(state.card, state.random) };
         state.opened = {};
         state.roundOver = false;
         for (const p of state.players) Object.assign(p, { status: 'in', points: 0 });
@@ -92,5 +116,5 @@
         return state.players.filter(p => p.total === best);
     }
 
-    root.TietovisaRules = { pickCards, newGame, guess, pass, nextRound, winners };
+    root.TietovisaRules = { pickCards, dealOptions, choicesFor, newGame, guess, pass, nextRound, winners };
 })(globalThis);

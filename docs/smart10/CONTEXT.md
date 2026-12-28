@@ -1,11 +1,11 @@
-# Tietovisa (työnimi)
+# Stupid 10 (koodissa ja tiedostonimissä tietovisa)
 
 Smart10-henkinen tietovisa osana Boggle Warriors -sivustoa.
 
 ## Sanasto
 
 **Kortti**:
-Yksi kysymys ja sen kymmenen vaihtoehtoa.
+Yksi kysymys ja sen vaihtoehdot, joista kymmenen on kerrallaan pelissä.
 
 **Vaihtoehto**:
 Yksi kortin kymmenestä arvattavasta kohdasta, jolla on oma oikea vastauksensa ja lähteensä. Enintään noin 20 merkkiä, jotta se mahtuu laattaan.
@@ -20,7 +20,7 @@ Kortti, jonka tarkistava agentti on ratkaissut sokkona lähteiden perusteella sa
 Pelaajan pelistä tekemä ilmoitus, että kortissa on virhe.
 
 **Peli**:
-Aloittajan valitsema määrä kierroksia (5, 10 tai 15). Eniten pisteitä kerännyt voittaa.
+Aloittajan valitsema määrä kierroksia (5, 10 tai 15). Eniten pisteitä kerännyt voittaa. Yksin pelattaessa tavoite on oma ennätys samanpituisessa pelissä.
 
 **Kierros**:
 Yhden kortin pelaaminen. Vuoro kiertää vastaus kerrallaan. Jos kaikki vaihtoehdot avataan, mukana olevat tallettavat pisteensä.
@@ -36,13 +36,13 @@ Väärä vastaus vie kierroksen pisteet ja jättää pelaajan pois loppukierroks
 
 **Korttityyppi**:
 Tapa, jolla kortin vaihtoehtoihin vastataan:
-- *Oikein vai väärin*: etsitään kymmenestä väitteestä todet.
-- *Valinta*: kullekin vaihtoehdolle valitaan vastaus kortin yhteisestä listasta. Kun vastaukset ovat nimiä, lista ei saa ratketa päättelemällä: useimmat oikeat vastaukset esiintyvät vain kerran ja mukana on harhautuksia.
+- *Oikein vai väärin*: etsitään kymmenestä väitteestä todet. Uudessa kortissa on 7 totta ja 5 väärää vaihtoehtoa, ja peli arpoo niistä joka kerta 5–7 totta, jottei määrää voi laskea.
+- *Valinta*: kullekin vaihtoehdolle valitaan vastaus kortin yhteisestä listasta. Kun vastaukset ovat nimiä, lista ei saa ratketa päättelemällä: useimmat oikeat vastaukset esiintyvät vain kerran ja mukana on harhautuksia. Pelaaja näkee oikean vastauksen ja seitsemän satunnaista väärää, eikä voi perua listan avattuaan.
 - *Järjestys*: kullekin vaihtoehdolle annetaan sen sija.
 - *Numero*: kullekin vaihtoehdolle annetaan luku. Käytetään vain, kun tarkan luvun voi kohtuudella tietää. Muuten kortti tehdään järjestyskorttina.
 
 **Aihealue**:
-Jokainen kortti kuuluu yhteen: Suomi, maantiede, historia, luonto ja tiede tai kulttuuri ja urheilu. Aloittaja valitsee ennen peliä, mitkä ovat mukana, vähintään kaksi.
+Jokainen kortti kuuluu yhteen: Suomi, maantiede, historia, luonto ja tiede, kulttuuri tai urheilu (myös e-urheilu). Aloittaja valitsee ennen peliä, mitkä ovat mukana, vähintään kaksi.
 
 **Arvio**:
 Pelaajien antama kortin arvosana 1–5 kierroksen jälkeen. Ennen uusien korttien luonnostelua luetaan arviot (`GET /quiz/ratings`) ja virheilmoitukset (`GET /quiz/reports`): hyvin arvioitujen kaltaisia tehdään lisää ja huonoimpien tyyliä vältetään. Arvosanan 1 saanut kortti voidaan poistaa korttitiedostosta.
