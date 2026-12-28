@@ -41,7 +41,7 @@
     function choicesFor(card, index, random = Math.random) {
         const { answer } = card.options[index];
         const wrong = shuffle(card.choices.filter(c => c !== answer), random);
-        return [answer, ...wrong.slice(0, CHOICES - 1)].sort((a, b) => a.localeCompare(b, 'fi'));
+        return [answer, ...wrong.slice(0, CHOICES - 1)].sort((a, b) => a.localeCompare(b, 'fi', { numeric: true }));
     }
 
     function startRound(state) {
