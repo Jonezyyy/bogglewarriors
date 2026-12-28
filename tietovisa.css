@@ -2,9 +2,10 @@
    the Boggle board, so reusing its ids breaks this page. */
 
 /* ─── Layout ────────────────────────────────────────────────────────────── */
-.quiz-page { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.quiz-page { display: flex; flex-direction: column; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .quiz-page *, .quiz-page *::before, .quiz-page *::after { box-sizing: border-box; }
-#quiz { width: var(--column); margin: 0 auto; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+#quiz { width: var(--column); margin: 0 auto; flex: 1; display: flex; flex-direction: column; }
+#setup, #final { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 #quiz h1 { margin: 4px 0; font-size: 30px; text-align: center; }
 #quiz form { display: flex; flex-direction: column; gap: 12px; }
 .q-top { width: var(--column); margin: 0 auto; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; padding: calc(8px + env(safe-area-inset-top)) 0 8px; }
@@ -54,7 +55,7 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     min-height: 58px; padding: 6px 8px; border-radius: 14px; white-space: normal; overflow-wrap: anywhere; hyphens: auto;
     font-size: clamp(14px, 4vw, 17px); line-height: 1.15; text-align: center;
-    background: linear-gradient(180deg, #ffc766, var(--orange)); box-shadow: 0 4px 0 var(--orange-deep);
+    background: linear-gradient(180deg, #fbf1dc, #ecd9b4); box-shadow: 0 4px 0 #c4a676;
     color: #3b2300;
 }
 #tiles button small { margin-top: 3px; font-size: 13px; font-weight: 800; }
@@ -63,12 +64,16 @@
 #tiles button.wrong { background: #b3362f; box-shadow: 0 4px 0 #75201b; }
 #tiles button.unopened { background: var(--panel-hover); box-shadow: none; }
 #tiles button.selected { outline: 4px solid white; }
-#quizGame { padding-bottom: 70px; }
+#quizGame { flex: 1; display: flex; flex-direction: column; padding-bottom: calc(4px + env(safe-area-inset-bottom)); }
+/* The pass button follows the tiles, but never leaves the screen. */
+#quizGame .q-bar { position: sticky; bottom: env(safe-area-inset-bottom); margin-top: 6px; padding: 8px 0; background: none; }
+#quizGame .q-bar:has(#roundEnd:not(.hidden)) { padding: 10px 10px 14px; border-radius: var(--radius); background: rgba(3, 40, 47, 0.92); }
+#reportBtn { margin-top: auto; }
 #roundEnd { width: 100%; max-width: 500px; margin: 0; padding: 0; border: 0; min-width: 0; }
 #roundEnd legend { width: 100%; padding: 0 0 6px; text-align: center; font-weight: 800; font-size: 14px; }
 #roundEnd .q-segment span { min-height: 44px; background: rgba(3, 40, 47, 0.75); }
 #roundEnd input:checked + span { background: var(--gold); }
-#reportStatus { text-align: center; }
+#reportStatus { margin: 0; text-align: center; }
 
 /* Short screens (iPhone SE): all ten tiles must show above the pass button. */
 @media (max-height: 620px) {
@@ -81,8 +86,8 @@
     #status span:empty { display: none; }
     #status strong { font-size: 15px; }
     #tiles { gap: 8px; }
-    #tiles button { min-height: 44px; padding: 4px 6px; font-size: 14px; box-shadow: 0 3px 0 var(--orange-deep); }
-    #quizGame .q-bar { padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+    #tiles button { min-height: 44px; padding: 4px 6px; font-size: 14px; box-shadow: 0 3px 0 #c4a676; }
+    #quizGame .q-bar { margin-top: 4px; }
     #quizGame .q-primary { min-height: 46px; }
 }
 
