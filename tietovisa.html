@@ -10,7 +10,7 @@
     <link rel="icon" type="image/svg+xml" href="images/fav_icon.svg">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <link rel="stylesheet" href="styles.css?v=32">
-    <link rel="stylesheet" href="tietovisa.css?v=5">
+    <link rel="stylesheet" href="tietovisa.css?v=9">
 </head>
 <body class="quiz-page">
     <header class="q-top">
@@ -46,14 +46,6 @@
             <p id="status" role="status" aria-live="polite"></p>
             <div id="tiles"></div>
 
-            <button type="button" class="q-link" id="reportBtn">Ilmoita virhe</button>
-            <form id="reportForm" class="hidden">
-                <label for="reportText">Mikä kortissa on vialla?</label>
-                <textarea id="reportText" rows="3" maxlength="300"></textarea>
-                <button type="submit" class="q-primary">Lähetä</button>
-            </form>
-            <p id="reportStatus" role="status"></p>
-
             <div class="q-bar">
                 <fieldset id="roundEnd" class="hidden">
                     <legend>Arvioi kortti: 1 huono – 5 loistava</legend>
@@ -62,6 +54,14 @@
                 <button type="button" class="q-primary" id="passBtn">Passaa</button>
                 <button type="button" class="q-primary hidden" id="nextBtn"></button>
             </div>
+
+            <button type="button" class="q-link" id="reportBtn">Ilmoita virhe</button>
+            <form id="reportForm" class="hidden">
+                <label for="reportText">Mikä kortissa on vialla?</label>
+                <textarea id="reportText" rows="3" maxlength="300"></textarea>
+                <button type="submit" class="q-primary">Lähetä</button>
+            </form>
+            <p id="reportStatus" role="status"></p>
         </section>
 
         <section id="final" class="hidden">
