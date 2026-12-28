@@ -23,3 +23,18 @@ describe('quiz error reports', () => {
         await request(app).post('/quiz/report').send({ cardId: 'suomi-1', message: '  ' }).expect(400);
     });
 });
+
+describe('quiz card ratings', () => {
+    it('summarises ratings per card for an admin', async () => {
+        for (const rating of [1, 4]) {
+            await request(app).post('/quiz/rating').send({ cardId: 'suomi-1', rating }).expect(201);
+        }
+        await request(app).get('/quiz/ratings').expect(403);
+        const res = await request(app).get('/quiz/ratings').set('x-admin-key', 'test-key').expect(200);
+        expect(res.body).toEqual([{ card_id: 'suomi-1', count: 2, average: 2.5, ones: 1 }]);
+    });
+
+    it.each([0, 6, 2.5, '3'])('rejects the rating %j', async rating => {
+        await request(app).post('/quiz/rating').send({ cardId: 'suomi-1', rating }).expect(400);
+    });
+});

@@ -43,3 +43,6 @@ Tapa, jolla kortin vaihtoehtoihin vastataan:
 
 **Aihealue**:
 Jokainen kortti kuuluu yhteen: Suomi, maantiede, historia, luonto ja tiede tai kulttuuri ja urheilu. Aloittaja valitsee ennen peliä, mitkä ovat mukana, vähintään kaksi.
+
+**Arvio**:
+Pelaajien antama kortin arvosana 1–5 kierroksen jälkeen. Ennen uusien korttien luonnostelua luetaan arviot (`GET /quiz/ratings`) ja virheilmoitukset (`GET /quiz/reports`): hyvin arvioitujen kaltaisia tehdään lisää ja huonoimpien tyyliä vältetään. Arvosanan 1 saanut kortti voidaan poistaa korttitiedostosta.
