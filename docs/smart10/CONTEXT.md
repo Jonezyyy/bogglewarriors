@@ -37,7 +37,7 @@ Väärä vastaus vie kierroksen pisteet ja jättää pelaajan pois loppukierroks
 **Korttityyppi**:
 Tapa, jolla kortin vaihtoehtoihin vastataan:
 - *Oikein vai väärin*: etsitään kymmenestä väitteestä todet.
-- *Valinta*: kullekin vaihtoehdolle valitaan vastaus kortin yhteisestä listasta.
+- *Valinta*: kullekin vaihtoehdolle valitaan vastaus kortin yhteisestä listasta. Kun vastaukset ovat nimiä, lista ei saa ratketa päättelemällä: useimmat oikeat vastaukset esiintyvät vain kerran ja mukana on harhautuksia.
 - *Järjestys*: kullekin vaihtoehdolle annetaan sen sija.
 - *Numero*: kullekin vaihtoehdolle annetaan luku. Käytetään vain, kun tarkan luvun voi kohtuudella tietää. Muuten kortti tehdään järjestyskorttina.
 

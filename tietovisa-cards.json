@@ -361,36 +361,58 @@
   ]
  },
  {
-  "id": "kulttuuri-1",
+  "id": "kulttuuri-3",
   "area": "kulttuuri",
   "type": "choice",
   "question": "Kuka kirjoitti teoksen?",
   "choices": [
-   "Aleksis Kivi",
+   "Juhani Aho",
+   "Minna Canth",
    "Tove Jansson",
+   "Maria Jotuni",
+   "Aleksis Kivi",
+   "Eino Leino",
    "Väinö Linna",
+   "Arto Paasilinna",
+   "Kalle Päätalo",
+   "F. E. Sillanpää",
    "Mika Waltari"
   ],
   "options": [
    {
-    "text": "Sinuhe egyptiläinen",
-    "answer": "Mika Waltari",
-    "source": "https://en.wikipedia.org/wiki/Mika_Waltari"
-   },
-   {
-    "text": "Nummisuutarit",
+    "text": "Seitsemän veljestä",
     "answer": "Aleksis Kivi",
-    "source": "https://en.wikipedia.org/wiki/Aleksis_Kivi"
+    "source": "https://www.gutenberg.org/ebooks/11940"
    },
    {
-    "text": "Pohjantähden alla",
+    "text": "Työmiehen vaimo",
+    "answer": "Minna Canth",
+    "source": "https://gutenberg.org/ebooks/11296"
+   },
+   {
+    "text": "Juha",
+    "answer": "Juhani Aho",
+    "source": "https://www.gutenberg.org/ebooks/10863"
+   },
+   {
+    "text": "Nuorena nukkunut",
+    "answer": "F. E. Sillanpää",
+    "source": "https://nobelprize.org/prizes/literature/1939/sillanpaa/bibliography"
+   },
+   {
+    "text": "Helkavirsiä",
+    "answer": "Eino Leino",
+    "source": "https://www.gutenberg.org/ebooks/13129"
+   },
+   {
+    "text": "Kesäkirja",
+    "answer": "Tove Jansson",
+    "source": "https://www.prisma.fi/tuotteet/111236428/jansson-kesakirja-kuvitettu-laitos-111236428"
+   },
+   {
+    "text": "Tuntematon sotilas",
     "answer": "Väinö Linna",
-    "source": "https://en.wikipedia.org/wiki/V%C3%A4in%C3%B6_Linna"
-   },
-   {
-    "text": "Kihlaus",
-    "answer": "Aleksis Kivi",
-    "source": "https://www.gutenberg.org/ebooks/12795"
+    "source": "https://en.wikipedia.org/wiki/The_Unknown_Soldier_(novel)"
    },
    {
     "text": "Taikatalvi",
@@ -398,29 +420,14 @@
     "source": "https://www.celianet.fi/en/work/145184"
    },
    {
-    "text": "Seitsemän veljestä",
-    "answer": "Aleksis Kivi",
-    "source": "https://en.wikipedia.org/wiki/Aleksis_Kivi"
-   },
-   {
-    "text": "Mikael Karvajalka",
+    "text": "Sinuhe egyptiläinen",
     "answer": "Mika Waltari",
-    "source": "https://en.wikipedia.org/wiki/Mika_Waltari"
+    "source": "https://en.wikipedia.org/wiki/The_Egyptian"
    },
    {
-    "text": "Turms, kuolematon",
-    "answer": "Mika Waltari",
-    "source": "https://en.wikipedia.org/wiki/Mika_Waltari"
-   },
-   {
-    "text": "Tuntematon sotilas",
-    "answer": "Väinö Linna",
-    "source": "https://en.wikipedia.org/wiki/V%C3%A4in%C3%B6_Linna"
-   },
-   {
-    "text": "Kesäkirja",
-    "answer": "Tove Jansson",
-    "source": "https://en.wikipedia.org/wiki/Tove_Jansson"
+    "text": "Koillismaa",
+    "answer": "Kalle Päätalo",
+    "source": "https://www.finna.fi/Record/helmet.1466777"
    }
   ]
  },
