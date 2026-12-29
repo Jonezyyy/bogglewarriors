@@ -9165,6 +9165,80 @@
   ]
  },
  {
+  "id": "luonto-57",
+  "area": "luonto",
+  "type": "choice",
+  "question": "Mikä lintu tämä on?",
+  "choices": [
+   "Laulujoutsen",
+   "Harakka",
+   "Kiuru",
+   "Naakka",
+   "Huuhkaja",
+   "Haarapääsky",
+   "Mustarastas",
+   "Käki",
+   "Talitiainen",
+   "Kuikka",
+   "Harmaalokki",
+   "Kurki",
+   "Varpunen",
+   "Varis"
+  ],
+  "options": [
+   {
+    "text": "Passer domesticus",
+    "answer": "Varpunen",
+    "source": "https://www.wikidata.org/wiki/Q14683"
+   },
+   {
+    "text": "Grus grus",
+    "answer": "Kurki",
+    "source": "https://yle.fi/a/20-87823"
+   },
+   {
+    "text": "Parus major",
+    "answer": "Talitiainen",
+    "source": "https://laji.fi/en/taxon/MX.34567"
+   },
+   {
+    "text": "Cuculus canorus",
+    "answer": "Käki",
+    "source": "https://yle.fi/a/20-87863"
+   },
+   {
+    "text": "Pica pica",
+    "answer": "Harakka",
+    "source": "https://species.wikimedia.org/wiki/Pica_pica?uselang=it"
+   },
+   {
+    "text": "Bubo bubo",
+    "answer": "Huuhkaja",
+    "source": "https://tietopankki.luomus.fi/wp-content/uploads/2023/02/perustentti_lajilista.pdf"
+   },
+   {
+    "text": "Turdus merula",
+    "answer": "Mustarastas",
+    "source": "https://tietopankki.luomus.fi/wp-content/uploads/2023/02/perustentti_lajilista.pdf"
+   },
+   {
+    "text": "Hirundo rustica",
+    "answer": "Haarapääsky",
+    "source": "https://tietopankki.luomus.fi/wp-content/uploads/2023/02/perustentti_lajilista.pdf"
+   },
+   {
+    "text": "Cygnus cygnus",
+    "answer": "Laulujoutsen",
+    "source": "https://tietopankki.luomus.fi/wp-content/uploads/2023/02/perustentti_lajilista.pdf"
+   },
+   {
+    "text": "Larus argentatus",
+    "answer": "Harmaalokki",
+    "source": "https://tietopankki.luomus.fi/wp-content/uploads/2023/02/perustentti_lajilista.pdf"
+   }
+  ]
+ },
+ {
   "id": "luonto-58",
   "area": "luonto",
   "type": "choice",
@@ -9817,6 +9891,73 @@
     "text": "Punakärpässieni",
     "answer": true,
     "source": "https://giftinformation.se/globalassets/publikationer/svampbroschyr/finska-suomi.pdf"
+   }
+  ]
+ },
+ {
+  "id": "luonto-68",
+  "area": "luonto",
+  "type": "choice",
+  "question": "Mistä maanosasta kasvi on kotoisin?",
+  "choices": [
+   "Australia",
+   "Aasia",
+   "Etelä-Amerikka",
+   "Afrikka",
+   "Etelämanner",
+   "Eurooppa",
+   "Pohjois-Amerikka"
+  ],
+  "options": [
+   {
+    "text": "Vesimeloni",
+    "answer": "Afrikka",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4512189"
+   },
+   {
+    "text": "Tee",
+    "answer": "Aasia",
+    "source": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:828548-1"
+   },
+   {
+    "text": "Parakautsupuu",
+    "answer": "Etelä-Amerikka",
+    "source": "https://en.wikipedia.org/wiki/Hevea_brasiliensis"
+   },
+   {
+    "text": "Eukalyptus",
+    "answer": "Australia",
+    "source": "https://en.wikipedia.org/wiki/eucalyptus"
+   },
+   {
+    "text": "Sitruuna",
+    "answer": "Aasia",
+    "source": "https://en.wikipedia.org/wiki/Lemon"
+   },
+   {
+    "text": "Kahvi",
+    "answer": "Afrikka",
+    "source": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:747038-1"
+   },
+   {
+    "text": "Kaakaopuu",
+    "answer": "Etelä-Amerikka",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3480400"
+   },
+   {
+    "text": "Peruna",
+    "answer": "Etelä-Amerikka",
+    "source": "https://www.nhm.ac.uk/discover/news/2025/july/we-finally-solved-the-mystery-of-how-potatoes-evolved.html"
+   },
+   {
+    "text": "Auringonkukka",
+    "answer": "Pohjois-Amerikka",
+    "source": "https://powo.science.kew.org/taxon/119003-2/general-information"
+   },
+   {
+    "text": "Riisi",
+    "answer": "Aasia",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3101000"
    }
   ]
  },
@@ -10605,60 +10746,72 @@
   ]
  },
  {
-  "id": "luonto-82",
+  "id": "luonto-81",
   "area": "luonto",
-  "type": "order",
-  "question": "Järjestä järvet suurimman syvyyden mukaan (1 = syvin)",
+  "type": "choice",
+  "question": "Mihin eläinryhmään laji kuuluu?",
+  "choices": [
+   "Polttiaiseläimet",
+   "Piikkinahkaiset",
+   "Kalat",
+   "Sienieläimet",
+   "Nilviäiset",
+   "Äyriäiset",
+   "Hämähäkkieläimet",
+   "Hyönteiset",
+   "Nivelmadot",
+   "Tuhatjalkaiset"
+  ],
   "options": [
    {
-    "text": "Tanganjika",
-    "answer": 2,
-    "source": "https://en.wikipedia.org/wiki/List_of_lakes_by_depth"
+    "text": "Muurahainen",
+    "answer": "Hyönteiset",
+    "source": "https://en.wikipedia.org/wiki/Ant"
    },
    {
-    "text": "Malawijärvi",
-    "answer": 4,
-    "source": "https://en.wikipedia.org/wiki/List_of_lakes_by_depth"
+    "text": "Meritähti",
+    "answer": "Piikkinahkaiset",
+    "source": "https://en.wikipedia.org/wiki/Seastar"
    },
    {
-    "text": "Loch Ness",
-    "answer": 7,
-    "source": "https://www.wikipedia.org/wiki/Loch_Ness"
+    "text": "Siira",
+    "answer": "Äyriäiset",
+    "source": "https://en.wikipedia.org/wiki/Woodlouse"
    },
    {
-    "text": "Yläjärvi (USA)",
-    "answer": 5,
-    "source": "https://en.wikipedia.org/wiki/List_of_lakes_by_depth"
+    "text": "Katkarapu",
+    "answer": "Äyriäiset",
+    "source": "https://en.wikipedia.org/wiki/Shrimp"
    },
    {
-    "text": "Balaton",
-    "answer": 10,
-    "source": "https://en.wikipedia.org/wiki/Lake_Balaton"
+    "text": "Kastemato",
+    "answer": "Nivelmadot",
+    "source": "https://EN.wikipedia.org/wiki/Earthworm"
    },
    {
-    "text": "Päijänne",
-    "answer": 9,
-    "source": "https://www.wikipedia.com/wiki/Lake_Paijanne"
+    "text": "Meduusa",
+    "answer": "Polttiaiseläimet",
+    "source": "https://www.wikipedia.com/wiki/Medusae"
    },
    {
-    "text": "Kaspianmeri",
-    "answer": 3,
-    "source": "https://en.wikipedia.org/wiki/List_of_lakes_by_depth"
+    "text": "Skorpioni",
+    "answer": "Hämähäkkieläimet",
+    "source": "https://en.Wikipedia.com/wiki/Arachnid"
    },
    {
-    "text": "Vättern",
-    "answer": 8,
-    "source": "https://iaglr.org/lakes/profile/vattern/"
+    "text": "Mustekala",
+    "answer": "Nilviäiset",
+    "source": "https://EN.wikipedia.org/wiki/Mollusc"
    },
    {
-    "text": "Genevenjärvi",
-    "answer": 6,
-    "source": "https://iaglr.org/lakes/profile/geneva/"
+    "text": "Simpukka",
+    "answer": "Nilviäiset",
+    "source": "https://EN.wikipedia.org/wiki/Mollusc"
    },
    {
-    "text": "Baikal",
-    "answer": 1,
-    "source": "https://en.wikipedia.org/wiki/List_of_lakes_by_depth"
+    "text": "Punkki",
+    "answer": "Hämähäkkieläimet",
+    "source": "https://en.Wikipedia.com/wiki/Arachnid"
    }
   ]
  },
@@ -22928,6 +23081,74 @@
   ]
  },
  {
+  "id": "ruoka-13",
+  "area": "ruoka",
+  "type": "truefalse",
+  "question": "Onko tämä vegaaninen?",
+  "options": [
+   {
+    "text": "Hunaja",
+    "answer": false,
+    "source": "https://www.vegansociety.com/node/103263"
+   },
+   {
+    "text": "Falafel",
+    "answer": true,
+    "source": "https://patient.info/recipes/vegan-recipes/falafel"
+   },
+   {
+    "text": "Seitan",
+    "answer": true,
+    "source": "https://en.wikipedia.org/wiki/Seitan"
+   },
+   {
+    "text": "Feta",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Feta"
+   },
+   {
+    "text": "Hummus",
+    "answer": true,
+    "source": "https://patient.info/recipes/vegan-recipes/falafel-with-hummus"
+   },
+   {
+    "text": "Tempeh",
+    "answer": true,
+    "source": "https://vegnews.com/guides/tofu-vs-tempeh"
+   },
+   {
+    "text": "Liivate",
+    "answer": false,
+    "source": "https://fi.wikipedia.org/wiki/Liivate"
+   },
+   {
+    "text": "Kookosmaito",
+    "answer": true,
+    "source": "https://www.healthline.com/nutrition/is-coconut-milk-dairy"
+   },
+   {
+    "text": "Majoneesi",
+    "answer": false,
+    "source": "https://www.thedailymeal.com/1140585/is-regular-mayonnaise-vegan-friendly"
+   },
+   {
+    "text": "Tahini",
+    "answer": true,
+    "source": "https://vegnews.com/vegan-guides/is-tahini-vegan"
+   },
+   {
+    "text": "Tofu",
+    "answer": true,
+    "source": "https://vegnews.com/guides/tofu-vs-tempeh"
+   },
+   {
+    "text": "Ghee",
+    "answer": false,
+    "source": "https://www.peta.org/features/is-ghee-vegan-cows-dairy/"
+   }
+  ]
+ },
+ {
   "id": "ruoka-14",
   "area": "ruoka",
   "type": "choice",
@@ -23224,6 +23445,80 @@
   ]
  },
  {
+  "id": "ruoka-18",
+  "area": "ruoka",
+  "type": "choice",
+  "question": "Mitä keittiön termi tarkoittaa?",
+  "choices": [
+   "Pakastaa",
+   "Napakaksi keitetty",
+   "Liekittää",
+   "Hapattaa",
+   "Ohuet suikaleet",
+   "Ruokalistalta",
+   "Ruskistaa sokeri",
+   "Maustaa liemessä",
+   "Savustaa",
+   "Kuorruttaa uunissa",
+   "Höyryttää",
+   "Kypsennys tyhjiössä",
+   "Kypsentää vedessä",
+   "Vatkata"
+  ],
+  "options": [
+   {
+    "text": "Flambeerata",
+    "answer": "Liekittää",
+    "source": "https://kaikki.org/dictionary/All%20languages%20combined/meaning/f/fl/flambé.html"
+   },
+   {
+    "text": "Julienne",
+    "answer": "Ohuet suikaleet",
+    "source": "https://madeincookware.com/blogs/julienne-cut"
+   },
+   {
+    "text": "À la carte",
+    "answer": "Ruokalistalta",
+    "source": "https://en.wikipedia.org/wiki/%C3%80_la_carte"
+   },
+   {
+    "text": "Sous vide",
+    "answer": "Kypsennys tyhjiössä",
+    "source": "https://en.wikipedia.org/wiki/Sous_vide"
+   },
+   {
+    "text": "Pošeerata",
+    "answer": "Kypsentää vedessä",
+    "source": "https://en.wikipedia.org/wiki/Poached_egg"
+   },
+   {
+    "text": "Al dente",
+    "answer": "Napakaksi keitetty",
+    "source": "https://www.Wikipedia.com/wiki/Al_dente"
+   },
+   {
+    "text": "Karamellisoida",
+    "answer": "Ruskistaa sokeri",
+    "source": "https://EN.wikipedia.org/wiki/Caramelize"
+   },
+   {
+    "text": "Gratinoida",
+    "answer": "Kuorruttaa uunissa",
+    "source": "https://en.wikipedia.org/wiki/Gratin"
+   },
+   {
+    "text": "Fermentoida",
+    "answer": "Hapattaa",
+    "source": "https://www.taloustaito.fi/vapaalla/ilman-kaymista-emme-nauttisi-viinista--hapatus-eli-fermentointi-on-nyt-muodikasta/"
+   },
+   {
+    "text": "Marinoida",
+    "answer": "Maustaa liemessä",
+    "source": "https://Www.wikipedia.org/wiki/Marinade"
+   }
+  ]
+ },
+ {
   "id": "ruoka-19",
   "area": "ruoka",
   "type": "choice",
@@ -23294,6 +23589,76 @@
     "text": "Nando's",
     "answer": "Etelä-Afrikka",
     "source": "https://en.wikipedia.org/wiki/Nando%27s"
+   }
+  ]
+ },
+ {
+  "id": "ruoka-20",
+  "area": "ruoka",
+  "type": "choice",
+  "question": "Mistä kasvin osasta mauste saadaan?",
+  "choices": [
+   "Kuori",
+   "Kukkanuppu",
+   "Luotti",
+   "Siemen",
+   "Piikki",
+   "Varsi",
+   "Marja",
+   "Juurakko",
+   "Mahla",
+   "Lehti"
+  ],
+  "options": [
+   {
+    "text": "Mustapippuri",
+    "answer": "Marja",
+    "source": "https://wikipedia.com/wiki/Peppercorn"
+   },
+   {
+    "text": "Neilikka",
+    "answer": "Kukkanuppu",
+    "source": "https://Www.wikipedia.org/wiki/Clove"
+   },
+   {
+    "text": "Sahrami",
+    "answer": "Luotti",
+    "source": "https://en.wikipedia.org/wiki/Saffron"
+   },
+   {
+    "text": "Timjami",
+    "answer": "Lehti",
+    "source": "https://EN.wikipedia.org/wiki/Common_thyme"
+   },
+   {
+    "text": "Inkivääri",
+    "answer": "Juurakko",
+    "source": "https://en.wikipedia.org/wiki/Ginger"
+   },
+   {
+    "text": "Kaneli",
+    "answer": "Kuori",
+    "source": "https://www.Wikipedia.org/wiki/Cinnamon"
+   },
+   {
+    "text": "Kurkuma",
+    "answer": "Juurakko",
+    "source": "https://www.wikipedia.org/wiki/Kurkuma"
+   },
+   {
+    "text": "Muskottipähkinä",
+    "answer": "Siemen",
+    "source": "https://en.wikipedia.org/wiki/Nutmeg"
+   },
+   {
+    "text": "Sinappi",
+    "answer": "Siemen",
+    "source": "https://en.wikipedia.org/wiki/Mustard_(condiment)"
+   },
+   {
+    "text": "Laakeri",
+    "answer": "Lehti",
+    "source": "https://Www.wikipedia.org/wiki/Bay_leaf"
    }
   ]
  },
@@ -23742,6 +24107,79 @@
   ]
  },
  {
+  "id": "ruoka-28",
+  "area": "ruoka",
+  "type": "choice",
+  "question": "Mistä tämä pääosin valmistetaan?",
+  "choices": [
+   "Vehnä",
+   "Riisi",
+   "Omena",
+   "Soija",
+   "Tomaatti",
+   "Munakoiso",
+   "Maissi",
+   "Ruis",
+   "Ohra",
+   "Sokeriruoko",
+   "Seesami",
+   "Peruna",
+   "Agave"
+  ],
+  "options": [
+   {
+    "text": "Baba ganoush",
+    "answer": "Munakoiso",
+    "source": "https://en.wikipedia.org/wiki/Baba_ghanoush"
+   },
+   {
+    "text": "Seitan",
+    "answer": "Vehnä",
+    "source": "https://en.wikipedia.org/wiki/Seitan"
+   },
+   {
+    "text": "Mämmi",
+    "answer": "Ruis",
+    "source": "https://en.wikipedia.org/wiki/M%C3%A4mmi"
+   },
+   {
+    "text": "Rommi",
+    "answer": "Sokeriruoko",
+    "source": "https://en.wikipedia.org/wiki/Rum"
+   },
+   {
+    "text": "Popcorn",
+    "answer": "Maissi",
+    "source": "https://en.wikipedia.org/wiki/Popcorn"
+   },
+   {
+    "text": "Ranskalaiset",
+    "answer": "Peruna",
+    "source": "https://en.wikipedia.org/wiki/French_fries"
+   },
+   {
+    "text": "Tahini",
+    "answer": "Seesami",
+    "source": "https://vegnews.com/vegan-guides/is-tahini-vegan"
+   },
+   {
+    "text": "Siideri",
+    "answer": "Omena",
+    "source": "https://en.wikipedia.org/wiki/Cider"
+   },
+   {
+    "text": "Ketsuppi",
+    "answer": "Tomaatti",
+    "source": "https://www.Wikipedia.org/wiki/Catsup"
+   },
+   {
+    "text": "Tequila",
+    "answer": "Agave",
+    "source": "https://en.wikipedia.org/wiki/Tequila"
+   }
+  ]
+ },
+ {
   "id": "ruoka-29",
   "area": "ruoka",
   "type": "choice",
@@ -23812,6 +24250,74 @@
     "text": "Paella",
     "answer": "Valencia",
     "source": "https://Www.Wikipedia.org/wiki/Paella"
+   }
+  ]
+ },
+ {
+  "id": "ruoka-31",
+  "area": "ruoka",
+  "type": "truefalse",
+  "question": "Onko tämä Fazerin makeinen?",
+  "options": [
+   {
+    "text": "Japp",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Marabou_(chocolate)"
+   },
+   {
+    "text": "Pihlaja",
+    "answer": true,
+    "source": "https://vahvike.fi/app/uploads/2022/12/Klassikkokarkkikortit.pdf"
+   },
+   {
+    "text": "Marianne",
+    "answer": true,
+    "source": "https://EN.wikipedia.org/wiki/Fazer"
+   },
+   {
+    "text": "Fami",
+    "answer": true,
+    "source": "https://EN.wikipedia.org/wiki/Fazer"
+   },
+   {
+    "text": "Daim",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Marabou_(chocolate)"
+   },
+   {
+    "text": "Plopp",
+    "answer": false,
+    "source": "https://www.Wikipedia.org/wiki/Plopp"
+   },
+   {
+    "text": "Geisha",
+    "answer": true,
+    "source": "https://fazerpro.fazer.com/globalassets/confectionary-images/confectionary-catalogs/fazer_konvehtiesite_2020.pdf"
+   },
+   {
+    "text": "Toffifee",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Toffifee"
+   },
+   {
+    "text": "Kexchoklad",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Cloetta"
+   },
+   {
+    "text": "Ässä Mix",
+    "answer": true,
+    "source": "https://en.fazer.com/products/assa-mix-800-g"
+   },
+   {
+    "text": "Dumle",
+    "answer": true,
+    "source": "https://EN.wikipedia.org/wiki/Fazer"
+   },
+   {
+    "text": "Tutti Frutti",
+    "answer": true,
+    "source": "https://www.karkkainen.com/verkkokauppa/fazer-tutti-frutti-original-230g-karkkipussi"
    }
   ]
  },
@@ -24674,6 +25180,154 @@
   ]
  },
  {
+  "id": "kieli-3",
+  "area": "kieli",
+  "type": "choice",
+  "question": "Mitä viron sana tarkoittaa?",
+  "choices": [
+   "Kaupunki",
+   "Viini",
+   "Lakki",
+   "Linna",
+   "Maito",
+   "Mansikka",
+   "Nakki",
+   "Kirja",
+   "Kauppa",
+   "Lentoasema",
+   "Eduskunta",
+   "Kaali",
+   "Home",
+   "Käteinen"
+  ],
+  "options": [
+   {
+    "text": "Viiner",
+    "answer": "Nakki",
+    "source": "https://sonaveeb.ee/search/unif/dlall/dsall/vorstikene/1/est"
+   },
+   {
+    "text": "Hallitus",
+    "answer": "Home",
+    "source": "https://en.wikipedia.org/wiki/dictionary/hallitus"
+   },
+   {
+    "text": "Piim",
+    "answer": "Maito",
+    "source": "https://polyglotclub.com/wiki/Language/Standard-estonian/Vocabulary/Drinks"
+   },
+   {
+    "text": "Kapsas",
+    "answer": "Kaali",
+    "source": "https://elon.io/learn-estonian/lesson/everyday-groceries"
+   },
+   {
+    "text": "Sularaha",
+    "answer": "Käteinen",
+    "source": "https://www.wiktionary.com/wiki/sularaha"
+   },
+   {
+    "text": "Pood",
+    "answer": "Kauppa",
+    "source": "https://en.wiktionary.com/wiki/pood"
+   },
+   {
+    "text": "Maasikas",
+    "answer": "Mansikka",
+    "source": "https://kaweah.freedombox.rocks/kiwix/wiktionary_en_all_maxi_2023-04/maasikas"
+   },
+   {
+    "text": "Lennujaam",
+    "answer": "Lentoasema",
+    "source": "https://kaweah.freedombox.rocks/kiwix/wiktionary_en_all_maxi_2023-04/lennujaam"
+   },
+   {
+    "text": "Raamat",
+    "answer": "Kirja",
+    "source": "https://fr.wiktionary.org/wiki/raamat"
+   },
+   {
+    "text": "Linn",
+    "answer": "Kaupunki",
+    "source": "https://en.wiktionary.com/wiki/linn"
+   }
+  ]
+ },
+ {
+  "id": "kieli-4",
+  "area": "kieli",
+  "type": "choice",
+  "question": "Mitä ranskan sana tarkoittaa?",
+  "choices": [
+   "Sateenvarjo",
+   "Kirja",
+   "Juusto",
+   "Lumi",
+   "Koira",
+   "Perhonen",
+   "Omena",
+   "Kirjasto",
+   "Myrkky",
+   "Vesi",
+   "Kala",
+   "Kissa",
+   "Linna",
+   "Peruna"
+  ],
+  "options": [
+   {
+    "text": "Bibliothèque",
+    "answer": "Kirjasto",
+    "source": "https://en.wiktionary.org/wiki/biblioth%C3%A8que"
+   },
+   {
+    "text": "Chien",
+    "answer": "Koira",
+    "source": "https://www.frenchlearner.com/vocabulary/animals/"
+   },
+   {
+    "text": "Neige",
+    "answer": "Lumi",
+    "source": "https://en.wiktionary.org/wiki/neige"
+   },
+   {
+    "text": "Pomme de terre",
+    "answer": "Peruna",
+    "source": "https://preply.com/en/blog/food-vocabulary-in-french/"
+   },
+   {
+    "text": "Château",
+    "answer": "Linna",
+    "source": "https://en.wikipedia.org/wiki/dictionary/ch%C3%A2teau"
+   },
+   {
+    "text": "Parapluie",
+    "answer": "Sateenvarjo",
+    "source": "https://fr.wiktionary.org/wiki/parapluie"
+   },
+   {
+    "text": "Livre",
+    "answer": "Kirja",
+    "source": "https://tureng.com/en/french-english/livre"
+   },
+   {
+    "text": "Poisson",
+    "answer": "Kala",
+    "source": "https://www.frenchlearner.com/vocabulary/animals/"
+   },
+   {
+    "text": "Papillon",
+    "answer": "Perhonen",
+    "source": "https://www.frenchlearner.com/vocabulary/animals/"
+   },
+   {
+    "text": "Fromage",
+    "answer": "Juusto",
+    "source": "https://preply.com/en/blog/food-vocabulary-in-french/"
+   }
+  ]
+ },
+ {
   "id": "kieli-5",
   "area": "kieli",
   "type": "choice",
@@ -25187,6 +25841,228 @@
   ]
  },
  {
+  "id": "kieli-12",
+  "area": "kieli",
+  "type": "choice",
+  "question": "Miten sananlasku jatkuu?",
+  "choices": [
+   "muu maa mustikka",
+   "parantaa haavat",
+   "ilman tulta",
+   "syntyessään",
+   "puusta putoa",
+   "hukka perii",
+   "ei sammaloidu",
+   "kuin ei milloinkaan",
+   "se katajaan kapsahtaa",
+   "keksii",
+   "kaunis",
+   "kultaa kalliimpi",
+   "niin metsä vastaa",
+   "itse siihen lankeaa"
+  ],
+  "options": [
+   {
+    "text": "Joka kuuseen kurkottaa",
+    "answer": "se katajaan kapsahtaa",
+    "source": "https://sublearn.com/learn/fi/phrases/joka-kuuseen-kurkottaa-se-katajaan-kapsahtaa"
+   },
+   {
+    "text": "Ei omena kauas",
+    "answer": "puusta putoa",
+    "source": "https://elon.io/grammar/finnish/annotated/proverbs-nature"
+   },
+   {
+    "text": "Hätä keinon",
+    "answer": "keksii",
+    "source": "https://kaikki.org/dictionary/Finnish/meaning/l/la/laiskuus%20on%20keksint%C3%B6jen%20%C3%A4iti.html"
+   },
+   {
+    "text": "Oma maa mansikka",
+    "answer": "muu maa mustikka",
+    "source": "https://blogs.tuni.fi/eoto/eoto/finnish-sayingsmeeting-4"
+   },
+   {
+    "text": "Kukaan ei ole seppä",
+    "answer": "syntyessään",
+    "source": "https://duunitori.fi/tyoelama/sanonnat-tyosta"
+   },
+   {
+    "text": "Aika",
+    "answer": "parantaa haavat",
+    "source": "https://sublearn.com/learn/fi/phrases/aika-parantaa-haavat"
+   },
+   {
+    "text": "Parempi myöhään",
+    "answer": "kuin ei milloinkaan",
+    "source": "https://en.wiktionary.org/wiki/better_late_than_never"
+   },
+   {
+    "text": "Ei savua",
+    "answer": "ilman tulta",
+    "source": "https://elon.io/grammar/finnish/annotated/proverbs-nature"
+   },
+   {
+    "text": "Vierivä kivi",
+    "answer": "ei sammaloidu",
+    "source": "https://jyx.jyu.fi/handle/123456789/100332"
+   },
+   {
+    "text": "Moni kakku päältä",
+    "answer": "kaunis",
+    "source": "https://kaweah.freedombox.rocks/kiwix/wiktionary_en_all_maxi_2023-04/moni_kakku_p%C3%A4%C3%A4lt%C3%A4_kaunis%2C_vaan_on_silkkoa_sis%C3%A4lt%C3%A4"
+   }
+  ]
+ },
+ {
+  "id": "kieli-14",
+  "area": "kieli",
+  "type": "choice",
+  "question": "Mitä vanha sana tarkoittaa?",
+  "choices": [
+   "Poltettu viljelysmaa",
+   "Kalastusväline",
+   "Kynttilänjalka",
+   "Paistinritilä",
+   "Silitysrauta",
+   "Suutarin muotti",
+   "Vuokraviljelijä",
+   "Hevosen valjaiden osa",
+   "Kehruulaite",
+   "Voin tekoväline",
+   "Niittoväline",
+   "Viljan kuivaustila",
+   "Vuodesohva",
+   "Survinastia"
+  ],
+  "options": [
+   {
+    "text": "Huhmar",
+    "answer": "Survinastia",
+    "source": "https://www.wiktionary.com/wiki/huhmar"
+   },
+   {
+    "text": "Kirnu",
+    "answer": "Voin tekoväline",
+    "source": "https://www.wikdict.com/en-fi/churn"
+   },
+   {
+    "text": "Kaski",
+    "answer": "Poltettu viljelysmaa",
+    "source": "https://en.wikipedia.org/wiki/dictionary/kaski"
+   },
+   {
+    "text": "Halstari",
+    "answer": "Paistinritilä",
+    "source": "https://en.wikipedia.org/wiki/dictionary/halstari"
+   },
+   {
+    "text": "Torppari",
+    "answer": "Vuokraviljelijä",
+    "source": "https://static.espoo.fi/cdn/ff/hb2y8_apk65o_LAX8UNhOxHeMIX-xKGclhAudnyvSbU/1697462301/public/2023-10/Keskeisi%C3%A4%20k%C3%A4sitteit%C3%A4%2C%20tulostusersio%2C%20ei%20saavutettava.pdf"
+   },
+   {
+    "text": "Rukki",
+    "answer": "Kehruulaite",
+    "source": "https://peda.net/id/2d775d92e:file/download/2a23bd442829b88200dbe0bbbc1bc596ab66b823/Rukki.pdf"
+   },
+   {
+    "text": "Riihi",
+    "answer": "Viljan kuivaustila",
+    "source": "https://jyx.jyu.fi/handle/123456789/52853"
+   },
+   {
+    "text": "Länget",
+    "answer": "Hevosen valjaiden osa",
+    "source": "https://en.wiktionary.com/wiki/l%C3%A4nget"
+   },
+   {
+    "text": "Lesti",
+    "answer": "Suutarin muotti",
+    "source": "https://wikipedia.com/wiki/Last"
+   },
+   {
+    "text": "Viikate",
+    "answer": "Niittoväline",
+    "source": "https://Www.wikipedia.org/wiki/Scythe"
+   }
+  ]
+ },
+ {
+  "id": "kieli-16",
+  "area": "kieli",
+  "type": "choice",
+  "question": "Kuka sukulainen hän on?",
+  "choices": [
+   "Puolison äiti",
+   "Puolison veli",
+   "Pojan vaimo",
+   "Isän veli",
+   "Sisaren tytär",
+   "Veljen vaimo",
+   "Puolison serkku",
+   "Isän sisar",
+   "Äidin isä",
+   "Sedän lapsi",
+   "Äidin veli",
+   "Isän isä",
+   "Tyttären mies",
+   "Puolison isä"
+  ],
+  "options": [
+   {
+    "text": "Vävy",
+    "answer": "Tyttären mies",
+    "source": "https://uusikielemme.fi/finnish-vocabulary/family-members-perhe-ja-sukulaiset/"
+   },
+   {
+    "text": "Appi",
+    "answer": "Puolison isä",
+    "source": "https://uusikielemme.fi/finnish-vocabulary/family-members-perhe-ja-sukulaiset/"
+   },
+   {
+    "text": "Miniä",
+    "answer": "Pojan vaimo",
+    "source": "https://uusikielemme.fi/finnish-vocabulary/family-members-perhe-ja-sukulaiset/"
+   },
+   {
+    "text": "Setä",
+    "answer": "Isän veli",
+    "source": "https://uusikielemme.fi/finnish-vocabulary/family-members-perhe-ja-sukulaiset/"
+   },
+   {
+    "text": "Käly",
+    "answer": "Veljen vaimo",
+    "source": "https://uusikielemme.fi/finnish-vocabulary/family-members-perhe-ja-sukulaiset/"
+   },
+   {
+    "text": "Anoppi",
+    "answer": "Puolison äiti",
+    "source": "https://uusikielemme.fi/finnish-vocabulary/family-members-perhe-ja-sukulaiset/"
+   },
+   {
+    "text": "Eno",
+    "answer": "Äidin veli",
+    "source": "https://uusikielemme.fi/finnish-vocabulary/family-members-perhe-ja-sukulaiset/"
+   },
+   {
+    "text": "Serkku",
+    "answer": "Sedän lapsi",
+    "source": "https://uusikielemme.fi/finnish-vocabulary/family-members-perhe-ja-sukulaiset/"
+   },
+   {
+    "text": "Täti",
+    "answer": "Isän sisar",
+    "source": "https://uusikielemme.fi/finnish-vocabulary/family-members-perhe-ja-sukulaiset/"
+   },
+   {
+    "text": "Lanko",
+    "answer": "Puolison veli",
+    "source": "https://uusikielemme.fi/finnish-vocabulary/family-members-perhe-ja-sukulaiset/"
+   }
+  ]
+ },
+ {
   "id": "kieli-17",
   "area": "kieli",
   "type": "choice",
@@ -25257,6 +26133,80 @@
     "text": "Talolla",
     "answer": "Adessiivi",
     "source": "https://EN.wikipedia.org/wiki/Finnish_noun_cases"
+   }
+  ]
+ },
+ {
+  "id": "kieli-18",
+  "area": "kieli",
+  "type": "choice",
+  "question": "Mistä kielestä sana on maailmalle lähtenyt?",
+  "choices": [
+   "Swahili",
+   "Japani",
+   "Arabia",
+   "Islanti",
+   "Hindi",
+   "Suomi",
+   "Heprea",
+   "Turkki",
+   "Kiina",
+   "Venäjä",
+   "Kreikka",
+   "Ruotsi",
+   "Grönlanti",
+   "Tšekki"
+  ],
+  "options": [
+   {
+    "text": "Algebra",
+    "answer": "Arabia",
+    "source": "https://dictionary.obspm.fr/terms/algebra/"
+   },
+   {
+    "text": "Šampoo",
+    "answer": "Hindi",
+    "source": "https://wordsmarts.com/you-didnt-know-were-loanwords/"
+   },
+   {
+    "text": "Robotti",
+    "answer": "Tšekki",
+    "source": "https://wordsmarts.com/you-didnt-know-were-loanwords/"
+   },
+   {
+    "text": "Tsunami",
+    "answer": "Japani",
+    "source": "https://www.npr.org/2011/03/18/134600508/history-of-tsunami-the-word-and-the-wave"
+   },
+   {
+    "text": "Jogurtti",
+    "answer": "Turkki",
+    "source": "https://en.wiktionary.org/wiki/yoghurt"
+   },
+   {
+    "text": "Vodka",
+    "answer": "Venäjä",
+    "source": "https://en.wiktionary.org/wiki/vodka"
+   },
+   {
+    "text": "Ombudsman",
+    "answer": "Ruotsi",
+    "source": "https://merriam-webster.com/dictionary/ombudsman"
+   },
+   {
+    "text": "Kajakki",
+    "answer": "Grönlanti",
+    "source": "https://en.wiktionary.org/wiki/qajaq"
+   },
+   {
+    "text": "Sauna",
+    "answer": "Suomi",
+    "source": "https://www.etymonline.com/word/sauna"
+   },
+   {
+    "text": "Geysir",
+    "answer": "Islanti",
+    "source": "https://uselessetymology.com/2018/01/14/the-etymology-of-geyser/"
    }
   ]
  },
@@ -25405,6 +26355,154 @@
     "text": "Geo-",
     "answer": "Maa",
     "source": "https://www.Wikipedia.org/wiki/List_of_Greek_and_Latin_roots_in_English/A%E2%80%93G"
+   }
+  ]
+ },
+ {
+  "id": "kieli-21",
+  "area": "kieli",
+  "type": "choice",
+  "question": "Mitä nettilyhenne tarkoittaa?",
+  "choices": [
+   "Mahdollisimman pian",
+   "Paitsi jäämisen pelko",
+   "Oikeassa elämässä",
+   "Nauran ääneen",
+   "Ei haittaa",
+   "Tiedoksesi",
+   "Tee se itse",
+   "Onnea matkaan",
+   "Rehellisesti sanottuna",
+   "Hyvä peli",
+   "Poissa koneelta",
+   "Palaan pian",
+   "Hyvää yötä",
+   "Mielestäni"
+  ],
+  "options": [
+   {
+    "text": "ASAP",
+    "answer": "Mahdollisimman pian",
+    "source": "https://twilio.com/blog/text-abbreviations"
+   },
+   {
+    "text": "TBH",
+    "answer": "Rehellisesti sanottuna",
+    "source": "https://maketecheasier.com/?p=421559"
+   },
+   {
+    "text": "FYI",
+    "answer": "Tiedoksesi",
+    "source": "https://www.Wikipedia.com/wiki/FYI"
+   },
+   {
+    "text": "IRL",
+    "answer": "Oikeassa elämässä",
+    "source": "https://apsu.edu/writingcenter/writing-resources/Text-Message-Language.pdf"
+   },
+   {
+    "text": "IMO",
+    "answer": "Mielestäni",
+    "source": "https://quillbot.com/blog/definitions/imo/"
+   },
+   {
+    "text": "AFK",
+    "answer": "Poissa koneelta",
+    "source": "https://www.engvid.com/english-resource/50-common-online-and-texting-abbreviations"
+   },
+   {
+    "text": "FOMO",
+    "answer": "Paitsi jäämisen pelko",
+    "source": "https://www.italki.com/en/blog/internet-abbreviations-for-texting-and-tweeting"
+   },
+   {
+    "text": "GG",
+    "answer": "Hyvä peli",
+    "source": "https://www.italki.com/en/blog/internet-abbreviations-for-texting-and-tweeting"
+   },
+   {
+    "text": "DIY",
+    "answer": "Tee se itse",
+    "source": "https://reads.alibaba.com/?p=110366"
+   },
+   {
+    "text": "BRB",
+    "answer": "Palaan pian",
+    "source": "https://www.aol.com/70-texting-abbreviations-everyone-know-100500783.html"
+   }
+  ]
+ },
+ {
+  "id": "kieli-22",
+  "area": "kieli",
+  "type": "choice",
+  "question": "Mitä suomen lyhenne tarkoittaa?",
+  "choices": [
+   "Vertaa",
+   "Kuten edellä",
+   "Oman osan",
+   "Niin kutsuttu",
+   "Ynnä muuta",
+   "Katso",
+   "Muun muassa",
+   "Kyseessä oleva",
+   "Omaa sukua",
+   "Ja niin edelleen",
+   "Toistaiseksi",
+   "Ennen ajanlaskun alkua",
+   "Toisin sanoen",
+   "Ei tiedossa"
+  ],
+  "options": [
+   {
+    "text": "Jne.",
+    "answer": "Ja niin edelleen",
+    "source": "https://uusikielemme.fi/?p=4181"
+   },
+   {
+    "text": "Eaa.",
+    "answer": "Ennen ajanlaskun alkua",
+    "source": "https://uusikielemme.fi/?p=4181"
+   },
+   {
+    "text": "O.s.",
+    "answer": "Omaa sukua",
+    "source": "https://kaweah.freedombox.rocks/kiwix/wiktionary_en_all_maxi_2023-04/o.s."
+   },
+   {
+    "text": "Vrt.",
+    "answer": "Vertaa",
+    "source": "https://uusikielemme.fi/?p=4181"
+   },
+   {
+    "text": "Mm.",
+    "answer": "Muun muassa",
+    "source": "https://uusikielemme.fi/?p=4181"
+   },
+   {
+    "text": "Ks.",
+    "answer": "Katso",
+    "source": "https://uusikielemme.fi/?p=4181"
+   },
+   {
+    "text": "Ym.",
+    "answer": "Ynnä muuta",
+    "source": "https://uusikielemme.fi/?p=4181"
+   },
+   {
+    "text": "Ko.",
+    "answer": "Kyseessä oleva",
+    "source": "https://uusikielemme.fi/?p=4181"
+   },
+   {
+    "text": "Nk.",
+    "answer": "Niin kutsuttu",
+    "source": "https://uusikielemme.fi/?p=4181"
+   },
+   {
+    "text": "Ts.",
+    "answer": "Toisin sanoen",
+    "source": "https://uusikielemme.fi/?p=4181"
    }
   ]
  },
@@ -26315,6 +27413,228 @@
   ]
  },
  {
+  "id": "kieli-38",
+  "area": "kieli",
+  "type": "choice",
+  "question": "Mitä norjan sana tarkoittaa?",
+  "choices": [
+   "Tyttö",
+   "Joulu",
+   "Koira",
+   "Aamiainen",
+   "Lounas",
+   "Sairaala",
+   "Syntymäpäivä",
+   "Kuva",
+   "Järvi",
+   "Poika",
+   "Peruna",
+   "Vuori",
+   "Lehmä",
+   "Pölynimuri"
+  ],
+  "options": [
+   {
+    "text": "Gutt",
+    "answer": "Poika",
+    "source": "https://www.ntnu.edu/learnnow/2/vocabulary"
+   },
+   {
+    "text": "Jente",
+    "answer": "Tyttö",
+    "source": "https://www.ntnu.edu/learnnow/2/vocabulary"
+   },
+   {
+    "text": "Ku",
+    "answer": "Lehmä",
+    "source": "https://en.wikipedia.org/wiki/dictionary/ku"
+   },
+   {
+    "text": "Støvsuger",
+    "answer": "Pölynimuri",
+    "source": "https://kaweah.freedombox.rocks/kiwix/wiktionary_en_all_maxi_2023-04/st%C3%B8vsuger"
+   },
+   {
+    "text": "Frokost",
+    "answer": "Aamiainen",
+    "source": "https://babbel.com/en/magazine/norwegian-food-vocab"
+   },
+   {
+    "text": "Potet",
+    "answer": "Peruna",
+    "source": "https://polyglotclub.com/wiki/Language/Norwegian-bokmal/Vocabulary/Common-Foods"
+   },
+   {
+    "text": "Sykehus",
+    "answer": "Sairaala",
+    "source": "https://ordbokene.no/eng/bm/58939"
+   },
+   {
+    "text": "Fjell",
+    "answer": "Vuori",
+    "source": "https://kaweah.freedombox.rocks/kiwix/wiktionary_en_all_maxi_2023-04/fjell"
+   },
+   {
+    "text": "Bursdag",
+    "answer": "Syntymäpäivä",
+    "source": "https://snl.no/bursdag"
+   },
+   {
+    "text": "Bilde",
+    "answer": "Kuva",
+    "source": "https://en.wikipedia.org/wiki/dictionary/bilde"
+   }
+  ]
+ },
+ {
+  "id": "kieli-39",
+  "area": "kieli",
+  "type": "choice",
+  "question": "Mitä italian sana tarkoittaa?",
+  "choices": [
+   "Meri",
+   "Voi",
+   "Äiti",
+   "Kala",
+   "Kissa",
+   "Juusto",
+   "Maito",
+   "Vesi",
+   "Aasi",
+   "Koulu",
+   "Muna",
+   "Kirja",
+   "Leipä",
+   "Perhonen"
+  ],
+  "options": [
+   {
+    "text": "Farfalla",
+    "answer": "Perhonen",
+    "source": "https://dailyitalianwords.com/italian-word-for-butterfly-farfalla/"
+   },
+   {
+    "text": "Formaggio",
+    "answer": "Juusto",
+    "source": "https://www.education.vic.gov.au/LanguagesOnline/legacy/italian/sect34/answers.htm"
+   },
+   {
+    "text": "Uovo",
+    "answer": "Muna",
+    "source": "https://www.education.vic.gov.au/LanguagesOnline/legacy/italian/sect34/answers.htm"
+   },
+   {
+    "text": "Gatto",
+    "answer": "Kissa",
+    "source": "https://dailyitalianwords.com/italian-word-for-cat-gatto/"
+   },
+   {
+    "text": "Mare",
+    "answer": "Meri",
+    "source": "https://dailyitalianwords.com/italian-word-mare-sea/"
+   },
+   {
+    "text": "Burro",
+    "answer": "Voi",
+    "source": "https://www.education.vic.gov.au/LanguagesOnline/legacy/italian/sect34/answers.htm"
+   },
+   {
+    "text": "Pane",
+    "answer": "Leipä",
+    "source": "https://www.education.vic.gov.au/LanguagesOnline/legacy/italian/sect34/answers.htm"
+   },
+   {
+    "text": "Libro",
+    "answer": "Kirja",
+    "source": "https://kaikki.org/dictionary/Italian/meaning/l/li/libro.html"
+   },
+   {
+    "text": "Acqua",
+    "answer": "Vesi",
+    "source": "https://www.education.vic.gov.au/LanguagesOnline/legacy/italian/sect34/answers.htm"
+   },
+   {
+    "text": "Scuola",
+    "answer": "Koulu",
+    "source": "https://en.wiktionary.org/wiki/scuola"
+   }
+  ]
+ },
+ {
+  "id": "kieli-40",
+  "area": "kieli",
+  "type": "choice",
+  "question": "Mitä venäjän sana tarkoittaa?",
+  "choices": [
+   "Talo",
+   "Leipä",
+   "Omena",
+   "Kesä",
+   "Tuli",
+   "Talvi",
+   "Kissa",
+   "Vesi",
+   "Maito",
+   "Kaupunki",
+   "Juusto",
+   "Lumi",
+   "Kirja",
+   "Koira"
+  ],
+  "options": [
+   {
+    "text": "Gorod",
+    "answer": "Kaupunki",
+    "source": "https://masterrussian.com/vocabulary/gorod_city.htm"
+   },
+   {
+    "text": "Voda",
+    "answer": "Vesi",
+    "source": "https://fluentu.com/blog/russian/basic-russian-words"
+   },
+   {
+    "text": "Zima",
+    "answer": "Talvi",
+    "source": "https://masterrussian.com/vocabulary/russian_seasons.htm"
+   },
+   {
+    "text": "Sneg",
+    "answer": "Lumi",
+    "source": "https://www.themoscowtimes.com/archive/the-words-worth-be-cool-like-russians-about-chilly-weather"
+   },
+   {
+    "text": "Jabloko",
+    "answer": "Omena",
+    "source": "https://en.wiktionary.com/wiki/%D1%8F%D0%B1%D0%BB%D0%BE%D0%BA%D0%BE"
+   },
+   {
+    "text": "Sobaka",
+    "answer": "Koira",
+    "source": "https://noun.town/language-learning-game/russian/glossary/dog/"
+   },
+   {
+    "text": "Hleb",
+    "answer": "Leipä",
+    "source": "https://kaweah.freedombox.rocks/kiwix/wiktionary_en_all_maxi_2023-04/%D1%85%D0%BB%D0%B5%D0%B1"
+   },
+   {
+    "text": "Moloko",
+    "answer": "Maito",
+    "source": "https://fluentu.com/blog/russian/basic-russian-words"
+   },
+   {
+    "text": "Dom",
+    "answer": "Talo",
+    "source": "https://masterrussian.com/vocabulary/dom_home_house.htm"
+   },
+   {
+    "text": "Kniga",
+    "answer": "Kirja",
+    "source": "https://en.openrussian.org/ru/%D0%BA%D0%BD%D0%B8%D0%B3%D0%B0"
+   }
+  ]
+ },
+ {
   "id": "suomi-47",
   "area": "myytit",
   "type": "choice",
@@ -26823,6 +28143,154 @@
     "text": "Horus",
     "answer": "Haukka",
     "source": "https://www.penn.museum/sites/bulletin/3283/"
+   }
+  ]
+ },
+ {
+  "id": "myytit-4",
+  "area": "myytit",
+  "type": "choice",
+  "question": "Kuka tämä on pohjoisen taruissa?",
+  "choices": [
+   "Heimdall",
+   "Odin",
+   "Njord",
+   "Freija",
+   "Sif",
+   "Balder",
+   "Frej",
+   "Thor",
+   "Idun",
+   "Loki",
+   "Tyr",
+   "Frigg",
+   "Bragi",
+   "Hel"
+  ],
+  "options": [
+   {
+    "text": "Luopui silmästään",
+    "answer": "Odin",
+    "source": "https://en.wikipedia.org/wiki/M%C3%ADmisbrunnr"
+   },
+   {
+    "text": "Menetti kätensä",
+    "answer": "Tyr",
+    "source": "https://en.wikipedia.org/wiki/Fenrir"
+   },
+   {
+    "text": "Ajaa kissavaunuilla",
+    "answer": "Freija",
+    "source": "https://en.wikipedia.org/wiki/Freyja"
+   },
+   {
+    "text": "Omistaa kultahiukset",
+    "answer": "Sif",
+    "source": "https://en.wikipedia.org/wiki/Sif"
+   },
+   {
+    "text": "Vartioi Bifröstiä",
+    "answer": "Heimdall",
+    "source": "https://en.wikipedia.org/wiki/Bifr%C3%B6st"
+   },
+   {
+    "text": "On ovela huijari",
+    "answer": "Loki",
+    "source": "https://www.ebsco.com/research-starters/social-sciences-and-humanities/loki-deity"
+   },
+   {
+    "text": "Omistaa Mjölnirin",
+    "answer": "Thor",
+    "source": "https://www.worldhistory.org/article/2785/the-meanings-of-mjolnir/"
+   },
+   {
+    "text": "Hallitsee manalaa",
+    "answer": "Hel",
+    "source": "https://en.wikipedia.org/wiki/Hel_(mythological_being)"
+   },
+   {
+    "text": "Kuoli mistelin oksaan",
+    "answer": "Balder",
+    "source": "https://www.worldhistory.org/Baldr/"
+   },
+   {
+    "text": "Vartioi omenoita",
+    "answer": "Idun",
+    "source": "https://en.wikipedia.org/wiki/I%C3%B0unn"
+   }
+  ]
+ },
+ {
+  "id": "myytit-5",
+  "area": "myytit",
+  "type": "choice",
+  "question": "Kuka teki tämän kreikkalaisissa taruissa?",
+  "choices": [
+   "Prometheus",
+   "Sisyfos",
+   "Atlas",
+   "Pandora",
+   "Orfeus",
+   "Midas",
+   "Oidipus",
+   "Theseus",
+   "Akhilleus",
+   "Perseus",
+   "Ikaros",
+   "Odysseus",
+   "Narkissos",
+   "Iason"
+  ],
+  "options": [
+   {
+    "text": "Surmasi Minotauroksen",
+    "answer": "Theseus",
+    "source": "https://theoi.com/greek-mythology/heroes.html"
+   },
+   {
+    "text": "Päästi vitsaukset irti",
+    "answer": "Pandora",
+    "source": "https://en.wikipedia.org/wiki/Pandora"
+   },
+   {
+    "text": "Haki kultaisen taljan",
+    "answer": "Iason",
+    "source": "https://theoi.com/greek-mythology/heroes.html"
+   },
+   {
+    "text": "Surmasi Medusan",
+    "answer": "Perseus",
+    "source": "https://theoi.com/greek-mythology/heroes.html"
+   },
+   {
+    "text": "Rakastui kuvaansa",
+    "answer": "Narkissos",
+    "source": "https://en.wikipedia.org/wiki/Narcissus_(mythology)"
+   },
+   {
+    "text": "Kannattelee taivasta",
+    "answer": "Atlas",
+    "source": "https://www.theoi.com/Titan/TitanAtlas.html"
+   },
+   {
+    "text": "Varasti tulen jumalilta",
+    "answer": "Prometheus",
+    "source": "https://Www.wikipedia.org/wiki/Prometheo"
+   },
+   {
+    "text": "Vierittää aina kiveä",
+    "answer": "Sisyfos",
+    "source": "https://en.wikipedia.org/wiki/Sisyphus"
+   },
+   {
+    "text": "Lensi liian korkealle",
+    "answer": "Ikaros",
+    "source": "https://en.wikipedia.org/wiki/Icarus"
+   },
+   {
+    "text": "Ratkaisi sfinksin pulman",
+    "answer": "Oidipus",
+    "source": "https://theoi.com/greek-mythology/heroes.html"
    }
   ]
  },
@@ -27480,6 +28948,74 @@
   ]
  },
  {
+  "id": "myytit-16",
+  "area": "myytit",
+  "type": "truefalse",
+  "question": "Onko hän muinaisen Egyptin jumala?",
+  "options": [
+   {
+    "text": "Loki",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Loki"
+   },
+   {
+    "text": "Osiris",
+    "answer": true,
+    "source": "https://www.worldhistory.org/article/885/egyptian-gods---the-complete-list"
+   },
+   {
+    "text": "Isis",
+    "answer": true,
+    "source": "https://www.worldhistory.org/article/885/egyptian-gods---the-complete-list"
+   },
+   {
+    "text": "Enki",
+    "answer": false,
+    "source": "https://www.worldhistory.org/article/221/the-mesopotamian-pantheon"
+   },
+   {
+    "text": "Krishna",
+    "answer": false,
+    "source": "https://en.wikipedia.org/wiki/Krishna"
+   },
+   {
+    "text": "Seth",
+    "answer": true,
+    "source": "https://www.worldhistory.org/article/885/egyptian-gods---the-complete-list"
+   },
+   {
+    "text": "Thot",
+    "answer": true,
+    "source": "https://www.worldhistory.org/article/885/egyptian-gods---the-complete-list"
+   },
+   {
+    "text": "Ishtar",
+    "answer": false,
+    "source": "https://www.worldhistory.org/article/221/the-mesopotamian-pantheon"
+   },
+   {
+    "text": "Anubis",
+    "answer": true,
+    "source": "https://www.worldhistory.org/article/885/egyptian-gods---the-complete-list"
+   },
+   {
+    "text": "Horus",
+    "answer": true,
+    "source": "https://www.worldhistory.org/article/885/egyptian-gods---the-complete-list"
+   },
+   {
+    "text": "Bastet",
+    "answer": true,
+    "source": "https://www.worldhistory.org/article/885/egyptian-gods---the-complete-list"
+   },
+   {
+    "text": "Marduk",
+    "answer": false,
+    "source": "https://www.worldhistory.org/article/221/the-mesopotamian-pantheon"
+   }
+  ]
+ },
+ {
   "id": "myytit-17",
   "area": "myytit",
   "type": "truefalse",
@@ -28104,6 +29640,80 @@
   ]
  },
  {
+  "id": "myytit-26",
+  "area": "myytit",
+  "type": "choice",
+  "question": "Mille uskonnolle tai kirkolle paikka on pyhä?",
+  "choices": [
+   "Buddhalaisuus",
+   "Hindulaisuus",
+   "Jainalaisuus",
+   "Luterilaisuus",
+   "Taolaisuus",
+   "Mormonismi",
+   "Islam",
+   "Sikhiläisyys",
+   "Anglikaanisuus",
+   "Katolisuus",
+   "Juutalaisuus",
+   "Ortodoksisuus",
+   "Šintolaisuus",
+   "Bahá'í-usko"
+  ],
+  "options": [
+   {
+    "text": "Bodh Gaya",
+    "answer": "Buddhalaisuus",
+    "source": "https://en.wikipedia.org/wiki/Bodhgaya"
+   },
+   {
+    "text": "Amritsar",
+    "answer": "Sikhiläisyys",
+    "source": "https://www.pbs.org/thestoryofindia/gallery/photos/18.html"
+   },
+   {
+    "text": "Mekka",
+    "answer": "Islam",
+    "source": "https://en.wikipedia.org/wiki/Mecca"
+   },
+   {
+    "text": "Isen pyhäkkö",
+    "answer": "Šintolaisuus",
+    "source": "https://www.worldhistory.org/Ise%5FGrand%5FShrine/"
+   },
+   {
+    "text": "Athosvuori",
+    "answer": "Ortodoksisuus",
+    "source": "https://orthodoxwiki.org/Athos"
+   },
+   {
+    "text": "Canterbury",
+    "answer": "Anglikaanisuus",
+    "source": "https://www.canterbury-cathedral.org/our-story/"
+   },
+   {
+    "text": "Itkumuuri",
+    "answer": "Juutalaisuus",
+    "source": "https://www.wikipedia.com/wiki/West_Wall"
+   },
+   {
+    "text": "Vatikaani",
+    "answer": "Katolisuus",
+    "source": "https://www.Wikipedia.com/wiki/Holy_See"
+   },
+   {
+    "text": "Vrindavan",
+    "answer": "Hindulaisuus",
+    "source": "https://en.wikipedia.org/wiki/Vrindavan"
+   },
+   {
+    "text": "Salt Lake City",
+    "answer": "Mormonismi",
+    "source": "https://newsroom.churchofjesuschrist.org/topic/world-headquarters"
+   }
+  ]
+ },
+ {
   "id": "myytit-27",
   "area": "myytit",
   "type": "choice",
@@ -28252,6 +29862,80 @@
   ]
  },
  {
+  "id": "myytit-29",
+  "area": "myytit",
+  "type": "choice",
+  "question": "Mistä hänet muistetaan Troijan taruissa?",
+  "choices": [
+   "Rakensi labyrintin",
+   "Odotti puolisoaan",
+   "Troijan puolustaja",
+   "Heikko kantapää",
+   "Varasti tulen",
+   "Ennusti tuhon",
+   "Kreikkalaisten johtaja",
+   "Yksisilmäinen jätti",
+   "Keksi puuhevosen",
+   "Vei Helenan",
+   "Muutti miehet sioiksi",
+   "Troijan kuningas",
+   "Haki kultaisen taljan",
+   "Vartioi manalaa"
+  ],
+  "options": [
+   {
+    "text": "Penelope",
+    "answer": "Odotti puolisoaan",
+    "source": "https://wikipedia.com/wiki/Penelope"
+   },
+   {
+    "text": "Kassandra",
+    "answer": "Ennusti tuhon",
+    "source": "https://en.wikipedia.org/wiki/Cassandra"
+   },
+   {
+    "text": "Paris",
+    "answer": "Vei Helenan",
+    "source": "https://novaonline.nvcc.edu/eli/eng251/troycharacters.html"
+   },
+   {
+    "text": "Priamos",
+    "answer": "Troijan kuningas",
+    "source": "https://novaonline.nvcc.edu/eli/eng251/troycharacters.html"
+   },
+   {
+    "text": "Polyfemos",
+    "answer": "Yksisilmäinen jätti",
+    "source": "https://www.open.edu/openlearn/history-the-arts/classical-studies/the-odyssey-list-characters"
+   },
+   {
+    "text": "Odysseus",
+    "answer": "Keksi puuhevosen",
+    "source": "https://en.wikipedia.org/wiki/Epeius_of_Phocis"
+   },
+   {
+    "text": "Akhilleus",
+    "answer": "Heikko kantapää",
+    "source": "https://wikipedia.com/wiki/Achilles_heel"
+   },
+   {
+    "text": "Hektor",
+    "answer": "Troijan puolustaja",
+    "source": "https://novaonline.nvcc.edu/eli/eng251/troycharacters.html"
+   },
+   {
+    "text": "Agamemnon",
+    "answer": "Kreikkalaisten johtaja",
+    "source": "https://novaonline.nvcc.edu/eli/eng251/troycharacters.html"
+   },
+   {
+    "text": "Kirke",
+    "answer": "Muutti miehet sioiksi",
+    "source": "https://www.open.edu/openlearn/history-the-arts/classical-studies/the-odyssey-list-characters"
+   }
+  ]
+ },
+ {
   "id": "myytit-30",
   "area": "myytit",
   "type": "choice",
@@ -28396,6 +30080,78 @@
     "text": "Siddhartha Gautama",
     "answer": "Buddhalaisuus",
     "source": "https://en.wikipedia.org/wiki/Religious_founder"
+   }
+  ]
+ },
+ {
+  "id": "myytit-32",
+  "area": "myytit",
+  "type": "choice",
+  "question": "Mihin uskontoon juhla kuuluu?",
+  "choices": [
+   "Kristinusko",
+   "Taolaisuus",
+   "Sikhiläisyys",
+   "Juutalaisuus",
+   "Jainalaisuus",
+   "Šintolaisuus",
+   "Hindulaisuus",
+   "Wicca",
+   "Islam",
+   "Rastafarismi",
+   "Buddhalaisuus",
+   "Bahá'í-usko"
+  ],
+  "options": [
+   {
+    "text": "Id al-fitr",
+    "answer": "Islam",
+    "source": "https://en.wikipedia.org/wiki/Fitr"
+   },
+   {
+    "text": "Vesak",
+    "answer": "Buddhalaisuus",
+    "source": "https://en.wikipedia.org/wiki/Vesak"
+   },
+   {
+    "text": "Holi",
+    "answer": "Hindulaisuus",
+    "source": "https://en.wikipedia.org/wiki/Holi"
+   },
+   {
+    "text": "Ašura",
+    "answer": "Islam",
+    "source": "https://www.Wikipedia.org/wiki/Ashura"
+   },
+   {
+    "text": "Guru Nanakin syntymä",
+    "answer": "Sikhiläisyys",
+    "source": "https://en.wikipedia.org/wiki/Guru_Nanak_Jayanti"
+   },
+   {
+    "text": "Ridván",
+    "answer": "Bahá'í-usko",
+    "source": "https://en.wikipedia.org/wiki/Ridv%C3%A1n"
+   },
+   {
+    "text": "Hanukka",
+    "answer": "Juutalaisuus",
+    "source": "https://en.wikipedia.org/wiki/Hannuka"
+   },
+   {
+    "text": "Mahavir Jayanti",
+    "answer": "Jainalaisuus",
+    "source": "https://Www.wikipedia.org/wiki/Mahavir_Jayanti"
+   },
+   {
+    "text": "Pesah",
+    "answer": "Juutalaisuus",
+    "source": "https://wikipedia.com/wiki/Pesah"
+   },
+   {
+    "text": "Helluntai",
+    "answer": "Kristinusko",
+    "source": "https://www.mtvuutiset.fi/artikkeli/helluntai-tiedatko-miksi-sita-vietetaan/3421882"
    }
   ]
  },
@@ -28677,74 +30433,6 @@
     "text": "Turkki",
     "answer": true,
     "source": "https://www.pewresearch.org/religion/2009/10/07/mapping-the-global-muslim-population/embed/"
-   }
-  ]
- },
- {
-  "id": "myytit-37",
-  "area": "myytit",
-  "type": "truefalse",
-  "question": "Kuuluuko olento kreikkalaisiin taruihin?",
-  "options": [
-   {
-    "text": "Medusa",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/List_of_Greek_mythological_creatures"
-   },
-   {
-    "text": "Jeti",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/Yeti"
-   },
-   {
-    "text": "Leprechaun",
-    "answer": false,
-    "source": "https://www.dictionary.com/e/s/irish-creatures/"
-   },
-   {
-    "text": "Pegasos",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/List_of_Greek_mythological_creatures"
-   },
-   {
-    "text": "Fenrir",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/Fenrir"
-   },
-   {
-    "text": "Banshee",
-    "answer": false,
-    "source": "https://www.dictionary.com/e/s/irish-creatures/"
-   },
-   {
-    "text": "Seireeni",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/List_of_Greek_mythological_creatures"
-   },
-   {
-    "text": "Kerberos",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/List_of_Greek_mythological_creatures"
-   },
-   {
-    "text": "Minotauros",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/List_of_Greek_mythological_creatures"
-   },
-   {
-    "text": "Golem",
-    "answer": false,
-    "source": "https://en.wikipedia.org/wiki/Golem"
-   },
-   {
-    "text": "Khimaira",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/List_of_Greek_mythological_creatures"
-   },
-   {
-    "text": "Hydra",
-    "answer": true,
-    "source": "https://en.wikipedia.org/wiki/List_of_Greek_mythological_creatures"
    }
   ]
  },
