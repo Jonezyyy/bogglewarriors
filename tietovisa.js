@@ -15,6 +15,8 @@ let cards = [];
 let state = null;
 let selected = null;
 let rating = 0;
+let gameAreas = [];
+let viewing = null; // index of the earlier card on screen, null for the current one
 
 function readList(key) {
     try {
@@ -28,6 +30,8 @@ function store(key, value) {
 }
 
 const addOnce = (key, value) => store(key, [...new Set([...readList(key), value])]);
+/** Moves the card to the end of the list, so the longest unseen one returns first. */
+const markPlayed = id => store(PLAYED_KEY, [...readList(PLAYED_KEY).filter(x => x !== id), id]);
 const playable = () => cards.filter(c => !readList(HIDDEN_KEY).includes(c.id));
 
 // ── Setup ──────────────────────────────────────────────────────────────
@@ -101,7 +105,8 @@ $('setupForm').addEventListener('submit', event => {
     if ($('startBtn').disabled) return;
     const count = Number(document.querySelector('#lengths input:checked').value);
     store(NAMES_KEY, names());
-    state = Rules.newGame(names(), Rules.pickCards(playable(), checkedAreas(), count, readList(PLAYED_KEY)));
+    gameAreas = checkedAreas();
+    state = Rules.newGame(names(), Rules.pickCards(playable(), gameAreas, count, readList(PLAYED_KEY)));
     show('quizGame');
     render();
 });
@@ -119,8 +124,56 @@ function answerText(card, option) {
     return String(option.answer);
 }
 
+function tileFor(card, option, i, opened, closed) {
+    const tile = el('button', { type: 'button', textContent: option.text });
+    const isOpen = opened[i] !== undefined;
+    if (isOpen || closed) {
+        tile.disabled = true;
+        tile.className = isOpen ? (opened[i] ? 'right' : 'wrong') : 'unopened';
+        tile.append(el('small', { textContent: answerText(card, option) }));
+    }
+    tile.addEventListener('click', () => choose(i, tile));
+    return tile;
+}
+
+/** Shows an earlier card of this game with its answers. Nothing can be played there. */
+function renderOld() {
+    const { card, opened } = state.history[viewing];
+    $('roundInfo').textContent = `Kierros ${viewing + 1}/${state.cards.length} · ${AREAS[card.area]}`;
+    $('question').textContent = card.question;
+    $('status').replaceChildren(el('span'), el('strong', { textContent: 'Pelattu kortti' }));
+    $('tiles').replaceChildren(...card.options.map((option, i) => tileFor(card, option, i, opened, true)));
+    for (const id of ['roundEnd', 'passBtn', 'nextBtn', 'swapBtn']) $(id).classList.add('hidden');
+    renderNav();
+}
+
+function renderNav() {
+    const old = viewing !== null;
+    $('cardNav').classList.toggle('hidden', state.history.length === 0);
+    $('prevCard').disabled = viewing === 0;
+    $('nextCard').disabled = !old;
+    $('backBtn').classList.toggle('hidden', !old);
+}
+
+function turnCard(step) {
+    const target = (viewing ?? state.history.length) + step;
+    if (target < 0 || target > state.history.length) return;
+    viewing = target === state.history.length ? null : target;
+    resetReport();
+    if (viewing === null) render(lastMessage);
+    else renderOld();
+    window.scrollTo(0, 0);
+}
+
+/** Another card for this round: from the chosen areas and not yet in this game. */
+const spareCard = () => Rules.pickCards(
+    playable().filter(c => !state.cards.some(used => used.id === c.id)), gameAreas, 1, readList(PLAYED_KEY))[0];
+
+let lastMessage = '';
 function render(message = '') {
     const { card, opened, roundOver } = state;
+    lastMessage = message;
+    viewing = null;
     selected = null;
     closeSheet();
     $('roundInfo').textContent = `Kierros ${state.round + 1}/${state.cards.length} · ${AREAS[card.area]}`;
@@ -134,17 +187,9 @@ function render(message = '') {
     }));
     const turn = roundOver ? 'Kierros päättyi.' : state.players.length === 1 ? 'Sinun vuorosi' : `Vuorossa ${state.players[state.turn].name}`;
     $('status').replaceChildren(el('span', { textContent: message }), el('strong', { textContent: turn }));
-    $('tiles').replaceChildren(...card.options.map((option, i) => {
-        const tile = el('button', { type: 'button', textContent: option.text });
-        const isOpen = opened[i] !== undefined;
-        if (isOpen || roundOver) {
-            tile.disabled = true;
-            tile.className = isOpen ? (opened[i] ? 'right' : 'wrong') : 'unopened';
-            tile.append(el('small', { textContent: answerText(card, option) }));
-        }
-        tile.addEventListener('click', () => choose(i, tile));
-        return tile;
-    }));
+    $('tiles').replaceChildren(...card.options.map((option, i) => tileFor(card, option, i, opened, roundOver)));
+    $('swapBtn').classList.toggle('hidden', !Rules.untouched(state) || !spareCard());
+    renderNav();
     $('roundEnd').classList.toggle('hidden', !roundOver);
     $('passBtn').classList.toggle('hidden', roundOver);
     const points = roundOver ? 0 : state.players[state.turn].points;
@@ -157,6 +202,7 @@ function play(index, value) {
     const name = state.players[state.turn].name;
     const correct = Rules.guess(state, index, value);
     if (correct === null) return;
+    markPlayed(state.card.id);
     const message = correct ? `${name}: oikein!` : `${name}: väärin.`;
     if (correct || state.card.type !== 'choice') return render(message);
     showMistake(state.card.options[index], value, message);
@@ -200,7 +246,7 @@ function choose(index, tile) {
     if (card.type === 'truefalse') {
         choices.append(button('Totta!', () => play(selected)));
     } else if (card.type === 'choice') {
-        choices.append(...Rules.choicesFor(card, index).map(c => button(c, () => play(selected, c))));
+        choices.append(...Rules.choicesFor(card, index, opened).map(c => button(c, () => play(selected, c))));
     } else if (card.type === 'order') {
         const used = new Set(Object.keys(opened).map(i => card.options[i].answer));
         // Taken places stay in the grid, so the numbers do not move around.
@@ -276,12 +322,24 @@ function resetReport() {
 
 $('passBtn').addEventListener('click', () => {
     const name = state.players[state.turn].name;
+    markPlayed(state.card.id);
     Rules.pass(state);
     render(`${name} passasi.`);
 });
 
+$('swapBtn').addEventListener('click', () => {
+    const old = state.card.id;
+    if (!Rules.swapCard(state, spareCard())) return;
+    markPlayed(old);
+    resetReport();
+    render('Kortti vaihdettu.');
+    window.scrollTo(0, 0);
+});
+$('prevCard').addEventListener('click', () => turnCard(-1));
+$('nextCard').addEventListener('click', () => turnCard(1));
+$('backBtn').addEventListener('click', () => turnCard(state.history.length - viewing));
+
 $('nextBtn').addEventListener('click', () => {
-    addOnce(PLAYED_KEY, state.card.id);
     saveRating(state.card.id);
     showRating();
     Rules.nextRound(state);
@@ -328,7 +386,7 @@ $('reportForm').addEventListener('submit', async event => {
     event.preventDefault();
     const message = $('reportText').value.trim();
     if (!message) return;
-    const cardId = state.card.id;
+    const cardId = (viewing === null ? state : state.history[viewing]).card.id;
     try {
         const response = await fetch(`${API}/quiz/report`, {
             method: 'POST',

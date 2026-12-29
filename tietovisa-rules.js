@@ -12,11 +12,13 @@
         return out;
     }
 
-    /** Unplayed cards come first; no card repeats within a game. */
+    /** Unplayed cards come first, then the ones played longest ago (`played` is
+        oldest first); no card repeats within a game. */
     function pickCards(cards, areas, count, played = [], random = Math.random) {
         const pool = shuffle(cards.filter(c => areas.includes(c.area)), random);
-        const seen = new Set(played);
-        pool.sort((a, b) => seen.has(a.id) - seen.has(b.id));
+        const age = new Map(played.map((id, i) => [id, i]));
+        const rank = c => age.get(c.id) ?? -1;
+        pool.sort((a, b) => rank(a) - rank(b));
         return shuffle(pool.slice(0, count), random);
     }
 
@@ -37,10 +39,16 @@
     }
 
     /** The right answer and random wrong ones from the card's list, in
-        alphabetical order so that the order gives nothing away. */
-    function choicesFor(card, index, random = Math.random) {
+        alphabetical order so that the order gives nothing away. An answer the
+        players have already seen is left out, because everyone can rule it out.
+        Answers that fit several options stay, or their absence would tell that
+        none are left; short lists, such as the continents, always show whole. */
+    function choicesFor(card, index, opened = {}, random = Math.random) {
         const { answer } = card.options[index];
-        const wrong = shuffle(card.choices.filter(c => c !== answer), random);
+        const uses = value => card.options.filter(o => o.answer === value).length;
+        const spent = new Set(card.choices.length <= CHOICES ? [] : Object.keys(opened)
+            .map(i => card.options[i].answer).filter(a => uses(a) === 1));
+        const wrong = shuffle(card.choices.filter(c => c !== answer && !spent.has(c)), random);
         return [answer, ...wrong.slice(0, CHOICES - 1)].sort((a, b) => a.localeCompare(b, 'fi', { numeric: true }));
     }
 
@@ -54,7 +62,7 @@
     }
 
     function newGame(names, cards, random = Math.random) {
-        const state = { players: names.map(name => ({ name, total: 0 })), cards, round: 0, random, over: false };
+        const state = { players: names.map(name => ({ name, total: 0 })), cards: [...cards], round: 0, random, over: false, history: [] };
         startRound(state);
         return state;
     }
@@ -101,8 +109,21 @@
         advance(state);
     }
 
+    /** True until someone answers or passes. */
+    const untouched = state => !state.roundOver && Object.keys(state.opened).length === 0
+        && state.players.every(p => p.status === 'in');
+
+    /** Replaces the card on the table with another one; the same player starts. */
+    function swapCard(state, card) {
+        if (!card || !untouched(state)) return false;
+        state.cards[state.round] = card;
+        startRound(state);
+        return true;
+    }
+
     function nextRound(state) {
         if (!state.roundOver || state.over) return;
+        state.history.push({ card: state.card, opened: state.opened });
         if (state.round + 1 >= state.cards.length) {
             state.over = true;
             return;
@@ -116,5 +137,5 @@
         return state.players.filter(p => p.total === best);
     }
 
-    root.TietovisaRules = { pickCards, dealOptions, choicesFor, newGame, guess, pass, nextRound, winners };
+    root.TietovisaRules = { pickCards, dealOptions, choicesFor, newGame, guess, pass, untouched, swapCard, nextRound, winners };
 })(globalThis);
