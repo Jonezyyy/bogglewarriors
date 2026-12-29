@@ -108,7 +108,7 @@ describe('card file', () => {
 
     it('has unique ids, known areas and short, sourced options', () => {
         expect(new Set(cards.map(c => c.id)).size).toBe(cards.length);
-        const areas = ['suomi', 'maantiede', 'historia', 'luonto', 'kulttuuri', 'musiikki', 'pop', 'urheilu'];
+        const areas = ['suomi', 'maantiede', 'historia', 'luonto', 'tiede', 'kulttuuri', 'musiikki', 'pop', 'ruoka', 'kieli', 'myytit', 'urheilu'];
         expect(broken(c => areas.includes(c.area))).toEqual([]);
         expect(areas.map(a => cards.filter(c => c.area === a).length)).toEqual(areas.map(() => 40));
         expect(broken(c => new Set(c.options.map(o => o.text)).size === c.options.length)).toEqual([]);
