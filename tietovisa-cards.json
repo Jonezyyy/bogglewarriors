@@ -25933,13 +25933,13 @@
    "Niittoväline",
    "Viljan kuivaustila",
    "Vuodesohva",
-   "Survinastia"
+   "Puintiväline"
   ],
   "options": [
    {
-    "text": "Huhmar",
-    "answer": "Survinastia",
-    "source": "https://www.wiktionary.com/wiki/huhmar"
+    "text": "Varsta",
+    "answer": "Puintiväline",
+    "source": "https://en.wiktionary.org/wiki/varsta"
    },
    {
     "text": "Kirnu",
