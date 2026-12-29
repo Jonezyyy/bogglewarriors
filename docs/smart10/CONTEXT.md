@@ -28,6 +28,12 @@ Yhden kortin pelaaminen. Vuoro kiertää vastaus kerrallaan. Jos kaikki vaihtoeh
 **Kierroksen pisteet**:
 Oikeista vastauksista kertyneet pisteet, joita ei ole vielä talletettu.
 
+**Vaihto**:
+Kortin tilalle nostetaan toinen valituista aihealueista. Onnistuu vain ennen kuin kukaan on vastannut tai passannut.
+
+**Pelattu kortti**:
+Saman pelin aiempi kortti, jota voi selata vastauksineen mutta ei pelata uudelleen.
+
 **Passaus**:
 Pelaaja tallettaa kierroksen pisteensä ja jää pois loppukierrokselta.
 
@@ -37,7 +43,7 @@ Väärä vastaus vie kierroksen pisteet ja jättää pelaajan pois loppukierroks
 **Korttityyppi**:
 Tapa, jolla kortin vaihtoehtoihin vastataan:
 - *Oikein vai väärin*: etsitään kymmenestä väitteestä todet. Uudessa kortissa on 7 totta ja 5 väärää vaihtoehtoa, ja peli arpoo niistä joka kerta 5–7 totta, jottei määrää voi laskea.
-- *Valinta*: kullekin vaihtoehdolle valitaan vastaus kortin yhteisestä listasta. Kun vastaukset ovat nimiä, lista ei saa ratketa päättelemällä: useimmat oikeat vastaukset esiintyvät vain kerran ja mukana on harhautuksia. Pelaaja näkee oikean vastauksen ja seitsemän satunnaista väärää, eikä voi perua listan avattuaan.
+- *Valinta*: kullekin vaihtoehdolle valitaan vastaus kortin yhteisestä listasta. Kun vastaukset ovat nimiä, lista ei saa ratketa päättelemällä: useimmat oikeat vastaukset esiintyvät vain kerran ja mukana on harhautuksia. Pelaaja näkee oikean vastauksen ja enintään seitsemän satunnaista väärää, eikä voi perua listan avattuaan. Kortilla jo paljastunutta vastausta ei tarjota enää, ellei se sovi useaan vaihtoehtoon. Enintään kahdeksan vastauksen lista näytetään aina kokonaan.
 - *Järjestys*: kullekin vaihtoehdolle annetaan sen sija.
 - *Numero*: kullekin vaihtoehdolle annetaan luku. Käytetään vain, kun tarkan luvun voi kohtuudella tietää. Muuten kortti tehdään järjestyskorttina.
 

@@ -9,7 +9,7 @@
     <link rel="icon" type="image/svg+xml" href="images/fav_icon.svg">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <link rel="stylesheet" href="styles.css?v=32">
-    <link rel="stylesheet" href="tietovisa.css?v=10">
+    <link rel="stylesheet" href="tietovisa.css?v=11">
 </head>
 <body class="quiz-page">
     <header class="q-top">
@@ -52,9 +52,17 @@
                 </fieldset>
                 <button type="button" class="q-primary" id="passBtn">Passaa</button>
                 <button type="button" class="q-primary hidden" id="nextBtn"></button>
+                <button type="button" class="q-primary hidden" id="backBtn">Palaa peliin</button>
             </div>
 
-            <button type="button" class="q-link" id="reportBtn">Ilmoita virhe</button>
+            <div class="q-tools">
+                <span id="cardNav" class="hidden">
+                    <button type="button" class="q-link" id="prevCard" aria-label="Edellinen kortti">‹</button>
+                    <button type="button" class="q-link" id="nextCard" aria-label="Seuraava kortti">›</button>
+                </span>
+                <button type="button" class="q-link" id="swapBtn">Vaihda kortti</button>
+                <button type="button" class="q-link" id="reportBtn">Ilmoita virhe</button>
+            </div>
             <form id="reportForm" class="hidden">
                 <label for="reportText">Mikä kortissa on vialla?</label>
                 <textarea id="reportText" rows="3" maxlength="300"></textarea>
@@ -73,7 +81,7 @@
 
     <div id="answer" class="q-sheet-wrap hidden"><div class="q-sheet" role="dialog" aria-modal="true" aria-label="Vastaa"></div></div>
 
-    <script src="tietovisa-rules.js?v=2"></script>
-    <script src="tietovisa.js?v=6"></script>
+    <script src="tietovisa-rules.js?v=3"></script>
+    <script src="tietovisa.js?v=7"></script>
 </body>
 </html>

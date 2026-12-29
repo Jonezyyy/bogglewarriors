@@ -89,6 +89,48 @@ describe('dealing a card', () => {
         expect(new Set(lists.map(String)).size).toBeGreaterThan(1);
     });
 
+    const choiceCard = (answers, extras) => ({
+        id: 'c', type: 'choice', choices: [...new Set(answers), ...extras],
+        options: answers.map((answer, i) => ({ text: `t${i}`, answer })),
+    });
+    const letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'];
+    const openedUpTo = n => Object.fromEntries(letters.slice(0, n).map((_, i) => [i, true]));
+
+    it('leaves out answers already seen on the card', () => {
+        const c = choiceCard(letters, ['w', 'x', 'y', 'z']);
+        expect(R.choicesFor(c, 9, openedUpTo(9))).toEqual(['j', 'w', 'x', 'y', 'z']);
+        expect(R.choicesFor(c, 8, openedUpTo(8))).toEqual(['i', 'j', 'w', 'x', 'y', 'z']);
+    });
+
+    it('keeps an answer that fits several options, and short lists whole', () => {
+        const repeated = choiceCard(['a', 'a', ...letters.slice(2)], ['w', 'x', 'y', 'z']);
+        expect(R.choicesFor(repeated, 9, openedUpTo(9))).toContain('a');
+        const short = choiceCard(['a', 'b', 'c', 'c', 'c', 'c', 'c', 'c', 'c', 'c'], ['x', 'y']);
+        expect(R.choicesFor(short, 9, openedUpTo(9))).toEqual(['a', 'b', 'c', 'x', 'y']);
+    });
+
+    it('swaps a card only before anyone has answered or passed', () => {
+        const s = game(['A', 'B'], [card('a'), card('b')]);
+        expect(R.swapCard(s, card('c'))).toBe(true);
+        expect([s.card.id, s.turn, s.cards.length]).toEqual(['c', 0, 2]);
+        R.pass(s);
+        expect(R.swapCard(s, card('d'))).toBe(false);
+        expect(s.card.id).toBe('c');
+    });
+
+    it('remembers finished cards', () => {
+        const s = game(['A'], [card('a'), card('b')]);
+        R.guess(s, 3, 4);
+        R.pass(s);
+        R.nextRound(s);
+        expect(s.history.map(h => [h.card.id, h.opened])).toEqual([['a', { 3: true }]]);
+        expect(s.opened).toEqual({});
+    });
+
+    it('brings back the longest unseen card first', () => {
+        expect(R.pickCards([card('a'), card('b'), card('c')], ['suomi'], 1, ['b', 'c', 'a'])[0].id).toBe('b');
+    });
+
     it('lets one player play a whole game', () => {
         const s = game(['A'], [card('a'), card('b')]);
         R.guess(s, 0, 1);

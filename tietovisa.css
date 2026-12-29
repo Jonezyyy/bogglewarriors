@@ -101,7 +101,13 @@ html:has(.quiz-page) { background: #f6f3ec; }
 /* The pass button follows the tiles, but never leaves the screen. */
 #quizGame .q-bar { position: sticky; bottom: env(safe-area-inset-bottom); margin-top: 6px; padding: 8px 0; background: none; }
 #quizGame .q-bar:has(#roundEnd:not(.hidden)) { position: static; padding: 10px 0; }
-#reportBtn { margin-top: auto; }
+/* Earlier cards, another card and error report share one row at the bottom. */
+.q-tools { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 4px; }
+.q-tools .q-link { margin: 0; padding: 0 12px; }
+#cardNav { display: flex; gap: 6px; }
+#cardNav.hidden { display: none; }
+#cardNav .q-link { width: 48px; padding: 0; border: 1px solid var(--line); border-radius: 12px; font-size: 24px; text-decoration: none; }
+#cardNav .q-link:disabled { opacity: 0.35; }
 #roundEnd { width: 100%; max-width: 500px; margin: 0; padding: 0; border: 0; min-width: 0; }
 #roundEnd legend { width: 100%; padding: 0 0 6px; text-align: center; font-weight: 800; font-size: 14px; }
 #roundEnd .q-segment span { min-height: 44px; }
