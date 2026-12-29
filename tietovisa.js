@@ -1,7 +1,7 @@
 // Quiz page. Rules live in tietovisa-rules.js (window.TietovisaRules).
 const Rules = window.TietovisaRules;
 const API = 'https://bogglewarriors-production.up.railway.app';
-const AREAS = { suomi: 'Suomi', maantiede: 'Maantiede', historia: 'Historia', luonto: 'Luonto ja tiede', kulttuuri: 'Kulttuuri', musiikki: 'Musiikki', pop: 'Pop', urheilu: 'Urheilu' };
+const AREAS = { suomi: 'Suomi', maantiede: 'Maantiede', historia: 'Historia', luonto: 'Luonto', tiede: 'Tiede', kulttuuri: 'Kulttuuri', musiikki: 'Musiikki', pop: 'Pop', ruoka: 'Ruoka ja juoma', kieli: 'Kieli ja sanat', myytit: 'Myytit ja uskonnot', urheilu: 'Urheilu' };
 const LENGTHS = [5, 10, 15];
 const PLAYED_KEY = 'bw_quiz_played';
 const HIDDEN_KEY = 'bw_quiz_hidden';
