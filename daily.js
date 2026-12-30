@@ -443,7 +443,7 @@ async function refreshLeaderboard() {
     try {
         const r = await fetch(`${API}/daily/leaderboard?date=${date}&includeWords=true`);
         const data = await r.json();
-        renderRating(resultsRatingEl, data);
+        renderRating(resultsRatingEl, data, { showCount: true });
         renderPlayers(data.entries || []);
     } catch (err) {
         console.error('Leaderboard poll error:', err);
@@ -451,8 +451,11 @@ async function refreshLeaderboard() {
     updateDateNav();
 }
 
-/** Board rating as stars; left empty when the server sent none. */
-function renderRating(el, { stars, possibleWords }) {
+// One to five stars.
+const RATING_LABELS = ['A few words', 'A pack of words', 'Lots of words', 'A horde of words', 'A swarm of words'];
+
+/** Board rating as stars; left empty when the server sent none. The word count is for the leaderboard only. */
+function renderRating(el, { stars, possibleWords }, { showCount = false } = {}) {
     el.textContent = '';
     if (stars) {
         const row = document.createElement('span');
@@ -463,9 +466,11 @@ function renderRating(el, { stars, possibleWords }) {
             if (i > stars) star.className = 'empty';
             row.appendChild(star);
         }
-        el.append(row, `${possibleWords} possible words`);
+        const label = RATING_LABELS[stars - 1];
+        el.append(row, showCount ? `${label} · ${possibleWords} possible` : label);
     }
-    if (stars) el.setAttribute('aria-label', `Board rating ${stars} of 5, ${possibleWords} possible words`);
+    const count = showCount ? `, ${possibleWords} possible words` : '';
+    if (stars) el.setAttribute('aria-label', `Board rating ${stars} of 5, ${RATING_LABELS[stars - 1]}${count}`);
     else el.removeAttribute('aria-label');
 }
 
