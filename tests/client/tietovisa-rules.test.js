@@ -4,7 +4,7 @@ import '../../tietovisa-rules.js';
 
 const R = globalThis.TietovisaRules;
 const card = (id = 'a', area = 'suomi', type = 'number') => ({
-    id, area, type, question: 'q',
+    id, areas: [area].flat(), type, question: 'q',
     options: Array.from({ length: 10 }, (_, i) => ({ text: `t${i}`, answer: type === 'truefalse' ? i < 5 : i + 1 })),
 });
 const game = (names, cards = [card()]) => R.newGame(names, cards, () => 0.999999);
@@ -59,6 +59,13 @@ describe('quiz rules', () => {
     it('picks unplayed cards first from the chosen areas only', () => {
         const cards = [card('a'), card('b'), card('c', 'historia')];
         expect(R.pickCards(cards, ['suomi'], 1, ['a']).map(c => c.id)).toEqual(['b']);
+    });
+
+    it('draws a card shared by two chosen areas only once', () => {
+        const cards = [card('a', ['urheilu', 'pelit']), card('b', 'urheilu'), card('c', 'pelit')];
+        const ids = areas => R.pickCards(cards, areas, 5).map(c => c.id).sort();
+        expect(ids(['urheilu', 'pelit'])).toEqual(['a', 'b', 'c']);
+        expect(ids(['pelit'])).toEqual(['a', 'c']);
     });
 });
 
@@ -150,9 +157,9 @@ describe('card file', () => {
 
     it('has unique ids, known areas and short, sourced options', () => {
         expect(new Set(cards.map(c => c.id)).size).toBe(cards.length);
-        const areas = ['suomi', 'maantiede', 'historia', 'luonto', 'tiede', 'kulttuuri', 'musiikki', 'pop', 'ruoka', 'kieli', 'myytit', 'urheilu'];
-        expect(broken(c => areas.includes(c.area))).toEqual([]);
-        expect(areas.map(a => cards.filter(c => c.area === a).length)).toEqual(areas.map(() => 40));
+        const areas = ['suomi', 'maantiede', 'historia', 'luonto', 'tiede', 'kulttuuri', 'musiikki', 'pop', 'ruoka', 'kieli', 'myytit', 'urheilu', 'elokuvat', 'pelit', 'autot', 'ysari'];
+        expect(broken(c => c.areas.length > 0 && new Set(c.areas).size === c.areas.length && c.areas.every(a => areas.includes(a)))).toEqual([]);
+        expect(areas.filter(a => cards.filter(c => c.areas.includes(a)).length < 40)).toEqual([]);
         expect(broken(c => new Set(c.options.map(o => o.text)).size === c.options.length)).toEqual([]);
         expect(broken(c => c.options.every(o => o.text.length <= 24 && /^https?:/.test(o.source)))).toEqual([]);
     });

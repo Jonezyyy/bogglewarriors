@@ -12,10 +12,12 @@
         return out;
     }
 
+    const inAreas = (card, areas) => card.areas.some(a => areas.includes(a));
+
     /** Unplayed cards come first, then the ones played longest ago (`played` is
-        oldest first); no card repeats within a game. */
+        oldest first). A card may sit in several areas but is drawn only once. */
     function pickCards(cards, areas, count, played = [], random = Math.random) {
-        const pool = shuffle(cards.filter(c => areas.includes(c.area)), random);
+        const pool = shuffle(cards.filter(c => inAreas(c, areas)), random);
         const age = new Map(played.map((id, i) => [id, i]));
         const rank = c => age.get(c.id) ?? -1;
         pool.sort((a, b) => rank(a) - rank(b));
@@ -137,5 +139,5 @@
         return state.players.filter(p => p.total === best);
     }
 
-    root.TietovisaRules = { pickCards, dealOptions, choicesFor, newGame, guess, pass, untouched, swapCard, nextRound, winners };
+    root.TietovisaRules = { inAreas, pickCards, dealOptions, choicesFor, newGame, guess, pass, untouched, swapCard, nextRound, winners };
 })(globalThis);
