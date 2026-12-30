@@ -22,7 +22,7 @@
     <link rel="icon" type="image/svg+xml" href="images/fav_icon.svg">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <link rel="stylesheet" href="styles.css?v=34">
-    <link rel="stylesheet" href="daily.css?v=3">
+    <link rel="stylesheet" href="daily.css?v=4">
 </head>
 <body>
 
@@ -105,6 +105,7 @@
                     </svg>
                 </button>
             </div>
+            <p id="results-rating" class="drawer-subtitle board-rating" role="img"></p>
             <p id="results-summary" class="drawer-subtitle daily-summary"></p>
             <p id="playing-as-label" class="drawer-subtitle"></p>
             <div id="players-list"></div>
@@ -120,6 +121,7 @@
         <div class="modal">
             <h2 id="dailyNicknameTitle">Daily Challenge</h2>
             <p>Enter your nickname to join today's challenge.</p>
+            <p class="board-rating" role="img"></p>
             <input id="nicknameInput" type="text" maxlength="20" placeholder="Nickname..." autocomplete="off" />
             <div id="nicknameError"></div>
             <div class="nickname-actions">
@@ -143,6 +145,7 @@
                     </svg>
                 </button>
             </div>
+            <p class="board-rating" role="img"></p>
             <div class="nickname-actions">
                 <button id="welcomeStart">Start game</button>
             </div>
@@ -153,6 +156,6 @@
     <script src="sounds.js?v=1"></script>
     <script src="dice-sets.browser.js?v=1"></script>
     <script src="board-input.js?v=2"></script>
-    <script src="daily.js?v=26"></script>
+    <script src="daily.js?v=27"></script>
 </body>
 </html>

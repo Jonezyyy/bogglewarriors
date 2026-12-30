@@ -36,12 +36,31 @@
     margin: 0;
 }
 
+.board-rating {
+    text-align: center;
+    font-weight: 800;
+}
+
+.board-rating .stars {
+    display: block;
+    color: var(--gold);
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.board-rating .stars .empty {
+    color: rgba(0, 0, 0, 0.25);
+    text-shadow: none;
+}
+
 #results-summary {
     font-size: 1.05rem;
     font-weight: 800;
     margin: 8px 0 12px;
 }
 
+.board-rating:empty,
 #results-summary:empty,
 #playing-as-label:empty {
     display: none;
