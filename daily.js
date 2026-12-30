@@ -452,7 +452,7 @@ async function refreshLeaderboard() {
 }
 
 // One to five stars.
-const RATING_LABELS = ['Very few words', 'Not many words', 'A decent number of words', 'Plenty of words', 'A lot of words'];
+const RATING_LABELS = ['A few words', 'Several words', 'A pack of words', 'A horde of words', 'A legion of words'];
 
 /** Board rating as stars; left empty when the server sent none. The word count is for the leaderboard only. */
 function renderRating(el, { stars, possibleWords }, { showCount = false } = {}) {
