@@ -138,6 +138,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         resetGameState() {
+            this.log?.end("quit");
+            this.log = null;
             this.session++;
             this.timeLeft = 90;
             this.isPaused = false;
@@ -173,6 +175,17 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // ── Countdown & timer ─────────────────────────────────────────────
+
+        startLog() {
+            const zen = currentPlayMode === "zen";
+            this.log = window.PlayLog?.start({
+                mode: zen ? "zen" : "classic",
+                language: currentLanguage,
+                letters: this.boardLetters,
+                group: groupMode,
+                duration: zen ? undefined : () => (90 - this.timeLeft) * 1000,
+            });
+        }
 
         startCountdown() {
             this.hasActiveGame = true;
@@ -215,6 +228,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
             clearInterval(this.shuffleInterval);
             this.shuffleBoard();
+            this.startLog();
             await this.loadBoardAnalysis();
         }
 
@@ -296,6 +310,7 @@ document.addEventListener("DOMContentLoaded", () => {
             clearInterval(this.shuffleInterval);
             this.timerElement.textContent = "1:30";
             this.shuffleBoard();
+            this.startLog();
             this.startTimer();
             this.updateModeUI();
             // Finnish words are then checked here instead of over the network.
@@ -322,6 +337,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (this.isGameOver) return;
 
             this.clearIntervals();
+            this.log?.end("finished");
             this.hasActiveGame = false;
             this.isGameOver = true;
             this.resetSelectedTiles();
@@ -622,10 +638,12 @@ document.addEventListener("DOMContentLoaded", () => {
             this.clearSelection();
 
             if (word.length < 3) {
+                this.log?.rejected(wordLower, "short");
                 this.rejectWord(tiles, "Too short — min 3 letters", "#ff9900");
                 return;
             }
             if (this.foundWords.has(wordLower)) {
+                this.log?.rejected(wordLower, "duplicate");
                 this.rejectWord(tiles, "Word already found!", "#ff9900");
                 return;
             }
@@ -643,19 +661,23 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             if (result.error) {
+                this.log?.rejected(wordLower, "error");
                 this.rejectWord(tiles, "Server is not responding", "#ff4444", 3000);
                 return;
             }
             if (!result.exists) {
+                this.log?.rejected(wordLower, "unknown");
                 this.rejectWord(tiles, `"${word}" is not a word`, "#ff4444");
                 return;
             }
             // Reject base word if its plural is already found
             if (result.nominativePlural && this.foundWords.has(result.nominativePlural)) {
+                this.log?.rejected(wordLower, "plural");
                 this.rejectWord(tiles, "Plural already found!", "#ff9900");
                 return;
             }
 
+            this.log?.found(wordLower);
             this.flashTiles(tiles, "correct-word");
             this.sounds.play("correct");
             this.foundWords.set(wordLower, {
