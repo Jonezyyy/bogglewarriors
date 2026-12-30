@@ -1,13 +1,15 @@
 // Quiz page. Rules live in tietovisa-rules.js (window.TietovisaRules).
 const Rules = window.TietovisaRules;
-const API = 'https://bogglewarriors-production.up.railway.app';
-const AREAS = { suomi: 'Suomi', maantiede: 'Maantiede', historia: 'Historia', luonto: 'Luonto', tiede: 'Tiede', kulttuuri: 'Kulttuuri', musiikki: 'Musiikki', pop: 'Pop', elokuvat: 'Elokuvat', pelit: 'Pelit', ruoka: 'Ruoka ja juoma', kieli: 'Kieli ja sanat', myytit: 'Myytit ja uskonnot', urheilu: 'Urheilu', autot: 'Autot', ysari: '90-luku' };
+// A local server answers for itself, so test games stay out of the real statistics.
+const API = ['localhost', '127.0.0.1'].includes(location.hostname) ? '' : 'https://bogglewarriors-production.up.railway.app';
+const AREAS = Rules.AREAS;
 const LENGTHS = [5, 10, 15];
 const PLAYED_KEY = 'bw_quiz_played';
 const HIDDEN_KEY = 'bw_quiz_hidden';
 const PENDING_KEY = 'bw_quiz_pending_ratings';
 const NAMES_KEY = 'bw_quiz_names';
 const BEST_KEY = 'bw_quiz_best';
+const DEVICE_KEY = 'bw_quiz_device';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
@@ -33,6 +35,42 @@ const addOnce = (key, value) => store(key, [...new Set([...readList(key), value]
 /** Moves the card to the end of the list, so the longest unseen one returns first. */
 const markPlayed = id => store(PLAYED_KEY, [...readList(PLAYED_KEY).filter(x => x !== id), id]);
 const playable = () => cards.filter(c => !readList(HIDDEN_KEY).includes(c.id));
+
+// ── Statistics ─────────────────────────────────────────────────────────
+/** A random id for this browser. It says nothing about who is playing. */
+const device = (() => {
+    const fresh = Array.from({ length: 4 }, () => Math.random().toString(36).slice(2, 8)).join('-');
+    try {
+        const id = localStorage.getItem(DEVICE_KEY) || fresh;
+        localStorage.setItem(DEVICE_KEY, id);
+        return id;
+    } catch { return fresh; }
+})();
+let turnStart = 0;
+
+/** Fire and forget: a lost statistic must never disturb the game. */
+function logEvent(type, data) {
+    fetch(`${API}/quiz/event`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type, device, ...data }),
+        keepalive: true,
+    }).catch(err => console.error('Statistic not sent:', err));
+}
+
+const logGame = type => logEvent(type, { areas: gameAreas, rounds: state.cards.length, players: state.players.length });
+/** What an answer or a pass happened to, read before the rules change it. */
+const turnData = () => ({
+    cardId: state.card.id,
+    opened: Object.keys(state.opened).length,
+    ms: Math.round(performance.now() - turnStart),
+});
+
+/** A new card is on the table. */
+function showCard() {
+    turnStart = performance.now();
+    logEvent('show', { cardId: state.card.id });
+}
 
 // ── Setup ──────────────────────────────────────────────────────────────
 const checkedAreas = () => [...document.querySelectorAll('#areas input:checked')].map(i => i.value);
@@ -112,6 +150,8 @@ $('setupForm').addEventListener('submit', event => {
     gameAreas = checkedAreas();
     state = Rules.newGame(names(), Rules.pickCards(playable(), gameAreas, count, readList(PLAYED_KEY)));
     show('quizGame');
+    logGame('game');
+    showCard();
     render();
 });
 
@@ -204,8 +244,11 @@ function render(message = '') {
 
 function play(index, value) {
     const name = state.players[state.turn].name;
+    const data = { ...turnData(), option: state.card.options[index].text };
     const correct = Rules.guess(state, index, value);
     if (correct === null) return;
+    logEvent('answer', { ...data, correct });
+    turnStart = performance.now();
     markPlayed(state.card.id);
     const message = correct ? `${name}: oikein!` : `${name}: väärin.`;
     if (correct || state.card.type !== 'choice') return render(message);
@@ -222,7 +265,7 @@ function showMistake(option, value, message) {
     }
     sheet.querySelector('.q-hint').textContent = message;
     const next = el('button', { type: 'button', className: 'q-primary', textContent: 'Jatka' });
-    next.addEventListener('click', () => render(message));
+    next.addEventListener('click', () => { turnStart = performance.now(); render(message); });
     sheet.append(next);
     next.focus();
 }
@@ -327,7 +370,9 @@ function resetReport() {
 $('passBtn').addEventListener('click', () => {
     const name = state.players[state.turn].name;
     markPlayed(state.card.id);
+    logEvent('pass', turnData());
     Rules.pass(state);
+    turnStart = performance.now();
     render(`${name} passasi.`);
 });
 
@@ -335,6 +380,8 @@ $('swapBtn').addEventListener('click', () => {
     const old = state.card.id;
     if (!Rules.swapCard(state, spareCard())) return;
     markPlayed(old);
+    logEvent('swap', { cardId: old });
+    showCard();
     resetReport();
     render('Kortti vaihdettu.');
     window.scrollTo(0, 0);
@@ -349,10 +396,12 @@ $('nextBtn').addEventListener('click', () => {
     Rules.nextRound(state);
     resetReport();
     if (!state.over) {
+        showCard();
         render();
         window.scrollTo(0, 0);
         return;
     }
+    logGame('finish');
     show('final');
     const solo = state.players.length === 1;
     $('standings').classList.toggle('hidden', solo);

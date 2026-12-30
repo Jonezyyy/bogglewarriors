@@ -12,6 +12,8 @@
         return out;
     }
 
+    const AREAS = { suomi: 'Suomi', maantiede: 'Maantiede', historia: 'Historia', luonto: 'Luonto', tiede: 'Tiede', kulttuuri: 'Kulttuuri', musiikki: 'Musiikki', pop: 'Pop', elokuvat: 'Elokuvat', pelit: 'Pelit', ruoka: 'Ruoka ja juoma', kieli: 'Kieli ja sanat', myytit: 'Myytit ja uskonnot', urheilu: 'Urheilu', autot: 'Autot', ysari: '90-luku' };
+
     const inAreas = (card, areas) => card.areas.some(a => areas.includes(a));
 
     /** Unplayed cards come first, then the ones played longest ago (`played` is
@@ -139,5 +141,5 @@
         return state.players.filter(p => p.total === best);
     }
 
-    root.TietovisaRules = { inAreas, pickCards, dealOptions, choicesFor, newGame, guess, pass, untouched, swapCard, nextRound, winners };
+    root.TietovisaRules = { AREAS, inAreas, pickCards, dealOptions, choicesFor, newGame, guess, pass, untouched, swapCard, nextRound, winners };
 })(globalThis);
