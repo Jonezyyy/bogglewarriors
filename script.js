@@ -2,16 +2,6 @@ document.addEventListener("DOMContentLoaded", () => {
     class BoggleGame {
         constructor() {
             this.initialLetters = ["B", "O", "G", "G", "L", "E", " ", " ", "W", "A", "R", "R", "I", "O", "R", "S"];
-            this.finnishDice = [
-                "AISPUJ", "AEENEA", "ÄIÖNST", "ANPRSK", "APHSKO",
-                "DESRIL", "EIENUS", "HIKNMU", "AKAÄLÄ", "SIOTMU",
-                "AJTOTO", "EITOSS", "ELYTTR", "AKITMV", "AILKVY", "ALRNNU"
-            ];
-            this.englishDice = [
-                "AAEEGN", "ABBJOO", "ACHOPS", "AFFKPS", "AOOTTW",
-                "CIMOTU", "DEILRX", "DELRUY", "DISTTY", "EEGHNW",
-                "EEINSU", "EHRTVW", "EIOSST", "ELRTTY", "HIMNUQ", "HLNNRZ"
-            ];
 
             // DOM elements
             this.boardElement = document.getElementById("board");
@@ -334,9 +324,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         updateTimer() {
             this.timeLeft -= 1;
-            const minutes = Math.floor(this.timeLeft / 60);
-            const seconds = this.timeLeft % 60;
-            this.timerElement.textContent = `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+            this.timerElement.textContent = GameUtils.formatTimer(this.timeLeft);
         }
 
         endGame(reason = "timeout") {
@@ -787,15 +775,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Returns { exists, isInflection, nominativePlural, isNominativePlural } or { error: true, message }
         async validateWord(word) {
-            const wordLower = word.toLowerCase();
             // Fast local validation if board analysis is ready
-            if (this.boardStatsLoaded) {
-                const meta = this.validBoardWordsMetadata.get(wordLower);
-                if (meta) {
-                    return { exists: true, isInflection: false, nominativePlural: meta.nominativePlural, isNominativePlural: meta.isNominativePlural };
-                }
-                return { exists: false };
-            }
+            const local = GameUtils.validateWordLocal(word, this.boardStatsLoaded, this.validBoardWordsMetadata);
+            if (local) return local;
             // Fallback to server if board analysis not yet ready
             const controller = new AbortController();
             const timeout = setTimeout(() => controller.abort(), 5000);
@@ -1072,7 +1054,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         shuffleBoard() {
-            const letters = this.randomizeDice();
+            const letters = GameUtils.rollDice(currentLanguage === "en" ? DiceSets.ENGLISH_DICE : DiceSets.FINNISH_DICE);
             this.setBoardLetters(letters);
             const rotations = [0, 90, 180, 270];
             const tiles = this.boardElement.querySelectorAll(".tile");
@@ -1088,16 +1070,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     delete span.dataset.rotation;
                 }
             });
-        }
-
-        randomizeDice() {
-            const diceSet = currentLanguage === 'en' ? this.englishDice : this.finnishDice;
-            const dice = [...diceSet];
-            for (let i = dice.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [dice[i], dice[j]] = [dice[j], dice[i]];
-            }
-            return dice.map(die => die[Math.floor(Math.random() * die.length)]);
         }
 
         // ── Background ────────────────────────────────────────────────────

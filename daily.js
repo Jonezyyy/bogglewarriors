@@ -2,7 +2,7 @@
 // Plain script (no ES modules) so it works when opened as file:// locally.
 // Scoring + supersede helpers come from window.GameUtils (game-utils.browser.js,
 // loaded before this script).
-const { calculateScore, isSuperseded } = window.GameUtils;
+const { calculateScore, isSuperseded, formatTimer, rollDice } = window.GameUtils;
 
 // ---------------------------------------------------------------------------
 // Config
@@ -11,15 +11,6 @@ const API = "https://bogglewarriors-production.up.railway.app";
 const GAME_DURATION = 90; // seconds
 
 const { FINNISH_DICE } = window.DiceSets; // see dice-sets.browser.js
-
-function randomDiceFace() {
-    const dice = [...FINNISH_DICE];
-    for (let i = dice.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [dice[i], dice[j]] = [dice[j], dice[i]];
-    }
-    return dice.map(d => d[Math.floor(Math.random() * d.length)]);
-}
 
 // ---------------------------------------------------------------------------
 // Identity helpers
@@ -62,7 +53,7 @@ function saveProgress() {
     if (isGameOver) return;
     const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' });
     // Require an active game with a server-confirmed board for today.
-    // Without this, the fake `randomDiceFace()` backdrop drawn behind the
+    // Without this, the random backdrop drawn behind the
     // welcome modal would be persisted and later restored as a real board.
     if (challengeDate !== today) return;
     if (!boardLetters || boardLetters.length !== 16) return;
@@ -263,18 +254,14 @@ function updateFoundWordsList() {
 // Timer
 // ---------------------------------------------------------------------------
 function startTimer() {
-    timerEl.textContent = formatTime(timeLeft);
+    timerEl.textContent = formatTimer(timeLeft);
     timerInterval = setInterval(() => {
         timeLeft--;
-        timerEl.textContent = formatTime(timeLeft);
+        timerEl.textContent = formatTimer(timeLeft);
         if (timeLeft <= 10) timerEl.classList.add('warning');
         if (timeLeft % 5 === 0) saveProgress(); // throttled progress save
         if (timeLeft <= 0) endGame();
     }, 1000);
-}
-
-function formatTime(s) {
-    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -291,7 +278,7 @@ function startCountdown(onDone) {
         t.classList.add('shuffle-shake');
     });
     const shuffleId = setInterval(() => {
-        const fake = randomDiceFace();
+        const fake = rollDice(FINNISH_DICE);
         tiles.forEach((t, i) => t.querySelector('span').textContent = fake[i].toUpperCase());
     }, 300);
     const id = setInterval(() => {
@@ -309,7 +296,7 @@ function startCountdown(onDone) {
             });
             setTimeout(() => {
                 isCountdown = false;
-                timerEl.textContent = formatTime(GAME_DURATION);
+                timerEl.textContent = formatTimer(GAME_DURATION);
                 onDone();
             }, 600);
         } else {
@@ -791,7 +778,7 @@ async function init() {
     }
 
     // First time today — show the board behind the modal immediately
-    renderBoard(randomDiceFace());
+    renderBoard(rollDice(FINNISH_DICE));
     gameEl.classList.remove('hidden');
 
     if (!getNickname()) {

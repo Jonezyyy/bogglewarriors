@@ -31,8 +31,8 @@ Players find Finnish or English words on a 4×4 letter board within a 90-second 
   server.js                       — Express API (ESM)
   server-daily.js                 — Daily challenge routes
   server-utils.js                 — Board analysis, scoring helpers
-  game-utils.js                   — Shared scoring logic (ESM, used by server + tests)
-  game-utils.browser.js           — IIFE mirror of game-utils.js for browser (window.GameUtils)
+  game-utils.js                   — ESM entry to game-utils.browser.js (used by server + tests)
+  game-utils.browser.js           — Shared scoring logic, plain script (window.GameUtils)
   daily.html / daily.js / daily.css — Daily challenge page
   tests/                          — Vitest test suite (138 tests)
 ```
@@ -131,8 +131,10 @@ let pendingScore      // { score, wordCount, mode } | null
 
 ### Dice
 
+Defined once in `dice-sets.browser.js` (`window.DiceSets`):
+
 ```js
-this.finnishDice = [
+const FINNISH_DICE = [
     "AISPUJ", "AEENEA", "ÄIÖNST", "ANPRSK", "APHSKO",
     "DESRIL", "EIENUS", "HIKNMU", "AKAÄLÄ", "SIOTMU",
     "AJTOTO", "EITOSS", "ELYTTR", "AKITMV", "AILKVY", "ALRNNU"
