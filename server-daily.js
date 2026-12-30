@@ -10,24 +10,20 @@ import {
     computeDailyScores,
     countOwnersByNormalizedWord,
     annotateWords,
-    buildSingularByPlural,
     calculateWordScore,
 } from './server-utils.js';
 
 
 // ---------------------------------------------------------------------------
-// registerDailyRoutes(app, scoresDb, sanakirjaCache)
+// registerDailyRoutes(app, scoresDb, dictionary)
 // ---------------------------------------------------------------------------
 
-export function registerDailyRoutes(app, scoresDb, sanakirjaCache) {
-    // Build plural→base reverse map once at registration time
-    const singularByPlural = sanakirjaCache
-        ? buildSingularByPlural(sanakirjaCache.metadataByWord)
-        : new Map();
+export function registerDailyRoutes(app, scoresDb, dictionary) {
+    const { singularByPlural } = dictionary;
 
     const boards = createDatedBoards({
         scoresDb,
-        sanakirjaCache,
+        dictionary,
         table: 'daily_boards',
         diceSet: FINNISH_DICE,
     });
@@ -96,12 +92,7 @@ export function registerDailyRoutes(app, scoresDb, sanakirjaCache) {
             return res.status(400).json({ error: 'The challenge for this date is closed' });
         }
 
-        // Clean + deduplicate found words (lowercase, only Finnish letters, 3-16 chars)
-        const cleanWords = [...new Set(
-            foundWords
-                .map(w => w.trim().toLowerCase())
-                .filter(w => w.length >= 3 && w.length <= 16 && /^[a-zäö]+$/.test(w))
-        )];
+        const cleanWords = [...new Set(foundWords.map(w => w.trim().toLowerCase()))];
 
         // Reject words that are not actually findable on this date's board.
         // Without this check, clients could POST arbitrary words and win the

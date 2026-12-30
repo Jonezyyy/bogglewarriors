@@ -6,7 +6,7 @@
 import { calculateScore } from './game-utils.js';
 import { FINNISH_DICE, ENGLISH_DICE } from './dice-sets.js';
 import { rollDice } from './game-utils.js';
-import { BOARD_NEIGHBORS, countOwnersByNormalizedWord, annotateWords, MAX_WORD_LENGTH } from './server-utils.js';
+import { BOARD_NEIGHBORS, countOwnersByNormalizedWord, annotateWords } from './server-utils.js';
 
 export const MAX_PLAYERS = 8;
 export const MIN_PLAYERS = 2;
@@ -23,6 +23,7 @@ export const REACTIONS = ['🤡', '🙃', '🥱', '🤓', '💅', '🫠', '👏'
 
 /** True when the word can be traced on the board without reusing a tile. */
 export function isOnBoard(word, letters) {
+    if (word.length > letters.length) return false;
     const used = new Array(letters.length).fill(false);
     const walk = (tile, at) => {
         if (letters[tile] !== word[at]) return false;
@@ -243,7 +244,6 @@ export class Room {
         const reject = reason => ({ word, ok: false, reason });
         if (!player || this.phase !== 'playing') return reject('closed');
         if (word.length < 3) return reject('short');
-        if (word.length > MAX_WORD_LENGTH || !/^[a-zäö]+$/.test(word)) return reject('unknown');
         if (player.words.includes(word)) return reject('duplicate');
         if (!isOnBoard(word, this.board)) return reject('unknown');
 

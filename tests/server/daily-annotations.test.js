@@ -5,7 +5,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import express from 'express';
 import request from 'supertest';
 import sqlite3 from 'sqlite3';
-import { sanakirjaCache } from '../../server.js';
+import { dictionary } from '../../server.js';
 import { registerDailyRoutes } from '../../server-daily.js';
 import { getTodayHelsinki, calculateWordScore } from '../../server-utils.js';
 
@@ -31,7 +31,7 @@ async function freshApp() {
     ]);
     const a = express();
     a.use(express.json());
-    registerDailyRoutes(a, db, sanakirjaCache);
+    registerDailyRoutes(a, db, dictionary);
     return a;
 }
 

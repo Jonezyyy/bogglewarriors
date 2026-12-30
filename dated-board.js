@@ -3,16 +3,16 @@
 // `seedOffset` let another dated mode get its own boards.
 //
 // Interface:
-//   createDatedBoards({ scoresDb, sanakirjaCache, table, diceSet, seedOffset? })
+//   createDatedBoards({ scoresDb, dictionary, table, diceSet, seedOffset? })
 //     -> { boardFor(date), isValidDate(str), closesAt(date), db: { get, all, run } }
 //
 // Invariants: `table` must already exist with columns
 //   date (PK), letters, analyzed_words, created_at.
 // Side effects: boardFor() inserts a row on first request for a date.
 
-import { generateDailyBoard, analyzeFinnishBoard } from './server-utils.js';
+import { generateDailyBoard } from './server-utils.js';
 
-export function createDatedBoards({ scoresDb, sanakirjaCache, table, diceSet, seedOffset = 0 }) {
+export function createDatedBoards({ scoresDb, dictionary, table, diceSet, seedOffset = 0 }) {
     const db = {
         get: (sql, params = []) => new Promise((resolve, reject) => {
             scoresDb.get(sql, params, (err, row) => err ? reject(err) : resolve(row));
@@ -42,9 +42,7 @@ export function createDatedBoards({ scoresDb, sanakirjaCache, table, diceSet, se
         }
 
         const letters = generateDailyBoard(date, diceSet, seedOffset);
-
-        if (!sanakirjaCache) throw new Error('Dictionary cache unavailable');
-        const analysis = analyzeFinnishBoard(letters, sanakirjaCache);
+        const analysis = dictionary.analyzeBoard(letters);
 
         await db.run(
             `INSERT OR IGNORE INTO ${table} (date, letters, analyzed_words, created_at) VALUES (?, ?, ?, ?)`,

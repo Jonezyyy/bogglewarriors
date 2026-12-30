@@ -259,18 +259,3 @@ export function computeDailyScores(submissions, singularByPlural) {
         return { uuid: sub.uuid, nickname: sub.nickname, score, uniqueWordCount };
     }).sort((a, b) => b.score - a.score);
 }
-
-/**
- * Build a plural→singular reverse map from the sanakirja cache metadata.
- * @param {Map<string, {nominativePlural: string|null, isNominativePlural: boolean}>} metadataByWord
- * @returns {Map<string,string>}
- */
-export function buildSingularByPlural(metadataByWord) {
-    const map = new Map();
-    for (const [base, meta] of metadataByWord) {
-        if (meta.nominativePlural) {
-            map.set(meta.nominativePlural, base);
-        }
-    }
-    return map;
-}

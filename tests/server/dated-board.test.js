@@ -2,14 +2,9 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import sqlite3 from 'sqlite3';
 import { FINNISH_DICE } from '../../dice-sets.js';
 import { createDatedBoards } from '../../dated-board.js';
+import { createDictionary } from '../../dictionary.js';
 
-// Tiny dictionary cache in the shape analyzeFinnishBoard expects.
-function fakeCache(words) {
-    const metadataByWord = new Map(words.map(w => [w, { nominativePlural: null, isNominativePlural: false }]));
-    const prefixes = new Set();
-    for (const w of words) for (let i = 1; i <= w.length; i++) prefixes.add(w.slice(0, i));
-    return { metadataByWord, prefixes };
-}
+const dictionaryOf = (...words) => createDictionary({ entries: Object.fromEntries(words.map(w => [w, {}])) });
 
 function openDb(table) {
     return new Promise((resolve, reject) => {
@@ -29,7 +24,7 @@ describe('createDatedBoards', () => {
 
     const make = (opts = {}) => createDatedBoards({
         scoresDb,
-        sanakirjaCache: fakeCache(['sana', 'ana']),
+        dictionary: dictionaryOf('sana', 'ana'),
         table: 'daily_boards',
         diceSet: FINNISH_DICE,
         ...opts,
@@ -64,11 +59,6 @@ describe('createDatedBoards', () => {
         expect(typeof board.analyzedWords.totalWords).toBe('number');
         expect(typeof board.analyzedWords.maxScore).toBe('number');
         expect(Array.isArray(board.analyzedWords.words)).toBe(true);
-    });
-
-    it('rejects when the dictionary cache is unavailable', async () => {
-        const boards = make({ sanakirjaCache: null });
-        await expect(boards.boardFor('2026-01-01')).rejects.toThrow('Dictionary cache unavailable');
     });
 
     it('isValidDate accepts YYYY-MM-DD and rejects other shapes', () => {

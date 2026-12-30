@@ -2,13 +2,9 @@ import express from 'express';
 import sqlite3 from 'sqlite3';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { readFileSync } from 'fs';
 import cors from 'cors';
-import {
-    calculateWordScore, isSupersededWord, getScoreMode,
-    normalizeBoardLetters, analyzeFinnishBoard, buildSingularByPlural,
-    BOARD_CELLS, MAX_WORD_LENGTH
-} from './server-utils.js';
+import { getScoreMode, normalizeBoardLetters } from './server-utils.js';
+import { loadDictionary } from './dictionary.js';
 import { registerDailyRoutes } from './server-daily.js';
 import { registerQuizRoutes } from './tietovisa-server.js';
 import { attachMultiplayer } from './multiplayer-server.js';
@@ -24,10 +20,10 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname)));
 
 const ADMIN_KEY = process.env.ADMIN_KEY;
-const BOARD_SIZE = 4;
 
-let finnishWordCache = null;
-let finnishWordCachePromise = null;
+// Without its word list the server cannot run a single game, so let it fail here.
+const dictionary = loadDictionary(path.join(__dirname, 'sanakirja_boggle_plurals.json'));
+console.log('Finnish word list loaded');
 
 function requireAdmin(req, res, next) {
     if (!ADMIN_KEY || req.headers['x-admin-key'] !== ADMIN_KEY) {
@@ -69,89 +65,6 @@ function ensureScoreColumns(columns, callback) {
     };
 
     addNextColumn();
-}
-
-function buildSanakirjaCache() {
-    try {
-        const raw = JSON.parse(readFileSync(path.join(__dirname, 'sanakirja_boggle_plurals.json'), 'utf8'));
-        const metadataByWord = new Map();
-        const prefixes = new Set();
-        const VALID = /^[a-zäö]+$/;
-
-        const addWord = (word, meta) => {
-            metadataByWord.set(word, meta);
-            for (let i = 1; i <= word.length; i++) prefixes.add(word.slice(0, i));
-        };
-
-        for (const [baseWord, data] of Object.entries(raw)) {
-            const lword = baseWord.toLowerCase();
-            // Skip proper nouns (capitalized), wrong length, or non-Finnish chars
-            if (baseWord[0] !== baseWord[0].toLowerCase()) continue;
-            if (lword.length < 3 || lword.length > 16) continue;
-            if (!VALID.test(lword)) continue;
-
-            const plural = data.plural ? data.plural.toLowerCase() : '';
-            const validPlural = plural && plural.length >= 3 && plural.length <= 16 && VALID.test(plural) ? plural : null;
-
-            addWord(lword, { nominativePlural: validPlural, isNominativePlural: false });
-            if (validPlural) addWord(validPlural, { nominativePlural: null, isNominativePlural: true });
-        }
-
-        console.log(`Sanakirja.fi cache loaded: ${metadataByWord.size} words`);
-        return { metadataByWord, prefixes };
-    } catch (err) {
-        console.warn(`Could not load sanakirja_boggle_plurals.json: ${err.message}`);
-        return null;
-    }
-}
-
-const sanakirjaCache = buildSanakirjaCache();
-
-function loadFinnishWordCache() {
-    if (finnishWordCache) {
-        return Promise.resolve(finnishWordCache);
-    }
-
-    if (finnishWordCachePromise) {
-        return finnishWordCachePromise;
-    }
-
-    finnishWordCachePromise = new Promise((resolve, reject) => {
-        db.all(
-            `SELECT word, nominative_plural, is_nominative_plural
-             FROM finnish_words
-             WHERE LENGTH(word) BETWEEN 3 AND 16`,
-            [],
-            (err, rows) => {
-                if (err) {
-                    reject(err);
-                    return;
-                }
-
-                const metadataByWord = new Map();
-                const prefixes = new Set();
-
-                for (const row of rows) {
-                    metadataByWord.set(row.word, {
-                        nominativePlural: row.nominative_plural || null,
-                        isNominativePlural: row.is_nominative_plural === 1
-                    });
-
-                    for (let index = 1; index <= row.word.length; index++) {
-                        prefixes.add(row.word.slice(0, index));
-                    }
-                }
-
-                finnishWordCache = { metadataByWord, prefixes };
-                resolve(finnishWordCache);
-            }
-        );
-    }).catch((error) => {
-        finnishWordCachePromise = null;
-        throw error;
-    });
-
-    return finnishWordCachePromise;
 }
 
 // Words DB — always the bundled repo file (read-only at runtime)
@@ -290,36 +203,18 @@ function startServer() {
         console.log(`Server is running on http://0.0.0.0:${PORT}`);
     });
     attachMultiplayer(server, {
-        isWord: isMultiplayerWord,
-        singularByPlural: sanakirjaCache ? buildSingularByPlural(sanakirjaCache.metadataByWord) : new Map(),
+        isWord: async (word, lang) => (await dictionary.lookup(word, lang)).exists,
+        singularByPlural: dictionary.singularByPlural,
     });
 }
 
-// Same dictionaries as the solo game. Throws when the lookup itself fails,
-// so the player is asked to retry instead of being told the word is wrong.
-async function isMultiplayerWord(word, lang) {
-    if (lang === 'en') {
-        const response = await fetch(
-            `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`,
-            { signal: AbortSignal.timeout(4000) }
-        );
-        if (response.status === 404) return false;
-        if (!response.ok) throw new Error(`Dictionary API status ${response.status}`);
-        const data = await response.json();
-        return Array.isArray(data) && !!data[0]?.meanings;
-    }
-    const cache = sanakirjaCache ?? await loadFinnishWordCache();
-    return cache.metadataByWord.has(word);
-}
-
-export { app, sanakirjaCache };
+export { app, dictionary };
 
 /** Resolves once all scores-DB tables have been created. Used by tests. */
 let _resolveDbReady;
 export const dbReady = new Promise(resolve => { _resolveDbReady = resolve; });
 
-// Daily Challenge routes (registered after sanakirjaCache is ready)
-registerDailyRoutes(app, scoresDb, sanakirjaCache);
+registerDailyRoutes(app, scoresDb, dictionary);
 registerQuizRoutes(app, scoresDb, requireAdmin);
 
 // Serve daily.html for /daily/* deep-links
@@ -337,62 +232,13 @@ app.get('/db-version', (req, res) => {
     });
 });
 
-app.get('/validate-word/:word', (req, res) => {
-    const word = req.params.word.toLowerCase();
-    const lang = req.query.lang || 'fi';
-
-    if (lang === 'en') {
-        // Use Free Dictionary API for English
-        fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`)
-            .then(response => {
-                console.log(`Dictionary API [${word}]: status ${response.status}`);
-                // 404 = word not found, 200 = valid word
-                if (!response.ok) {
-                    res.json({ exists: false });
-                    return null;
-                }
-                return response.json();
-            })
-            .then(data => {
-                if (data === null) return; // Already sent 404 response
-                // Valid entries have array of definitions with "meanings" field
-                const hasDefinitions = Array.isArray(data) && data.length > 0 && data[0].meanings;
-                console.log(`Dictionary API [${word}]: has definitions = ${!!hasDefinitions}`);
-                res.json({ exists: !!hasDefinitions });
-            })
-            .catch(error => {
-                console.error(`Dictionary API error [${word}]:`, error.message);
-                res.json({ exists: false });
-            });
-    } else {
-        // Local SQLite lookup for Finnish (built from kaikki.org dictionary)
-        if (word.length < 3 || word.length > 16 || !/^[a-zäö]+$/.test(word)) {
-            return res.json({ exists: false });
-        }
-
-        if (req.query.dict === 'sanakirja' && sanakirjaCache) {
-            const meta = sanakirjaCache.metadataByWord.get(word);
-            if (!meta) return res.json({ exists: false });
-            return res.json({ exists: true, isInflection: false, nominativePlural: meta.nominativePlural, isNominativePlural: meta.isNominativePlural });
-        }
-
-        db.get('SELECT * FROM finnish_words WHERE word = ?', [word], (err, row) => {
-            if (err) {
-                console.error(`Finnish DB error [${word}]:`, err.message);
-                return res.json({ exists: false });
-            }
-            if (!row) {
-                console.log(`Finnish DB [${word}]: not found`);
-                return res.json({ exists: false });
-            }
-
-            const isInflection = row.is_inflection === 1;
-            const nominativePlural = row.nominative_plural || null;
-            const isNominativePlural = row.is_nominative_plural === 1;
-
-            console.log(`Finnish DB [${word}]: exists=true isInflection=${isInflection} nominativePlural=${nominativePlural} isNominativePlural=${isNominativePlural}`);
-            res.json({ exists: true, isInflection, nominativePlural, isNominativePlural });
-        });
+app.get('/validate-word/:word', async (req, res) => {
+    const { word } = req.params;
+    try {
+        res.json(await dictionary.lookup(word, req.query.lang));
+    } catch (error) {
+        console.error(`Word lookup failed [${word}]:`, error.message);
+        res.status(503).json({ error: 'Could not check the word' });
     }
 });
 
@@ -403,7 +249,7 @@ app.get('/words', (req, res) => {
     });
 });
 
-app.post('/board-analysis', async (req, res) => {
+app.post('/board-analysis', (req, res) => {
     const lang = req.body.lang || 'fi';
     const letters = normalizeBoardLetters(req.body.letters);
 
@@ -416,9 +262,7 @@ app.post('/board-analysis', async (req, res) => {
     }
 
     try {
-        const dict = req.body.dict || 'kaikki';
-        const cache = (dict === 'sanakirja' && sanakirjaCache) ? sanakirjaCache : await loadFinnishWordCache();
-        res.json(analyzeFinnishBoard(letters, cache));
+        res.json(dictionary.analyzeBoard(letters));
     } catch (error) {
         console.error('Board analysis error:', error.message);
         res.status(500).json({ error: 'Could not analyze board' });
