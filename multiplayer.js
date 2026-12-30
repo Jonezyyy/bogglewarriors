@@ -10,7 +10,6 @@
         ? 'wss://bogglewarriors-production.up.railway.app/multiplayer'
         : `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/multiplayer`;
 
-    const SESSION_KEY = 'bw_mp_session';
     const REACTIONS = ['🤡', '🙃', '🥱', '🤓', '💅', '🫠', '👏', '💀', '🥁', '🏹', '🍆', '💦'];
     const WORD_ERRORS = {
         short: 'Too short — min 3 letters',
@@ -24,12 +23,8 @@
     const $ = id => document.getElementById(id);
     const views = ['joinView', 'lobbyView', 'countdownView', 'game', 'resultsView'];
 
-    let socket = null;
     let state = null;
-    let session = null;      // { code, token }
-    let pendingMessage = null;
-    let joinFallback = null;  // join to send if a saved seat turns out to be gone
-    let retries = 0;
+    let status = 'out';       // the seat's status, see seat.js
     let deadline = 0;
     let forceAt = 0;          // when the host may stop waiting on the results screen
     let shownBoard = null;
@@ -70,31 +65,7 @@
         for (const view of views) $(view).classList.toggle('hidden', view !== id);
     }
 
-    // ── Connection ─────────────────────────────────────────────────────────
-
-    // A tab remembers its own seat; localStorage lets a reopened link find it again.
-    function loadSession() {
-        const own = sessionStorage.getItem(SESSION_KEY);
-        try {
-            const saved = JSON.parse(own ?? localStorage.getItem(SESSION_KEY));
-            return saved?.code && saved?.token ? { ...saved, passive: !own } : null;
-        } catch {
-            return null;
-        }
-    }
-
-    function saveSession(code, token) {
-        session = { code, token };
-        const raw = JSON.stringify(session);
-        sessionStorage.setItem(SESSION_KEY, raw);
-        localStorage.setItem(SESSION_KEY, raw);
-    }
-
-    function forgetSession() {
-        session = null;
-        sessionStorage.removeItem(SESSION_KEY);
-        localStorage.removeItem(SESSION_KEY);
-    }
+    // ── Seat ───────────────────────────────────────────────────────────────
 
     /** Lets the server recognise this browser, so that a removal by the host sticks. */
     function clientId() {
@@ -106,60 +77,30 @@
         return id;
     }
 
-    function send(message) {
-        if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
-    }
+    const seat = window.Seat.create({
+        openSocket: () => new WebSocket(WS_URL),
+        tabStorage: sessionStorage,
+        sharedStorage: localStorage,
+        clientId,
+        onMessage: receive,
+        onStatus: seatChanged,
+    });
+    const send = message => seat.send(message);
 
-    function connect() {
-        if (socket && socket.readyState <= WebSocket.OPEN) return;
-        socket = new WebSocket(WS_URL);
-        socket.addEventListener('open', () => {
-            retries = 0;
-            $('notice').classList.add('hidden');
-            if (session) send({ type: 'resume', ...session });
-            else if (pendingMessage) send(pendingMessage);
-            pendingMessage = null;
-        });
-        socket.addEventListener('message', e => receive(JSON.parse(e.data)));
-        socket.addEventListener('close', e => {
-            socket = null;
-            if (e.code === 4000) {
-                // The same seat was opened somewhere else.
-                session = null;
-                leaveRoom('This room is now open in another tab');
-            } else if (session && retries < 20) {
-                retries += 1;
-                notice('Reconnecting…', 0);
-                setTimeout(connect, Math.min(500 * retries, 4000));
-            } else {
-                if (state || pendingMessage) leaveRoom('Could not reach the server');
-                pendingMessage = null;
-            }
-        });
+    function seatChanged({ status: next, code, reason }) {
+        if (status === 'reconnecting' && next !== 'reconnecting') $('notice').classList.add('hidden');
+        status = next;
+        if (next === 'seated') history.replaceState(null, '', `?room=${code}`);
+        else if (next === 'reconnecting') notice(reason, 0);
+        else if (next === 'out') leaveRoom(reason);
     }
 
     function receive(message) {
         switch (message.type) {
-            case 'joined':
-                saveSession(message.code, message.token);
-                history.replaceState(null, '', `?room=${message.code}`);
-                break;
             case 'state': render(message); break;
             case 'word': wordAnswered(message); break;
             case 'reaction': showReaction(message.from, message.emoji); break;
             case 'error': notice(message.message); break;
-            case 'gone':
-                if (joinFallback) {
-                    session = null;
-                    send(joinFallback);
-                    joinFallback = null;
-                    break;
-                }
-                // A seat borrowed from localStorage belongs to another tab: leave it saved.
-                if (session?.passive) session = null;
-                else forgetSession();
-                leaveRoom(message.message);
-                break;
         }
     }
 
@@ -174,27 +115,16 @@
         if (text) notice(text);
     }
 
-    function enter(message) {
+    /** The nickname and avatar to enter a room with, or null if there is no name. */
+    function player() {
         const name = $('nicknameInput').value.trim();
         if (!name) {
             notice('Choose a nickname first');
             $('nicknameInput').focus();
-            return;
+            return null;
         }
         localStorage.setItem('bw_nickname', name);
-        // The saved seat is only replaced once the server lets us in somewhere.
-        const join = { ...message, name, avatar, client: clientId() };
-        const saved = loadSession();
-        const rejoining = join.type === 'join' && saved?.code === join.code;
-        session = rejoining ? { code: saved.code, token: saved.token } : null;
-        joinFallback = rejoining ? join : null;
-        pendingMessage = rejoining ? null : join;
-        if (socket?.readyState === WebSocket.OPEN) {
-            send(rejoining ? { type: 'resume', ...session } : join);
-            pendingMessage = null;
-        } else {
-            connect();
-        }
+        return { name, avatar };
     }
 
     // ── Rendering ──────────────────────────────────────────────────────────
@@ -203,7 +133,6 @@
 
     function render(next) {
         state = next;
-        joinFallback = null;
         const phaseChanged = state.phase !== shownPhase;
         shownPhase = state.phase;
         deadline = state.remainingMs ? Date.now() + state.remainingMs : 0;
@@ -468,12 +397,16 @@
     }
 
     $('nicknameInput').value = (localStorage.getItem('bw_nickname') || '').slice(0, 16);
-    $('createBtn').addEventListener('click', () => enter({ type: 'create' }));
+    $('createBtn').addEventListener('click', () => {
+        const who = player();
+        if (who) seat.create(who);
+    });
     $('joinForm').addEventListener('submit', e => {
         e.preventDefault();
         const code = $('codeInput').value.trim().toUpperCase();
         if (!code) return notice('Type the room code');
-        enter({ type: 'join', code });
+        const who = player();
+        if (who) seat.join(code, who);
     });
 
     for (const button of $('langChoice').children) {
@@ -505,8 +438,7 @@
             ? 'Leave the room? You cannot come back to the scoreboard.'
             : state && state.phase !== 'lobby' ? 'Leave the match? You cannot rejoin.' : null;
         if (question && !confirm(question)) return;
-        if (state) send({ type: 'leave' });
-        forgetSession();
+        seat.leave();
         location.href = 'index.html';
     });
 
@@ -514,9 +446,5 @@
 
     const invited = (new URLSearchParams(location.search).get('room') || '').toUpperCase();
     if (invited) $('codeInput').value = invited;
-    const saved = loadSession();
-    if (saved && (!invited || saved.code === invited)) {
-        session = saved;
-        connect();
-    }
+    seat.open(invited);
 })();
