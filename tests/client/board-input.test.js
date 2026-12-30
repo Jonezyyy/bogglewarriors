@@ -1,5 +1,5 @@
 // Tests the DOM-free selection state of board-input.js (loaded as a plain script,
-// so we evaluate it against a fake window like game-utils-browser-mirror does).
+// so we evaluate it against a fake window like dice-sets.test.js does).
 import { describe, it, expect, beforeEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

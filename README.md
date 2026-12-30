@@ -23,8 +23,8 @@ Front-end is plain browser JS (no bundler). `leaderboard.css` is shared styling.
 - `check-db.js`: ad-hoc DB inspection script.
 
 ### Shared / client
-- `game-utils.js`: `calculateScore`, `isSuperseded`, `calculateTotalScore`, `validateWordLocal`, `formatTimer`, `buildFoundProgressText`, `rollDice`. `game-utils.browser.js` is its browser-global mirror (guarded by `tests/client/game-utils-browser-mirror.test.js`).
-- `dice-sets.js`: `FINNISH_DICE`, `ENGLISH_DICE`.
+- `game-utils.js`: `calculateScore`, `isSuperseded`, `calculateTotalScore`, `validateWordLocal`, `formatTimer`, `buildFoundProgressText`, `rollDice`. The code lives in `game-utils.browser.js`, which the pages load as `window.GameUtils`; `game-utils.js` re-exports it for the server and tests.
+- `dice-sets.js`: `FINNISH_DICE`, `ENGLISH_DICE`, re-exported the same way from `dice-sets.browser.js`.
 - `script.js`: timed/zen game; calls `/board-analysis`, `/leaderboard`, `/leaderboard/qualifies`, `/scores`, `/validate-word`.
 - `daily.js`: daily client; uses `localStorage` keys `bw_uuid`, `bw_nickname`, `bw_daily_<date>` (result), `bw_daily_progress_<date>`; calls `/daily/board`, `/daily/submit`, `/daily/leaderboard`.
 - `.htaccess`: rewrites non-file `daily(/...)` requests to `/daily.html`.

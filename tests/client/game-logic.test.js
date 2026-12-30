@@ -1,6 +1,12 @@
 import { describe, it, expect, vi } from 'vitest';
 import { calculateScore, calculateTotalScore, isSuperseded, validateWordLocal,
          formatTimer, buildFoundProgressText, rollDice } from '../../game-utils.js';
+import * as esm from '../../game-utils.js';
+import { FINNISH_DICE, ENGLISH_DICE } from '../../dice-sets.js';
+
+it('gives the server exactly the functions the pages get from window.GameUtils', () => {
+    expect({ ...esm }).toEqual(globalThis.GameUtils);
+});
 
 // ── calculateScore ─────────────────────────────────────────────────────────
 
@@ -215,17 +221,6 @@ describe('buildFoundProgressText', () => {
 });
 
 // ── rollDice ───────────────────────────────────────────────────────────────
-
-const FINNISH_DICE = [
-    "AISPUJ", "AEENEA", "ÄIÖNST", "ANPRSK", "APHSKO",
-    "DESRIL", "EIENUS", "HIKNMU", "AKAÄLÄ", "SIOTMU",
-    "AJTOTO", "EITOSS", "ELYTTR", "AKITMV", "AILKVY", "ALRNNU"
-];
-const ENGLISH_DICE = [
-    "AAEEGN", "ABBJOO", "ACHOPS", "AFFKPS", "AOOTTW",
-    "CIMOTU", "DEILRX", "DELRUY", "DISTTY", "EEGHNW",
-    "EEINSU", "EHRTVW", "EIOSST", "ELRTTY", "HIMNUQ", "HLNNRZ"
-];
 
 describe('rollDice', () => {
     it('returns exactly 16 letters', () => {
