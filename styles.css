@@ -640,6 +640,7 @@ button.mode-card {
 
 .tile.correct-word {
     background-color: #16c65b;
+    box-shadow: 0 6px 0 #0d8a3e, 0 9px 14px rgba(0, 0, 0, 0.22);
     animation: correctWordPop 0.3s ease;
 }
 
@@ -651,6 +652,7 @@ button.mode-card {
 
 .tile.invalid-word {
     background-color: #ff4444;
+    box-shadow: 0 6px 0 #b32020, 0 9px 14px rgba(0, 0, 0, 0.22);
     animation: invalidWordShake 0.3s ease;
 }
 
