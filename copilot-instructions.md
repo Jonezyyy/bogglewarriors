@@ -51,8 +51,8 @@ Express app using ESM (`import`). Two separate SQLite databases:
 
 | Method | Path | Description |
 |---|---|---|
-| `GET` | `/validate-word/:word?lang=&dict=` | Validate a single word. Finnish: SQLite. English: Free Dictionary API. |
-| `POST` | `/board-analysis` | DFS all valid words on a board. Finnish only. Body: `{ letters, lang, dict }` |
+| `GET` | `/validate-word/:word?lang=` | Validate a single word through `dictionary.js`. 503 if it could not be checked. |
+| `POST` | `/board-analysis` | DFS all valid words on a board. Finnish only. Body: `{ letters, lang }` |
 | `GET` | `/leaderboard?type=&lang=&mode=` | Top 10 scores. `type`: `daily`/`alltime`. |
 | `GET` | `/leaderboard/qualifies?score=&type=&lang=&mode=` | Returns `{ qualifies: boolean }` |
 | `POST` | `/scores` | Submit score. Body: `{ nickname, score, word_count, language, mode }` |
@@ -74,7 +74,7 @@ length 3–4  → 1 pt
 
 - `buildBoardNeighbors()` precomputes 8-directional adjacency for all 16 cells at startup — immutable, do not recompute per request.
 - `analyzeFinnishBoard(letters, cache)` runs DFS with prefix pruning using the word cache's `prefixes` Set.
-- Word cache is loaded lazily once and held in `finnishWordCache`. `sanakirjaCache` is built synchronously at startup from JSON.
+- `dictionary.js` loads the Sanakirja word list synchronously at startup and owns every word check.
 
 ### Finnish Word Metadata
 

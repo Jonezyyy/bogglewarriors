@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import request from 'supertest';
-import { app, dbReady, sanakirjaCache } from '../../server.js';
-import { analyzeFinnishBoard, buildSingularByPlural, normalizeWordForDedup } from '../../server-utils.js';
+import { app, dbReady, dictionary } from '../../server.js';
+import { normalizeWordForDedup } from '../../server-utils.js';
 
 // Today's Helsinki date — same logic the server uses
 const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' });
@@ -16,10 +16,9 @@ const boardWords = [];
 beforeAll(async () => {
     await dbReady;
     const res = await request(app).get('/daily/board');
-    const analysis = analyzeFinnishBoard(res.body.letters, sanakirjaCache);
-    const singularByPlural = buildSingularByPlural(sanakirjaCache.metadataByWord);
+    const analysis = dictionary.analyzeBoard(res.body.letters);
     const wordByRoot = new Map(analysis.words.map(
-        ({ word }) => [normalizeWordForDedup(word, singularByPlural), word]
+        ({ word }) => [normalizeWordForDedup(word, dictionary.singularByPlural), word]
     ));
     boardWords.push(...wordByRoot.values());
     if (boardWords.length < 8) {

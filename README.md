@@ -15,10 +15,11 @@ Front-end is plain browser JS (no bundler). `leaderboard.css` is shared styling.
 ## Local Interface & Invariants
 
 ### Server
-- `server.js`: Express app. Routes: `GET /validate-word/:word`, `GET /words`, `POST /words` (admin), `POST /finnish-words` (admin), `POST /board-analysis`, `GET /leaderboard`, `GET /leaderboard/qualifies`, `POST /scores`, `GET /db-version`, `GET /daily`, `GET /daily/:date`. Exports `app`, `sanakirjaCache`, `dbReady` (Promise). Also serves the whole project directory via `express.static`.
-- `server-daily.js`: `registerDailyRoutes(app, scoresDb, sanakirjaCache)` → `GET /daily/board`, `POST /daily/submit`, `GET /daily/leaderboard`, `GET /daily/result`.
-- `dated-board.js`: `createDatedBoards({ scoresDb, sanakirjaCache, table, diceSet, seedOffset })` → `boardFor`, `isValidDate`, `closesAt`, `db`; used by `server-daily.js` with table `daily_boards`.
-- `server-utils.js`: `BOARD_SIZE`, `BOARD_CELLS`, `MAX_WORD_LENGTH`, `getScoreMode`, `normalizeBoardLetters`, `buildBoardNeighbors`, `BOARD_NEIGHBORS`, `analyzeFinnishBoard`, `getTodayHelsinki`, `generateDailyBoard`, `normalizeWordForDedup`, `computeDailyScores`, `buildSingularByPlural`.
+- `server.js`: Express app. Routes: `GET /validate-word/:word`, `GET /words`, `POST /words` (admin), `POST /finnish-words` (admin), `POST /board-analysis`, `GET /leaderboard`, `GET /leaderboard/qualifies`, `POST /scores`, `GET /db-version`, `GET /daily`, `GET /daily/:date`. Exports `app`, `dictionary`, `dbReady` (Promise). Also serves the whole project directory via `express.static`.
+- `dictionary.js`: `loadDictionary(file)`, `createDictionary({ entries, fetch })` → `lookup(word, lang)`, `analyzeBoard(letters)`, `singularByPlural`. Every word check goes through it. `lookup` rejects when a word could not be checked; `/validate-word` then answers 503. The server does not start without the Finnish word list.
+- `server-daily.js`: `registerDailyRoutes(app, scoresDb, dictionary)` → `GET /daily/board`, `POST /daily/submit`, `GET /daily/leaderboard`, `GET /daily/result`.
+- `dated-board.js`: `createDatedBoards({ scoresDb, dictionary, table, diceSet, seedOffset })` → `boardFor`, `isValidDate`, `closesAt`, `db`; used by `server-daily.js` with table `daily_boards`.
+- `server-utils.js`: `BOARD_SIZE`, `BOARD_CELLS`, `MAX_WORD_LENGTH`, `getScoreMode`, `normalizeBoardLetters`, `buildBoardNeighbors`, `BOARD_NEIGHBORS`, `analyzeFinnishBoard`, `getTodayHelsinki`, `generateDailyBoard`, `normalizeWordForDedup`, `computeDailyScores`.
 - `build-word-db.js`: offline script that reads `kaikki.org-dictionary-Finnish.jsonl` and writes `words.db` (`finnish_words`, `meta` with `version` and `word_count`).
 - `check-db.js`: ad-hoc DB inspection script.
 
@@ -32,10 +33,10 @@ Front-end is plain browser JS (no bundler). `leaderboard.css` is shared styling.
 ### Invariants
 - `[server.js:requireAdmin]` Admin routes return 403 unless `ADMIN_KEY` is set and matches header `x-admin-key`.
 - `[server.js:POST /scores]` Zen scores are rejected (400); nickname trimmed to 20 chars; mode normalised via `getScoreMode`.
-- `[server.js:/validate-word]` Finnish words must be 3–16 chars of `[a-zäö]`.
-- `[server-daily.js:/daily/submit]` Only today's Helsinki date is accepted (future → 400, past → "closed"); words deduplicated, lowercased, 3–16 chars `[a-zäö]`.
+- `[dictionary.js:lookup]` Words must be 3–16 chars of `[a-zäö]`.
+- `[server-daily.js:/daily/submit]` Only today's Helsinki date is accepted (future → 400, past → "closed"); words deduplicated and lowercased.
 - `[server-daily.js]` Submitted words must exist in the day's analysed board; `UNIQUE(date, uuid)` gives 409 on repeat.
-- `[server.js]` `BOARD_SIZE` is 4.
+- `[server-utils.js]` `BOARD_SIZE` is 4.
 
 ## Subdirectories & System Boundaries
 - `tests/`: test-only (`tests/client`, `tests/server`), run by Vitest; no contract file.
@@ -43,11 +44,10 @@ Front-end is plain browser JS (no bundler). `leaderboard.css` is shared styling.
 
 ## Global Invariants
 - Dictionary data (`words.db`, opened `OPEN_READONLY`) and scores (`scores.db`) are separate databases.
-- The daily submission path filters words to 3–16 chars of `[a-zäö]`.
 
 ## Global Side Effects
 - `scores.db` (path from `SCORES_DB_PATH`, `:memory:` under tests) tables: `scores`, `daily_boards`, `daily_submissions`, `daily_word_index`. Schema is created/migrated at startup, including a one-time copy from a legacy `words.db` (`DB_PATH`).
-- `words.db` tables: `finnish_words`, `meta` (created by `build-word-db.js`); the `words` table read/written by `GET/POST /words` has no CREATE statement in this repo; `server.js` opens it `OPEN_READONLY`, so the admin `POST /words` and `POST /finnish-words` inserts depend on the file being writable in practice (unverified).
+- `words.db` tables: `finnish_words`, `meta` (created by `build-word-db.js`; no word check reads them); the `words` table read/written by `GET/POST /words` has no CREATE statement in this repo; `server.js` opens it `OPEN_READONLY`, so the admin `POST /words` and `POST /finnish-words` inserts depend on the file being writable in practice (unverified).
 - Outbound HTTP to `api.dictionaryapi.dev` for English validation.
 - Listens on `PORT` (default 3000) unless `VITEST` is set.
 - Env vars: `PORT`, `ADMIN_KEY`, `SCORES_DB_PATH`, `DB_PATH`, `VITEST`.

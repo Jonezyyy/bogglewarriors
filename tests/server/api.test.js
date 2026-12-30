@@ -1,6 +1,6 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import request from 'supertest';
-import { app } from '../../server.js';
+import { app, dictionary } from '../../server.js';
 
 // ---------------------------------------------------------------------------
 // GET /db-version
@@ -14,11 +14,11 @@ describe('GET /db-version', () => {
 });
 
 // ---------------------------------------------------------------------------
-// GET /validate-word/:word  (Finnish / sanakirja)
+// GET /validate-word/:word
 // ---------------------------------------------------------------------------
 describe('GET /validate-word/:word', () => {
     it('returns exists:true with metadata for a known Finnish word', async () => {
-        const res = await request(app).get('/validate-word/koira?lang=fi&dict=sanakirja');
+        const res = await request(app).get('/validate-word/koira?lang=fi');
         expect(res.status).toBe(200);
         expect(res.body.exists).toBe(true);
         expect(res.body).toHaveProperty('nominativePlural');
@@ -26,7 +26,7 @@ describe('GET /validate-word/:word', () => {
     });
 
     it('returns exists:false for an unknown word', async () => {
-        const res = await request(app).get('/validate-word/xyzabc?lang=fi&dict=sanakirja');
+        const res = await request(app).get('/validate-word/xyzabc?lang=fi');
         expect(res.status).toBe(200);
         expect(res.body.exists).toBe(false);
     });
@@ -44,10 +44,18 @@ describe('GET /validate-word/:word', () => {
     });
 
     it('returns exists:true for a word that is a nominative plural', async () => {
-        const res = await request(app).get('/validate-word/koirat?lang=fi&dict=sanakirja');
+        const res = await request(app).get('/validate-word/koirat?lang=fi');
         expect(res.status).toBe(200);
         expect(res.body.exists).toBe(true);
         expect(res.body.isNominativePlural).toBe(true);
+    });
+
+    it('answers 503, not "no such word", when the word could not be checked', async () => {
+        const lookup = vi.spyOn(dictionary, 'lookup').mockRejectedValueOnce(new Error('down'));
+        const res = await request(app).get('/validate-word/house?lang=en');
+        lookup.mockRestore();
+        expect(res.status).toBe(503);
+        expect(res.body).not.toHaveProperty('exists');
     });
 });
 
