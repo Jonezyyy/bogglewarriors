@@ -2,7 +2,8 @@
  {
   "id": "suomi-1",
   "areas": [
-   "suomi"
+   "suomi",
+   "maantiede"
   ],
   "type": "truefalse",
   "question": "Onko kaupunki meren rannalla?",
@@ -72,7 +73,8 @@
  {
   "id": "suomi-12",
   "areas": [
-   "suomi"
+   "suomi",
+   "maantiede"
   ],
   "type": "truefalse",
   "question": "Rajoittuuko maakunta mereen?",
@@ -142,7 +144,8 @@
  {
   "id": "suomi-13",
   "areas": [
-   "suomi"
+   "suomi",
+   "historia"
   ],
   "type": "truefalse",
   "question": "Onko hän ollut Suomen presidentti?",
@@ -212,7 +215,8 @@
  {
   "id": "suomi-14",
   "areas": [
-   "suomi"
+   "suomi",
+   "historia"
   ],
   "type": "order",
   "question": "Järjestä presidentit virkaan astumisen mukaan (1 = ensimmäinen)",
@@ -272,7 +276,8 @@
  {
   "id": "suomi-16",
   "areas": [
-   "suomi"
+   "suomi",
+   "maantiede"
   ],
   "type": "choice",
   "question": "Missä maakunnassa kaupunki on?",
@@ -343,7 +348,8 @@
  {
   "id": "suomi-18",
   "areas": [
-   "suomi"
+   "suomi",
+   "historia"
   ],
   "type": "number",
   "question": "Minä vuonna?",
@@ -403,7 +409,8 @@
  {
   "id": "suomi-19",
   "areas": [
-   "suomi"
+   "suomi",
+   "luonto"
   ],
   "type": "truefalse",
   "question": "Onko tämä Suomen kansallispuisto?",
@@ -473,7 +480,8 @@
  {
   "id": "suomi-21",
   "areas": [
-   "suomi"
+   "suomi",
+   "maantiede"
   ],
   "type": "order",
   "question": "Järjestä asukasluvun mukaan (1 = suurin)",
@@ -533,7 +541,8 @@
  {
   "id": "suomi-15",
   "areas": [
-   "suomi"
+   "suomi",
+   "maantiede"
   ],
   "type": "order",
   "question": "Järjestä paikkakunnat etelästä pohjoiseen (1 = eteläisin)",
@@ -741,7 +750,8 @@
  {
   "id": "suomi-23",
   "areas": [
-   "suomi"
+   "suomi",
+   "musiikki"
   ],
   "type": "choice",
   "question": "Minkä yhtyeen laulajana hänet tunnetaan?",
@@ -886,7 +896,8 @@
  {
   "id": "suomi-25",
   "areas": [
-   "suomi"
+   "suomi",
+   "historia"
   ],
   "type": "order",
   "question": "Järjestä ajallisesti (1 = vanhin)",
@@ -946,7 +957,8 @@
  {
   "id": "suomi-26",
   "areas": [
-   "suomi"
+   "suomi",
+   "kulttuuri"
   ],
   "type": "choice",
   "question": "Kuka suunnitteli rakennuksen?",
@@ -1021,7 +1033,8 @@
  {
   "id": "suomi-27",
   "areas": [
-   "suomi"
+   "suomi",
+   "historia"
   ],
   "type": "truefalse",
   "question": "Tapahtuiko tämä ennen vuotta 1900?",
@@ -1091,7 +1104,8 @@
  {
   "id": "suomi-28",
   "areas": [
-   "suomi"
+   "suomi",
+   "historia"
   ],
   "type": "truefalse",
   "question": "Tapahtuiko tämä ennen vuotta 1950?",
@@ -1161,7 +1175,8 @@
  {
   "id": "suomi-29",
   "areas": [
-   "suomi"
+   "suomi",
+   "musiikki"
   ],
   "type": "choice",
   "question": "Kuka esitti kappaleen tunnetuksi?",
@@ -1383,7 +1398,8 @@
  {
   "id": "suomi-32",
   "areas": [
-   "suomi"
+   "suomi",
+   "maantiede"
   ],
   "type": "order",
   "question": "Järjestä järvet pinta-alan mukaan (1 = suurin)",
@@ -1856,7 +1872,8 @@
  {
   "id": "suomi-41",
   "areas": [
-   "suomi"
+   "suomi",
+   "maantiede"
   ],
   "type": "order",
   "question": "Järjestä maakunnat asukasluvun mukaan (1 = suurin)",
@@ -1916,7 +1933,8 @@
  {
   "id": "suomi-42",
   "areas": [
-   "suomi"
+   "suomi",
+   "kulttuuri"
   ],
   "type": "truefalse",
   "question": "Onko tämä Alvar Aallon suunnittelema?",
@@ -1986,7 +2004,8 @@
  {
   "id": "suomi-43",
   "areas": [
-   "suomi"
+   "suomi",
+   "kulttuuri"
   ],
   "type": "choice",
   "question": "Kuka kirjoitti romaanin?",
@@ -2132,7 +2151,8 @@
  {
   "id": "suomi-45",
   "areas": [
-   "suomi"
+   "suomi",
+   "historia"
   ],
   "type": "order",
   "question": "Järjestä pääministerit 1. kauden mukaan (1 = ensimmäinen)",
@@ -2268,7 +2288,8 @@
  {
   "id": "suomi-49",
   "areas": [
-   "suomi"
+   "suomi",
+   "maantiede"
   ],
   "type": "order",
   "question": "Järjestä kaupungit lännestä itään (1 = läntisin)",
@@ -2550,7 +2571,8 @@
  {
   "id": "suomi-53",
   "areas": [
-   "suomi"
+   "suomi",
+   "historia"
   ],
   "type": "order",
   "question": "Järjestä Suomen historian tapahtumat (1 = vanhin)",
@@ -2686,7 +2708,8 @@
  {
   "id": "suomi-55",
   "areas": [
-   "suomi"
+   "suomi",
+   "pop"
   ],
   "type": "order",
   "question": "Järjestä tv-ohjelmat alkamisen mukaan (1 = vanhin)",
@@ -4401,7 +4424,8 @@
  {
   "id": "maantiede-34",
   "areas": [
-   "maantiede"
+   "maantiede",
+   "historia"
   ],
   "type": "choice",
   "question": "Mikä on kaupungin nykyinen nimi?",
@@ -4824,7 +4848,8 @@
  {
   "id": "maantiede-41",
   "areas": [
-   "maantiede"
+   "maantiede",
+   "luonto"
   ],
   "type": "choice",
   "question": "Missä maassa luonnonkohde on?",
@@ -6289,7 +6314,8 @@
  {
   "id": "historia-23",
   "areas": [
-   "historia"
+   "historia",
+   "tiede"
   ],
   "type": "choice",
   "question": "Mikä saavutus yhdistetään häneen?",
@@ -6634,7 +6660,8 @@
  {
   "id": "historia-28",
   "areas": [
-   "historia"
+   "historia",
+   "tiede"
   ],
   "type": "truefalse",
   "question": "Keksittiinkö tämä ennen vuotta 1900?",
@@ -6910,7 +6937,8 @@
  {
   "id": "historia-32",
   "areas": [
-   "historia"
+   "historia",
+   "tiede"
   ],
   "type": "choice",
   "question": "Kuka teki tämän ensimmäisenä?",
@@ -7062,7 +7090,8 @@
  {
   "id": "historia-35",
   "areas": [
-   "historia"
+   "historia",
+   "tiede"
   ],
   "type": "order",
   "question": "Järjestä keksinnöt ajallisesti (1 = vanhin)",
@@ -9594,7 +9623,8 @@
  {
   "id": "luonto-59",
   "areas": [
-   "luonto"
+   "luonto",
+   "tiede"
   ],
   "type": "order",
   "question": "Järjestä ilmestymisen mukaan maapallolle (1 = vanhin)",
@@ -9654,7 +9684,8 @@
  {
   "id": "luonto-60",
   "areas": [
-   "luonto"
+   "luonto",
+   "tiede"
   ],
   "type": "order",
   "question": "Järjestä geologiset kaudet (1 = vanhin)",
@@ -10263,7 +10294,8 @@
  {
   "id": "luonto-70",
   "areas": [
-   "luonto"
+   "luonto",
+   "maantiede"
   ],
   "type": "choice",
   "question": "Missä maassa kansallispuisto on?",
@@ -10777,7 +10809,8 @@
  {
   "id": "luonto-77",
   "areas": [
-   "luonto"
+   "luonto",
+   "maantiede"
   ],
   "type": "choice",
   "question": "Missä maassa tulivuori on?",
@@ -10853,7 +10886,8 @@
  {
   "id": "luonto-78",
   "areas": [
-   "luonto"
+   "luonto",
+   "tiede"
   ],
   "type": "choice",
   "question": "Mikä luonnonilmiö tai muodostuma tämä on?",
@@ -13476,7 +13510,8 @@
  {
   "id": "tiede-8",
   "areas": [
-   "tiede"
+   "tiede",
+   "historia"
   ],
   "type": "order",
   "question": "Järjestä lääketieteen saavutukset (1 = vanhin)",
@@ -13936,7 +13971,8 @@
  {
   "id": "kulttuuri-3",
   "areas": [
-   "kulttuuri"
+   "kulttuuri",
+   "suomi"
   ],
   "type": "choice",
   "question": "Kuka kirjoitti teoksen?",
@@ -16693,7 +16729,8 @@
  {
   "id": "kulttuuri-82",
   "areas": [
-   "kulttuuri"
+   "kulttuuri",
+   "suomi"
   ],
   "type": "truefalse",
   "question": "Onko tämä Aleksis Kiven teos?",
@@ -16763,7 +16800,8 @@
  {
   "id": "kulttuuri-84",
   "areas": [
-   "kulttuuri"
+   "kulttuuri",
+   "suomi"
   ],
   "type": "order",
   "question": "Järjestä suomalaiset teokset (1 = vanhin)",
@@ -17323,7 +17361,8 @@
  {
   "id": "kulttuuri-45",
   "areas": [
-   "musiikki"
+   "musiikki",
+   "kulttuuri"
   ],
   "type": "truefalse",
   "question": "Onko tämä ooppera?",
@@ -18690,7 +18729,8 @@
  {
   "id": "musiikki-20",
   "areas": [
-   "musiikki"
+   "musiikki",
+   "suomi"
   ],
   "type": "truefalse",
   "question": "Onko tämä suomalainen yhtye?",
@@ -19048,7 +19088,8 @@
  {
   "id": "musiikki-25",
   "areas": [
-   "musiikki"
+   "musiikki",
+   "kulttuuri"
   ],
   "type": "truefalse",
   "question": "Onko tämä baletti?",
@@ -19118,7 +19159,8 @@
  {
   "id": "musiikki-26",
   "areas": [
-   "musiikki"
+   "musiikki",
+   "suomi"
   ],
   "type": "choice",
   "question": "Kuka teki kappaleen tunnetuksi?",
@@ -19622,7 +19664,8 @@
  {
   "id": "musiikki-33",
   "areas": [
-   "musiikki"
+   "musiikki",
+   "kulttuuri"
   ],
   "type": "choice",
   "question": "Missä oopperassa hahmo on?",
@@ -22458,7 +22501,8 @@
   "id": "pop-38",
   "areas": [
    "pop",
-   "pelit"
+   "pelit",
+   "suomi"
   ],
   "type": "truefalse",
   "question": "Onko peli tehty Suomessa?",
@@ -23438,7 +23482,8 @@
  {
   "id": "ruoka-8",
   "areas": [
-   "ruoka"
+   "ruoka",
+   "suomi"
   ],
   "type": "truefalse",
   "question": "Onko tämä suomalainen perinneruoka?",
@@ -27232,7 +27277,8 @@
  {
   "id": "kieli-22",
   "areas": [
-   "kieli"
+   "kieli",
+   "suomi"
   ],
   "type": "choice",
   "question": "Mitä suomen lyhenne tarkoittaa?",
@@ -27784,7 +27830,8 @@
  {
   "id": "kieli-32",
   "areas": [
-   "kieli"
+   "kieli",
+   "suomi"
   ],
   "type": "choice",
   "question": "Mikä kaupunki tämä on suomeksi?",
@@ -29569,7 +29616,8 @@
  {
   "id": "myytit-12",
   "areas": [
-   "myytit"
+   "myytit",
+   "historia"
   ],
   "type": "order",
   "question": "Järjestä uskonnon historia (1 = vanhin)",
@@ -29629,7 +29677,8 @@
  {
   "id": "myytit-13",
   "areas": [
-   "myytit"
+   "myytit",
+   "historia"
   ],
   "type": "order",
   "question": "Järjestä paavit virkakauden mukaan (1 = ensimmäinen)",
@@ -30029,7 +30078,8 @@
  {
   "id": "myytit-19",
   "areas": [
-   "myytit"
+   "myytit",
+   "suomi"
   ],
   "type": "truefalse",
   "question": "Kuuluuko hahmo suomalaiseen kansanuskoon?",
@@ -31061,7 +31111,8 @@
  {
   "id": "myytit-33",
   "areas": [
-   "myytit"
+   "myytit",
+   "maantiede"
   ],
   "type": "choice",
   "question": "Mikä on maan suurin uskonto tai kirkkokunta?",
@@ -31134,7 +31185,8 @@
  {
   "id": "myytit-34",
   "areas": [
-   "myytit"
+   "myytit",
+   "kulttuuri"
   ],
   "type": "choice",
   "question": "Mistä kulttuurista vanha tarina on?",
@@ -31280,7 +31332,8 @@
  {
   "id": "myytit-36",
   "areas": [
-   "myytit"
+   "myytit",
+   "maantiede"
   ],
   "type": "truefalse",
   "question": "Onko maan enemmistö muslimeja?",
@@ -32132,7 +32185,8 @@
  {
   "id": "urheilu-7",
   "areas": [
-   "urheilu"
+   "urheilu",
+   "suomi"
   ],
   "type": "choice",
   "question": "Minkä kaupungin jääkiekkoseura tämä on?",
@@ -33327,7 +33381,8 @@
  {
   "id": "urheilu-27",
   "areas": [
-   "urheilu"
+   "urheilu",
+   "suomi"
   ],
   "type": "order",
   "question": "Järjestä suomalaishetket ajallisesti (1 = vanhin)",
@@ -33463,7 +33518,8 @@
  {
   "id": "urheilu-29",
   "areas": [
-   "urheilu"
+   "urheilu",
+   "suomi"
   ],
   "type": "choice",
   "question": "Missä lajissa hän voitti olympiakultaa?",
@@ -34610,7 +34666,8 @@
  {
   "id": "elokuvat-7",
   "areas": [
-   "elokuvat"
+   "elokuvat",
+   "pop"
   ],
   "type": "order",
   "question": "Järjestä elokuvasarjat 1. osan mukaan (1 = vanhin)",
@@ -34670,7 +34727,8 @@
  {
   "id": "elokuvat-8",
   "areas": [
-   "elokuvat"
+   "elokuvat",
+   "pop"
   ],
   "type": "order",
   "question": "Järjestä Pixar-elokuvat julkaisun mukaan (1 = vanhin)",
@@ -34730,7 +34788,8 @@
  {
   "id": "elokuvat-9",
   "areas": [
-   "elokuvat"
+   "elokuvat",
+   "pop"
   ],
   "type": "order",
   "question": "Järjestä Bond-elokuvat julkaisun mukaan (1 = vanhin)",
@@ -35000,7 +35059,8 @@
  {
   "id": "elokuvat-13",
   "areas": [
-   "elokuvat"
+   "elokuvat",
+   "pop"
   ],
   "type": "choice",
   "question": "Missä elokuvassa hahmo on?",
@@ -35076,7 +35136,8 @@
  {
   "id": "elokuvat-14",
   "areas": [
-   "elokuvat"
+   "elokuvat",
+   "pop"
   ],
   "type": "choice",
   "question": "Missä elokuvassa tai sarjassa paikka on?",
@@ -36419,7 +36480,8 @@
  {
   "id": "pelit-12",
   "areas": [
-   "pelit"
+   "pelit",
+   "pop"
   ],
   "type": "choice",
   "question": "Missä pelisarjassa hahmo seikkailee?",
@@ -37292,7 +37354,8 @@
  {
   "id": "pelit-24",
   "areas": [
-   "pelit"
+   "pelit",
+   "pop"
   ],
   "type": "order",
   "question": "Järjestä pelihahmot 1. pelin mukaan (1 = vanhin)",
