@@ -11,6 +11,10 @@ const published = file => copied.includes(file) || copied.includes(`*.${file.spl
 describe('Vercel build', () => {
     const pages = readdirSync(root).filter(name => name.endsWith('.html'));
 
+    it('keeps the build command within the length Vercel accepts', () => {
+        expect(buildCommand.length).toBeLessThanOrEqual(256);
+    });
+
     it.each(pages)('publishes every script and stylesheet %s loads', page => {
         const html = readFileSync(new URL(page, root), 'utf8');
         const assets = [...html.matchAll(/(?:src|href)="([^":?#]+\.(?:js|css))/g)].map(m => m[1]);
