@@ -129,11 +129,12 @@ let viewingDate    = null;  // date currently shown in the results drawer
 let pollInterval   = null;
 
 // Sounds (reuse existing assets)
-const correctSound  = new Audio('sounds/correct_answer.mp3');
-const incorrectSound = new Audio('sounds/incorrect_answer.mp3');
-const timesUpSound  = new Audio('sounds/time_up.mp3');
-const tapSound      = new Audio('sounds/tap.m4a');
-tapSound.volume = 0.5;
+const sounds = window.Sounds.create({
+    tap: { src: 'sounds/tap.m4a', volume: 0.5 },
+    correct: { src: 'sounds/correct_answer.mp3' },
+    incorrect: { src: 'sounds/incorrect_answer.mp3' },
+    timeUp: { src: 'sounds/time_up.mp3' },
+});
 
 // ---------------------------------------------------------------------------
 // Scoring helpers (thin wrappers around game-utils)
@@ -152,7 +153,7 @@ const boardInput = window.BoardInput.mount({
     isLocked: () => isGameOver || isCountdown,
     isOver: () => isGameOver,
     onSwipeEnd: () => submitWord(),
-    onTileAdded: () => { tapSound.currentTime = 0; tapSound.play().catch(() => {}); },
+    onTileAdded: () => { sounds.play('tap'); },
     keepSelectionOn: '#submitWord',
 });
 
@@ -186,14 +187,14 @@ async function submitWord() {
 
     if (!result.exists) {
         flash('Not a word', '#ff4444');
-        incorrectSound.currentTime = 0; incorrectSound.play().catch(() => {});
+        sounds.play('incorrect');
         return;
     }
 
     // Reject base word if its plural is already found (matches solo game behavior)
     if (result.nominativePlural && !result.isNominativePlural && foundWords.has(result.nominativePlural)) {
         flash('Plural already found!', '#ff9900', 2000);
-        incorrectSound.currentTime = 0; incorrectSound.play().catch(() => {});
+        sounds.play('incorrect');
         return;
     }
 
@@ -217,7 +218,7 @@ async function submitWord() {
         flash(`+${score} ${word.toUpperCase()}`, '#00dd00', 1500);
     }
 
-    correctSound.currentTime = 0; correctSound.play().catch(() => {});
+    sounds.play('correct');
     saveProgress();
 }
 
@@ -316,7 +317,7 @@ async function endGame() {
     gameEl.classList.add('game-over');
     timerEl.textContent = "Time's up!";
     timerEl.classList.add('warning');
-    timesUpSound.play().catch(() => {});
+    sounds.play('timeUp');
 
     const wordList = Array.from(foundWords.keys());
 
@@ -650,7 +651,7 @@ changeNameBtn.addEventListener('click', () => {
 // Submit word button
 // ---------------------------------------------------------------------------
 submitWordBtn.addEventListener('click', () => {
-    tapSound.currentTime = 0; tapSound.play().catch(() => {});
+    sounds.play('tap');
     submitWord();
 });
 

@@ -9,15 +9,12 @@ document.addEventListener("DOMContentLoaded", () => {
             this.sidebarElement = document.getElementById("sidebar");
             this.selectedWordElement = document.getElementById("selected-word");
             this.newGameButton = document.getElementById("newGame");
-            this.timeUpSound = new Audio("sounds/time_up.mp3");
-            this.correctAnswerSound = new Audio("sounds/correct_answer.mp3");
-            this.incorrectAnswerSound = new Audio("sounds/incorrect_answer.mp3");
-            this.tapSound = new Audio("sounds/tap.m4a");
-            this.tapSound.volume = 0.5;
-            this.timeUpSound.preload = "auto";
-            this.correctAnswerSound.preload = "auto";
-            this.incorrectAnswerSound.preload = "auto";
-            this.tapSound.preload = "auto";
+            this.sounds = Sounds.create({
+                tap: { src: "sounds/tap.m4a", volume: 0.5 },
+                correct: { src: "sounds/correct_answer.mp3" },
+                incorrect: { src: "sounds/incorrect_answer.mp3" },
+                timeUp: { src: "sounds/time_up.mp3" },
+            });
 
             // Game state
             this.timeLeft = 90;
@@ -29,9 +26,8 @@ document.addEventListener("DOMContentLoaded", () => {
             this.countdownInterval = null;
             this.shuffleInterval = null;
             this.isGameOver = false;
-            this.invalidWordSubmitted = false;
             this.messageTimeout = null;
-            this.isSubmitting = false; // Prevent double submissions
+            this.pendingWords = new Set(); // words the server is still checking
             this.isDragging = false;
             this.dragMoved = false;
             this.touchMoved = false;
@@ -69,11 +65,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         bindEvents() {
             document.getElementById("newGame").addEventListener("click", () => { 
-                this.tapSound.currentTime = 0; 
-                this.tapSound.play().catch(() => {});
+                this.sounds.play("tap");
                 this.startNewGame();
             });
-            document.getElementById("submitWord").addEventListener("click", () => { this.tapSound.currentTime = 0; this.tapSound.play().catch(() => {}); this.submitWord(); });
+            document.getElementById("submitWord").addEventListener("click", () => { this.sounds.play("tap"); this.submitWord(); });
             document.getElementById("revealBtn").addEventListener("click", () => this.revealMissedWords());
 
             // Swipe / drag selection
@@ -85,12 +80,6 @@ document.addEventListener("DOMContentLoaded", () => {
             this.boardElement.addEventListener("touchmove",  (e) => this.onTouchMove(e),  { passive: false });
             this.boardElement.addEventListener("touchend",   (e) => this.onTouchEnd(e));
             document.addEventListener("touchstart", (e) => this.onOutsideTouchStart(e), { passive: true });
-
-            // Unlock audio context on first touch (required by iOS/Android)
-            document.addEventListener("touchstart", () => {
-                [this.timeUpSound, this.correctAnswerSound, this.incorrectAnswerSound, this.tapSound]
-                    .forEach(a => { a.play().then(() => a.pause()).catch(() => {}); });
-            }, { once: true });
         }
 
         handleOutsideClick(event) {
@@ -154,12 +143,11 @@ document.addEventListener("DOMContentLoaded", () => {
             this.isPaused = false;
             this.isGameOver = false;
             this.isCountdown = false;
-            this.invalidWordSubmitted = false;
             this.foundWords = new Map();
             this.currentWord = [];
             this.resetSelectedTiles();
             this.selectedTiles = [];
-            this.isSubmitting = false; // Reset submission flag
+            this.pendingWords = new Set();
             this.isDragging = false;
             this.dragMoved = false;
             this.touchMoved = false;
@@ -310,6 +298,8 @@ document.addEventListener("DOMContentLoaded", () => {
             this.shuffleBoard();
             this.startTimer();
             this.updateModeUI();
+            // Finnish words are then checked here instead of over the network.
+            this.loadBoardAnalysis();
         }
 
         startTimer() {
@@ -341,7 +331,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (reason === "timeout") {
                 this.timerElement.textContent = "Time's up!";
                 this.timerElement.style.color = "red";
-                this.timeUpSound.play().catch(() => {});
+                this.sounds.play("timeUp");
                 this.setTimeUpBackground();
             } else {
                 this.timerElement.textContent = "Finished";
@@ -355,7 +345,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     // zen game ended with board already analyzed — show reveal immediately
                     this.updateRevealBtn();
                 } else {
-                    // timed mode: kick off board analysis post-game so reveal becomes available
+                    // timed mode: the analysis failed or is late, try again so reveal becomes available
                     this.loadBoardAnalysis();
                 }
             }
@@ -423,6 +413,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         updateSelectedWordDisplay() {
+            // An older message must not clear the word being swiped.
+            clearTimeout(this.messageTimeout);
+            this.messageTimeout = null;
             this.selectedWordElement.style.color = "white";
             this.selectedWordElement.textContent = this.currentWord.join("");
             this.drawSelectionPath();
@@ -449,11 +442,6 @@ document.addEventListener("DOMContentLoaded", () => {
         selectTile(tile) {
             if (this.isGameOver || this.isCountdown) return;
 
-            if (this.invalidWordSubmitted) {
-                this.clearMessage();
-                this.invalidWordSubmitted = false;
-            }
-
             if (this.selectedTiles.includes(tile)) {
                 // Find the index of the clicked tile
                 const idx = this.selectedTiles.indexOf(tile);
@@ -468,13 +456,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (this.selectedTiles.length > 0 && !this.isAdjacent(tile)) return;
 
+            tile.classList.remove("correct-word", "invalid-word");
             tile.classList.add("selected");
             tile.setAttribute("aria-pressed", "true");
             this.currentWord.push(tile.textContent);
             this.selectedTiles.push(tile);
             this._tileCenters.push(this._centerOf(tile));
-            this.tapSound.currentTime = 0;
-            this.tapSound.play().catch(() => {});
+            this.sounds.play("tap");
             this.updateSelectedWordDisplay();
         }
 
@@ -613,166 +601,111 @@ document.addEventListener("DOMContentLoaded", () => {
             // Must be adjacent to the last selected tile
             if (!this.isAdjacent(tile)) return;
 
+            tile.classList.remove("correct-word", "invalid-word");
             tile.classList.add("selected");
             tile.setAttribute("aria-pressed", "true");
             this.currentWord.push(tile.textContent);
             this.selectedTiles.push(tile);
             this._tileCenters.push(this._centerOf(tile));
-            this.tapSound.currentTime = 0;
-            this.tapSound.play().catch(() => {});
+            this.sounds.play("tap");
             this.updateSelectedWordDisplay();
         }
 
         // ── Word submission ───────────────────────────────────────────────
 
+        // The selection is released at once, so the next swipe can start while this
+        // word is still being checked.
         async submitWord() {
-            // Prevent double submissions
-            if (this.isSubmitting) return;
-            this.isSubmitting = true;
-
             const word = this.currentWord.join("");
+            const wordLower = word.toLowerCase();
+            const tiles = this.selectedTiles;
+            this.clearSelection();
 
             if (word.length < 3) {
-                this.animateInvalidWord();
-                this.showMessage("Too short — min 3 letters", "#ff9900", 2000);
-                this.incorrectAnswerSound.play().catch(() => {});
-                setTimeout(() => {
-                    this.resetSelectedTiles();
-                    this.currentWord = [];
-                    this.selectedTiles = [];
-                    this.isSubmitting = false;
-                }, 300);
+                this.rejectWord(tiles, "Too short — min 3 letters", "#ff9900");
                 return;
             }
-
-            if (this.foundWords.has(word.toLowerCase())) {
-                this.animateInvalidWord();
-                this.showMessage("Word already found!", "#ff9900", 2000);
-                this.incorrectAnswerSound.play().catch(() => {});
-                setTimeout(() => {
-                    this.resetSelectedTiles();
-                    this.currentWord = [];
-                    this.selectedTiles = [];
-                    this.isSubmitting = false;
-                }, 300);
+            if (this.foundWords.has(wordLower)) {
+                this.rejectWord(tiles, "Word already found!", "#ff9900");
                 return;
             }
-
-            this.showMessage("Validating...", "#aaaaaa");
+            if (this.pendingWords.has(wordLower)) return;
 
             const session = this.session;
-            const result = await this.validateWord(word);
-            if (session !== this.session) return;
-
-            if (this.isGameOver) {
-                this.isSubmitting = false;
-                return;
+            let result = GameUtils.validateWordLocal(word, this.boardStatsLoaded, this.validBoardWordsMetadata);
+            if (!result) {
+                this.showMessage("Validating...", "#aaaaaa");
+                this.pendingWords.add(wordLower);
+                result = await this.validateWord(word);
+                if (session !== this.session) return;
+                this.pendingWords.delete(wordLower);
+                if (this.isGameOver) return;
             }
 
             if (result.error) {
-                this.animateInvalidWord();
-                this.showMessage("Server is not responding", "#ff4444", 3000);
-                this.incorrectAnswerSound.play().catch(() => {});
-                this.invalidWordSubmitted = true;
-                setTimeout(() => {
-                    this.resetSelectedTiles();
-                    this.currentWord = [];
-                    this.selectedTiles = [];
-                    this.isSubmitting = false;
-                }, 300);
-            } else if (result.exists) {
-                // Reject base word if its plural is already found
-                if (result.nominativePlural && this.foundWords.has(result.nominativePlural)) {
-                    this.animateInvalidWord();
-                    this.showMessage("Plural already found!", "#ff9900", 2000);
-                    this.incorrectAnswerSound.play().catch(() => {});
-                    this.invalidWordSubmitted = true;
-                    setTimeout(() => {
-                        this.resetSelectedTiles();
-                        this.currentWord = [];
-                        this.selectedTiles = [];
-                        this.isSubmitting = false;
-                    }, 300);
-                    return;
-                }
-
-                // Play animation on correct word
-                this.animateCorrectWord();
-                this.correctAnswerSound.play().catch(() => {});
-                const wordLower = word.toLowerCase();
-                this.foundWords.set(wordLower, {
-                    nominativePlural: result.nominativePlural,
-                    isInflection: result.isInflection,
-                    isNominativePlural: result.isNominativePlural
-                });
-                const points = this.calculateScore(word);
-                // Check if this word is the plural of an already-found base word
-                const baseEntry = Array.from(this.foundWords.entries())
-                    .find(([w, m]) => w !== wordLower && m.nominativePlural === wordLower);
-                if (baseEntry) {
-                    const extraPoints = points - this.calculateScore(baseEntry[0]);
-                    this.showMessage(`Plural +${extraPoints} points`, "#00dd00", 2000);
-                } else {
-                    this.showMessage(`+${points} points`, "#00dd00", 2000);
-                }
-                this.selectedWordElement.classList.add('points-popup');
-                this._appendWordToSidebar(wordLower);
-                this.invalidWordSubmitted = false;
-
-                // Reset tiles after animation completes
-                setTimeout(() => {
-                    this.resetSelectedTiles();
-                    this.currentWord = [];
-                    this.selectedTiles = [];
-                    this.isSubmitting = false;
-                    this.selectedWordElement.classList.remove('points-popup');
-                }, 150);
-            } else {
-                this.animateInvalidWord();
-                this.showMessage(`"${word}" is not a word`, "#ff4444", 2000);
-                this.incorrectAnswerSound.play().catch(() => {});
-                this.invalidWordSubmitted = true;
-                setTimeout(() => {
-                    this.resetSelectedTiles();
-                    this.currentWord = [];
-                    this.selectedTiles = [];
-                    this.isSubmitting = false;
-                }, 300);
+                this.rejectWord(tiles, "Server is not responding", "#ff4444", 3000);
+                return;
             }
-        }
+            if (!result.exists) {
+                this.rejectWord(tiles, `"${word}" is not a word`, "#ff4444");
+                return;
+            }
+            // Reject base word if its plural is already found
+            if (result.nominativePlural && this.foundWords.has(result.nominativePlural)) {
+                this.rejectWord(tiles, "Plural already found!", "#ff9900");
+                return;
+            }
 
-        animateCorrectWord() {
-            // Apply animation to each tile in the word
-            this.selectedTiles.forEach(tile => {
-                tile.classList.add('correct-word');
+            this.flashTiles(tiles, "correct-word");
+            this.sounds.play("correct");
+            this.foundWords.set(wordLower, {
+                nominativePlural: result.nominativePlural,
+                isInflection: result.isInflection,
+                isNominativePlural: result.isNominativePlural
             });
-            // Remove animation after it completes (300ms)
-            setTimeout(() => {
-                this.selectedTiles.forEach(tile => {
-                    tile.classList.remove('correct-word');
-                });
-            }, 150);
+            const points = this.calculateScore(word);
+            // Check if this word is the plural of an already-found base word
+            const baseEntry = Array.from(this.foundWords.entries())
+                .find(([w, m]) => w !== wordLower && m.nominativePlural === wordLower);
+            this.showResult(baseEntry
+                ? `Plural +${points - this.calculateScore(baseEntry[0])} points`
+                : `+${points} points`, "#00dd00");
+            this.selectedWordElement.classList.add("points-popup");
+            setTimeout(() => this.selectedWordElement.classList.remove("points-popup"), 150);
+            this._appendWordToSidebar(wordLower);
         }
 
-        animateInvalidWord() {
-            // Apply combined shake + red flash animation to each selected tile
-            this.selectedTiles.forEach(tile => {
-                tile.classList.add('invalid-word');
+        rejectWord(tiles, text, color, ms) {
+            this.flashTiles(tiles, "invalid-word");
+            this.showResult(text, color, ms);
+            this.sounds.play("incorrect");
+        }
+
+        // A result that arrives mid-swipe must not cover the word being swiped:
+        // the tile flash and the sound still tell how the last word went.
+        showResult(text, color, ms = 2000) {
+            if (this.selectedTiles.length === 0) this.showMessage(text, color, ms);
+        }
+
+        // Flash the tiles of a submitted word, except any already in the next word.
+        flashTiles(tiles, className) {
+            const flashing = tiles.filter(tile => !this.selectedTiles.includes(tile));
+            flashing.forEach(tile => {
+                tile.classList.remove("correct-word", "invalid-word");
+                tile.classList.add(className);
             });
-            // Remove animation after it completes
-            setTimeout(() => {
-                this.selectedTiles.forEach(tile => {
-                    tile.classList.remove('invalid-word');
-                });
-            }, 300);
+            setTimeout(() => flashing.forEach(tile => tile.classList.remove(className)), 300);
         }
 
+        clearSelection() {
+            this.resetSelectedTiles();
+            this.currentWord = [];
+            this.selectedTiles = [];
+        }
+
+        // Asks the server; used while the board analysis is not loaded, and in English.
         // Returns { exists, isInflection, nominativePlural, isNominativePlural } or { error: true, message }
         async validateWord(word) {
-            // Fast local validation if board analysis is ready
-            const local = GameUtils.validateWordLocal(word, this.boardStatsLoaded, this.validBoardWordsMetadata);
-            if (local) return local;
-            // Fallback to server if board analysis not yet ready
             const controller = new AbortController();
             const timeout = setTimeout(() => controller.abort(), 5000);
             try {

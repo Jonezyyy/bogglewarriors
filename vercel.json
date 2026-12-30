@@ -1,6 +1,6 @@
 {
   "installCommand": "echo skip",
-  "buildCommand": "mkdir -p public && cp -r *.html *.css images sounds avatars.js board-input.js daily.js dice-sets.browser.js game-utils.browser.js multiplayer.js seat.js script.js tietovisa.js tietovisa-rules.js tietovisa-cards.json *.txt *.xml *.ico public/",
+  "buildCommand": "mkdir -p public && cp -r *.html *.css images sounds avatars.js board-input.js daily.js dice-sets.browser.js game-utils.browser.js multiplayer.js seat.js script.js sounds.js tietovisa.js tietovisa-rules.js tietovisa-cards.json *.txt *.xml *.ico public/",
   "outputDirectory": "public",
   "routes": [
     { "src": "/daily(/\\d{4}-\\d{2}-\\d{2})?", "dest": "/daily.html" },
