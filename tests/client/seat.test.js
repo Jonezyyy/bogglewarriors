@@ -151,11 +151,103 @@ describe('Seat', () => {
         expect(t.sockets.length - before).toBe(20);
     });
 
-    it('says so when it gives up on a room', () => {
+    const UNREACHABLE = { status: 'unreachable', reason: 'Could not reach the server' };
+
+    it('gives up as unreachable mid-match, keeping the seat', () => {
         const t = seated();
         exhaust(t);
-        expect(t.status()).toEqual({ status: 'out', reason: 'Could not reach the server' });
+        expect(t.status()).toEqual(UNREACHABLE);
         expect(t.stored()).toEqual([SAVED, SAVED]);
+    });
+
+    it('gives up as unreachable on page load too', () => {
+        const t = setup({ tab: SAVED });
+        t.seat.open('ABCDE');
+        exhaust(t);
+        expect(t.status()).toEqual(UNREACHABLE);
+        expect(t.sockets.length).toBe(21);
+    });
+
+    it('returns to the same seat on try again, with a full set of retries', () => {
+        const t = seated();
+        exhaust(t);
+        const before = t.sockets.length;
+        t.seat.retry();
+        t.socket().drop();
+        expect(t.status().status).toBe('reconnecting');
+        vi.advanceTimersByTime(500);
+        t.socket().open();
+        expect(t.socket().sent).toEqual([{ type: 'resume', code: 'ABCDE', token: 't1' }]);
+        t.socket().receive({ type: 'joined', code: 'ABCDE', token: 't1' });
+        expect(t.status()).toEqual({ status: 'seated', code: 'ABCDE' });
+        expect(t.sockets.length).toBe(before + 2);
+        t.seat.retry(); // no longer applies
+        expect(t.sockets.length).toBe(before + 2);
+    });
+
+    it.each([
+        ['before connecting', () => {}],
+        ['after the request was sent', t => t.socket().open()],
+    ])('says so when the connection drops %s', (_, progress) => {
+        for (const enter of [seat => seat.create(PLAYER), seat => seat.join('ABCDE', PLAYER)]) {
+            const t = setup();
+            enter(t.seat);
+            progress(t);
+            t.socket().drop();
+            expect(t.status()).toEqual({ status: 'out', reason: 'Could not reach the server' });
+            vi.advanceTimersByTime(10_000);
+            expect(t.sockets.length).toBe(1);
+        }
+    });
+
+    it('says so when the join that follows a vanished seat is dropped', () => {
+        const t = setup({ tab: SAVED });
+        t.seat.join('ABCDE', PLAYER);
+        t.socket().open();
+        t.socket().receive({ type: 'gone' });
+        t.socket().drop();
+        expect(t.status()).toEqual({ status: 'out', reason: 'Could not reach the server' });
+    });
+
+    it('stays silent when the connection drops after a refusal', () => {
+        const t = setup();
+        t.seat.join('ZZZZZ', PLAYER);
+        t.socket().open();
+        t.socket().receive({ type: 'error', message: 'No room with that code' });
+        t.socket().drop();
+        expect(t.status()).toEqual({ status: 'out' });
+    });
+
+    const ENDED = { status: 'out', reason: 'That room has ended' };
+
+    it('says a room has ended to a player who was seated in it', () => {
+        const t = seated();
+        t.socket().drop();
+        vi.advanceTimersByTime(500);
+        t.socket().open();
+        t.socket().receive({ type: 'gone' });
+        expect(t.status()).toEqual(ENDED);
+        expect(t.stored()).toEqual([null, null]);
+    });
+
+    it('says a room has ended when the page was opened with its code', () => {
+        const t = setup({ tab: SAVED });
+        t.seat.open('ABCDE');
+        t.socket().open();
+        t.socket().receive({ type: 'gone' });
+        expect(t.status()).toEqual(ENDED);
+    });
+
+    it.each([
+        ['an old seat on a page opened without a code', { tab: SAVED }, '', [null, null]],
+        ['a refused passive resume, even with the code', { shared: SAVED }, 'ABCDE', [null, SAVED]],
+    ])('stays silent about %s', (_, options, invited, stored) => {
+        const t = setup(options);
+        t.seat.open(invited);
+        t.socket().open();
+        t.socket().receive({ type: 'gone' });
+        expect(t.status()).toEqual({ status: 'out', reason: undefined });
+        expect(t.stored()).toEqual(stored);
     });
 
     it('stops when the seat is opened in another tab', () => {
@@ -178,7 +270,11 @@ describe('Seat', () => {
         const t = seated();
         expect(t.seat.send({ type: 'ready', ready: true })).toBe(true);
         t.socket().drop();
-        expect(t.seat.send({ type: 'ready', ready: true })).toBe(false);
+        expect(t.seat.send({ type: 'word', word: 'talo' })).toBe(false);
+        vi.advanceTimersByTime(500);
+        t.socket().open(); // connected, but not yet back in the seat
+        expect(t.seat.send({ type: 'word', word: 'talo' })).toBe(false);
+        expect(t.socket().sent.map(m => m.type)).toEqual(['resume']);
     });
 
     it('tells the server and forgets the seat on leaving', () => {

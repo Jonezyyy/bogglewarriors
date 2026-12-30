@@ -9,11 +9,13 @@
 //       sharedStorage -> localStorage: lets a reopened link find the seat
 //       clientId()    -> string the server recognises this browser by
 //   -> { open(invitedCode?), create({ name, avatar }), join(code, { name, avatar }),
-//        send(message), leave() }
+//        send(message), retry(), leave() }
 //
 //   onMessage(message): the server's 'state', 'word', 'reaction' and 'error'.
 //   onStatus({ status, code?, reason? }): status is 'out', 'entering', 'seated'
-//   (with code) or 'reconnecting'; reason is text for the player, if any.
+//   (with code), 'reconnecting' or 'unreachable'; reason is text for the player,
+//   if any. retry() applies only when 'unreachable': the seat is still saved.
+//   send() returns false, and drops the message, unless seated and connected.
 //
 // Invariants: a saved seat is only replaced once the server lets the player in.
 // leave() reports nothing: the player is on the way out.
@@ -26,14 +28,18 @@
     function create({ openSocket, tabStorage, sharedStorage, clientId, onMessage, onStatus }) {
         let socket = null;
         let session = null;      // { code, token, passive? }
-        let pendingMessage = null;
+        let pendingMessage = null; // a create or join the server has not answered
         let joinFallback = null; // join to send if a saved seat turns out to be gone
         let retries = 0;
         let retryTimer = null;
         let inRoom = false;      // the player has been shown a room
+        let status = 'out';
+        let invited = '';        // the room the page's link pointed to
+        const visited = new Set(); // rooms the player was let into during this visit
 
-        function report(status, extra) {
-            if (status === 'out') inRoom = false;
+        function report(next, extra) {
+            status = next;
+            if (next === 'out' || next === 'unreachable') inRoom = false;
             onStatus({ status, ...extra });
         }
 
@@ -75,7 +81,6 @@
                 retries = 0;
                 if (session) transmit({ type: 'resume', ...session });
                 else if (pendingMessage) transmit(pendingMessage);
-                pendingMessage = null;
             });
             ws.addEventListener('message', e => {
                 if (ws === socket) receive(JSON.parse(e.data));
@@ -90,9 +95,9 @@
                     retries += 1;
                     report('reconnecting', { reason: 'Reconnecting…' });
                     retryTimer = setTimeout(connect, Math.min(500 * retries, 4000));
-                } else {
-                    if (inRoom || pendingMessage) report('out', { reason: 'Could not reach the server' });
+                } else if (session || pendingMessage) {
                     pendingMessage = null;
+                    report(session ? 'unreachable' : 'out', { reason: 'Could not reach the server' });
                 }
             });
         }
@@ -100,6 +105,8 @@
         function receive(message) {
             switch (message.type) {
                 case 'joined':
+                    pendingMessage = null;
+                    visited.add(message.code);
                     save(message.code, message.token);
                     report('seated', { code: message.code });
                     break;
@@ -113,22 +120,35 @@
                     onMessage(message);
                     break;
                 case 'error':
+                    pendingMessage = null;
                     onMessage(message);
                     if (!session && !inRoom) report('out');
                     break;
                 case 'gone':
                     if (joinFallback) {
                         session = null;
-                        transmit(joinFallback);
+                        pendingMessage = joinFallback;
                         joinFallback = null;
+                        transmit(pendingMessage);
                         break;
                     }
-                    // A seat borrowed from localStorage belongs to another tab: leave it saved.
-                    if (session?.passive) session = null;
-                    else forget();
-                    report('out', { reason: message.message });
+                    lose(message.message);
                     break;
             }
+        }
+
+        /** The server no longer has a place for us; `reason` is set if it said why. */
+        function lose(reason) {
+            // A refused passive resume may only mean that the seat is in use in
+            // another tab: leave it saved and say nothing.
+            if (session?.passive) {
+                session = null;
+            } else {
+                const expected = session && (visited.has(session.code) || session.code === invited);
+                if (!reason && expected) reason = 'That room has ended';
+                forget();
+            }
+            report('out', { reason });
         }
 
         function enter(message) {
@@ -138,10 +158,11 @@
             session = rejoining ? { code: saved.code, token: saved.token } : null;
             joinFallback = rejoining ? request : null;
             pendingMessage = rejoining ? null : request;
+            retries = 0;
+            clearTimeout(retryTimer);
             report('entering');
             if (socket?.readyState === OPEN) {
                 transmit(rejoining ? { type: 'resume', ...session } : request);
-                pendingMessage = null;
             } else {
                 connect();
             }
@@ -150,6 +171,7 @@
         return {
             /** Takes up the saved seat, unless the link invites to another room. */
             open(invitedCode) {
+                invited = invitedCode;
                 const saved = load();
                 if (!saved || (invitedCode && saved.code !== invitedCode)) return;
                 session = saved;
@@ -167,7 +189,14 @@
 
             /** Sends a game action; false if it could not be sent. */
             send(message) {
-                return transmit(message);
+                return status === 'seated' && transmit(message);
+            },
+
+            retry() {
+                if (status !== 'unreachable') return;
+                retries = 0;
+                report('reconnecting', { reason: 'Reconnecting…' });
+                connect();
             },
 
             leave() {

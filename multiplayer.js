@@ -88,11 +88,17 @@
     const send = message => seat.send(message);
 
     function seatChanged({ status: next, code, reason }) {
-        if (status === 'reconnecting' && next !== 'reconnecting') $('notice').classList.add('hidden');
+        const troubled = status === 'reconnecting' || status === 'unreachable';
+        if (troubled && next !== status) $('notice').classList.add('hidden');
         status = next;
+        $('retryBtn').classList.toggle('hidden', next !== 'unreachable');
         if (next === 'seated') history.replaceState(null, '', `?room=${code}`);
         else if (next === 'reconnecting') notice(reason, 0);
         else if (next === 'out') leaveRoom(reason);
+        else if (next === 'unreachable') {
+            leaveRoom();
+            notice(reason, 0); // stays until the seat's status changes
+        }
     }
 
     function receive(message) {
@@ -234,7 +240,7 @@
         if (!word) return;
         if (word.length < 3) return flash(WORD_ERRORS.short, '#ff9900');
         if (state.myWords.includes(word)) return flash(WORD_ERRORS.duplicate, '#ff9900');
-        send({ type: 'word', word });
+        if (!send({ type: 'word', word })) flash('Not sent, reconnecting', '#ff9900');
     }
 
     function flash(text, colour) {
@@ -397,6 +403,7 @@
     }
 
     $('nicknameInput').value = (localStorage.getItem('bw_nickname') || '').slice(0, 16);
+    $('retryBtn').addEventListener('click', () => seat.retry());
     $('createBtn').addEventListener('click', () => {
         const who = player();
         if (who) seat.create(who);
