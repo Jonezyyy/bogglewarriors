@@ -35,9 +35,9 @@ document.addEventListener("DOMContentLoaded", () => {
             this.isDragging = false;
             this.dragMoved = false;
             this.touchMoved = false;
-            this._rafPending = false;
             this._tileCenters = [];       // cached centers matching selectedTiles
-            this._boardRect = null;        // cached board bounding rect
+            this._boardRect = null;        // cached board bounding rect, null = measure again
+            this._tileBoxes = [];          // cached tile centers and sizes, relative to the board
             this._boardResizeObserver = null;
             this.swipeCanvas = null;
             this.swipeCtx = null;
@@ -80,6 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
             this.boardElement.addEventListener("mousedown", (e) => this.onMouseDown(e));
             document.addEventListener("mousemove", (e) => this.onMouseMove(e));
             document.addEventListener("mouseup", (e) => this.onMouseUp(e));
+            window.addEventListener("scroll", () => { this._boardRect = null; }, { passive: true });
             this.boardElement.addEventListener("touchstart", (e) => this.onTouchStart(e), { passive: false });
             this.boardElement.addEventListener("touchmove",  (e) => this.onTouchMove(e),  { passive: false });
             this.boardElement.addEventListener("touchend",   (e) => this.onTouchEnd(e));
@@ -491,19 +492,19 @@ document.addEventListener("DOMContentLoaded", () => {
         // Returns the tile under (x, y) only if the point is inside its inner
         // 75% hit area, ignoring edge pixels to prevent accidental mis-selections.
         tileAtPoint(x, y) {
-            const el = document.elementFromPoint(x, y);
-            const tile = el ? el.closest('.tile') : null;
-            if (!tile) return null;
-            const r = tile.getBoundingClientRect();
-            const margin = 0.125; // 12.5% inset on each side = 75% inner area
-            const inX = x >= r.left + r.width  * margin && x <= r.right  - r.width  * margin;
-            const inY = y >= r.top  + r.height * margin && y <= r.bottom - r.height * margin;
-            return (inX && inY) ? tile : null;
+            if (!this._boardRect) this.measureBoard();
+            const bx = x - this._boardRect.left;
+            const by = y - this._boardRect.top;
+            const reach = 0.375; // 12.5% inset on each side = 75% inner area
+            const hit = this._tileBoxes.find(b =>
+                Math.abs(bx - b.x) <= b.width * reach && Math.abs(by - b.y) <= b.height * reach);
+            return hit ? hit.tile : null;
         }
 
         onMouseDown(e) {
             const tile = e.target.closest(".tile");
             if (!tile) return;
+            this.measureBoard();
             this.isDragging = true;
             this.dragMoved = false;
             this.pointerX = e.clientX;
@@ -516,7 +517,6 @@ document.addEventListener("DOMContentLoaded", () => {
             this.pointerX = e.clientX;
             this.pointerY = e.clientY;
             if (!this.isDragging) return;
-            this.drawSelectionPath();
             const tile = this.tileAtPoint(e.clientX, e.clientY);
             if (!tile) return;
             const last = this.selectedTiles[this.selectedTiles.length - 1];
@@ -537,6 +537,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         onTouchStart(e) {
             e.preventDefault();
+            this.measureBoard();
             this.touchMoved = false;
             const touch = e.touches[0];
             this.pointerX = touch.clientX;
@@ -556,13 +557,6 @@ document.addEventListener("DOMContentLoaded", () => {
             const lenBefore = this.selectedTiles.length;
             this.swipeToTile(tile);
             if (this.selectedTiles.length !== lenBefore) this.touchMoved = true;
-            if (!this._rafPending) {
-                this._rafPending = true;
-                requestAnimationFrame(() => {
-                    this.drawSelectionPath();
-                    this._rafPending = false;
-                });
-            }
         }
 
         onTouchEnd(e) {
@@ -1001,23 +995,38 @@ document.addEventListener("DOMContentLoaded", () => {
             this.swipeCanvas = canvas;
             this.swipeCtx = canvas.getContext('2d');
 
-            this._boardRect = this.boardElement.getBoundingClientRect();
+            this.measureBoard();
             if (this._boardResizeObserver) this._boardResizeObserver.disconnect();
             this._boardResizeObserver = new ResizeObserver(() => {
-                this._boardRect = this.boardElement.getBoundingClientRect();
+                this.measureBoard();
                 if (this.selectedTiles.length > 0) {
                     this._tileCenters = this.selectedTiles.map(t => this._centerOf(t));
+                    this.drawSelectionPath();
                 }
             });
             this._boardResizeObserver.observe(this.boardElement);
         }
 
-        _centerOf(tile) {
-            const r = tile.getBoundingClientRect();
-            const b = this.boardElement.getBoundingClientRect();
-            return { x: r.left - b.left + r.width * 0.5, y: r.top - b.top + r.height * 0.5 };
+        // Reads the board's place and every tile's box once, when a swipe starts or
+        // the board resizes. Pointer moves then use the cached numbers: measuring
+        // after each selection made the browser lay the page out again mid-swipe.
+        // offset* ignores transforms, so a pressed or shaking tile keeps its place.
+        measureBoard() {
+            this._boardRect = this.boardElement.getBoundingClientRect();
+            this._tileBoxes = Array.from(this.boardElement.querySelectorAll(".tile"), tile => {
+                const width = tile.offsetWidth;
+                const height = tile.offsetHeight;
+                return { tile, width, height, x: tile.offsetLeft + width * 0.5, y: tile.offsetTop + height * 0.5 };
+            });
         }
 
+        _centerOf(tile) {
+            const { x, y } = this._tileBoxes.find(b => b.tile === tile);
+            return { x, y };
+        }
+
+        // Called only when the selection or the board size changes: redrawing on
+        // every pointer move made each move repaint the board.
         drawSelectionPath() {
             if (!this.swipeCanvas || this.selectedTiles.length === 0) {
                 if (this.swipeCanvas && this.swipeCtx) {
@@ -1027,10 +1036,15 @@ document.addEventListener("DOMContentLoaded", () => {
             }
             const canvas = this.swipeCanvas;
             const ctx = this.swipeCtx;
-            const boardRect = this._boardRect || this.boardElement.getBoundingClientRect();
-            if (canvas.width !== boardRect.width || canvas.height !== boardRect.height) {
-                canvas.width  = boardRect.width;
-                canvas.height = boardRect.height;
+            if (!this._boardRect) this.measureBoard();
+            const boardRect = this._boardRect;
+            // Canvas sizes are whole pixels but the board's often is not. Compare
+            // rounded sizes, or the canvas is reallocated on every draw.
+            const width = Math.round(boardRect.width);
+            const height = Math.round(boardRect.height);
+            if (canvas.width !== width || canvas.height !== height) {
+                canvas.width  = width;
+                canvas.height = height;
             } else {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
             }

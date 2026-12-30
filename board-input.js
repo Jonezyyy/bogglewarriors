@@ -83,36 +83,49 @@
         let tiles = [];
         let canvas = null;
         let ctx = null;
-        let boardRect = null;
+        let boardRect = null;  // null = measure again
+        let boxes = [];        // tile centers and sizes, relative to the board
         let isDragging = false;
         let dragMoved = false;
         let touchMoved = false;
-        let rafPending = false;
 
         const indexOf = tile => parseInt(tile.dataset.index, 10);
 
-        function centerOf(tile) {
-            const r = tile.getBoundingClientRect();
-            const b = boardRect;
-            return { x: r.left - b.left + r.width * 0.5, y: r.top - b.top + r.height * 0.5 };
+        // Reads the board's place and every tile's box once, when a swipe starts or
+        // the board resizes. Pointer moves then use the cached numbers: measuring
+        // after each selection made the browser lay the page out again mid-swipe.
+        // offset* ignores transforms, so a pressed or shaking tile keeps its place.
+        function measureBoard() {
+            boardRect = boardEl.getBoundingClientRect();
+            boxes = tiles.map(tile => {
+                const width = tile.offsetWidth;
+                const height = tile.offsetHeight;
+                return { width, height, x: tile.offsetLeft + width * 0.5, y: tile.offsetTop + height * 0.5 };
+            });
         }
 
         function clearCanvas() {
             if (canvas && ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
         }
 
+        // Called only when the selection or the board size changes: redrawing on
+        // every pointer move made each move repaint the board.
         function drawSelectionPath() {
             const picked = selection.indices();
             if (!canvas || picked.length === 0) { clearCanvas(); return; }
-            const boardR = boardRect || boardEl.getBoundingClientRect();
-            if (canvas.width !== boardR.width || canvas.height !== boardR.height) {
-                canvas.width = boardR.width;
-                canvas.height = boardR.height;
+            if (!boardRect) measureBoard();
+            // Canvas sizes are whole pixels but the board's often is not. Compare
+            // rounded sizes, or the canvas is reallocated on every draw.
+            const width = Math.round(boardRect.width);
+            const height = Math.round(boardRect.height);
+            if (canvas.width !== width || canvas.height !== height) {
+                canvas.width = width;
+                canvas.height = height;
             } else {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
             }
             if (picked.length < 2) return;
-            const centers = picked.map(i => centerOf(tiles[i]));
+            const centers = picked.map(i => boxes[i]);
             ctx.beginPath();
             ctx.moveTo(centers[0].x, centers[0].y);
             for (let i = 1; i < centers.length; i++) ctx.lineTo(centers[i].x, centers[i].y);
@@ -144,14 +157,12 @@
 
         // Returns the tile under (x, y) only if inside its inner 75% hit area.
         function tileAtPoint(x, y) {
-            const el = document.elementFromPoint(x, y);
-            const tile = el ? el.closest('.tile') : null;
-            if (!tile) return null;
-            const r = tile.getBoundingClientRect();
-            const margin = 0.125;
-            const inX = x >= r.left + r.width * margin && x <= r.right - r.width * margin;
-            const inY = y >= r.top + r.height * margin && y <= r.bottom - r.height * margin;
-            return (inX && inY) ? tile : null;
+            if (!boardRect) measureBoard();
+            const bx = x - boardRect.left;
+            const by = y - boardRect.top;
+            const at = boxes.findIndex(b =>
+                Math.abs(bx - b.x) <= b.width * 0.375 && Math.abs(by - b.y) <= b.height * 0.375);
+            return at === -1 ? null : tiles[at];
         }
 
         function selectTile(tile) {
@@ -175,13 +186,13 @@
             boardEl.addEventListener('mousedown', e => {
                 const tile = e.target.closest('.tile');
                 if (!tile) return;
+                measureBoard();
                 isDragging = true;
                 dragMoved = false;
                 selectTile(tile);
             });
             boardEl.addEventListener('mousemove', e => {
                 if (!isDragging) return;
-                drawSelectionPath();
                 const tile = tileAtPoint(e.clientX, e.clientY);
                 if (!tile) return;
                 const picked = selection.indices();
@@ -197,6 +208,7 @@
             });
             boardEl.addEventListener('touchstart', e => {
                 e.preventDefault();
+                measureBoard();
                 touchMoved = false;
                 const touch = e.touches[0];
                 const el = document.elementFromPoint(touch.clientX, touch.clientY);
@@ -210,10 +222,6 @@
                 const before = selection.indices().length;
                 swipeToTile(tile);
                 if (selection.indices().length !== before) touchMoved = true;
-                if (!rafPending) {
-                    rafPending = true;
-                    requestAnimationFrame(() => { drawSelectionPath(); rafPending = false; });
-                }
             }, { passive: false });
             boardEl.addEventListener('touchend', () => {
                 if (isLocked()) return;
@@ -232,7 +240,11 @@
                 if (!insideBoard && !onKeeper) clear();
             }, { passive: true });
 
-            new ResizeObserver(() => { boardRect = boardEl.getBoundingClientRect(); }).observe(boardEl);
+            new ResizeObserver(() => {
+                measureBoard();
+                if (selection.indices().length > 0) drawSelectionPath();
+            }).observe(boardEl);
+            window.addEventListener('scroll', () => { boardRect = null; }, { passive: true });
         }
 
         function render() {
@@ -256,7 +268,7 @@
             canvas.classList.add('swipe-canvas');
             boardEl.insertBefore(canvas, boardEl.firstChild);
             ctx = canvas.getContext('2d');
-            boardRect = boardEl.getBoundingClientRect();
+            measureBoard();
             selection.clear();
         }
 
