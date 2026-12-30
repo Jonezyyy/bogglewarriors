@@ -1,7 +1,7 @@
 // Quiz page. Rules live in tietovisa-rules.js (window.TietovisaRules).
 const Rules = window.TietovisaRules;
 const API = 'https://bogglewarriors-production.up.railway.app';
-const AREAS = { suomi: 'Suomi', maantiede: 'Maantiede', historia: 'Historia', luonto: 'Luonto', tiede: 'Tiede', kulttuuri: 'Kulttuuri', musiikki: 'Musiikki', pop: 'Pop', ruoka: 'Ruoka ja juoma', kieli: 'Kieli ja sanat', myytit: 'Myytit ja uskonnot', urheilu: 'Urheilu' };
+const AREAS = { suomi: 'Suomi', maantiede: 'Maantiede', historia: 'Historia', luonto: 'Luonto', tiede: 'Tiede', kulttuuri: 'Kulttuuri', musiikki: 'Musiikki', pop: 'Pop', elokuvat: 'Elokuvat', pelit: 'Pelit', ruoka: 'Ruoka ja juoma', kieli: 'Kieli ja sanat', myytit: 'Myytit ja uskonnot', urheilu: 'Urheilu', autot: 'Autot', ysari: '90-luku' };
 const LENGTHS = [5, 10, 15];
 const PLAYED_KEY = 'bw_quiz_played';
 const HIDDEN_KEY = 'bw_quiz_hidden';
@@ -36,6 +36,8 @@ const playable = () => cards.filter(c => !readList(HIDDEN_KEY).includes(c.id));
 
 // ── Setup ──────────────────────────────────────────────────────────────
 const checkedAreas = () => [...document.querySelectorAll('#areas input:checked')].map(i => i.value);
+/** A shared card is named after the first of its areas that is in this game. */
+const areaName = card => AREAS[card.areas.find(a => gameAreas.includes(a))];
 const nameInputs = () => [...document.querySelectorAll('#names input')];
 const names = () => nameInputs().map(i => i.value.trim().slice(0, 16)).filter(Boolean);
 
@@ -69,7 +71,7 @@ function toggle(type, name, value, text, checked) {
 }
 
 function updateSetup() {
-    const available = playable().filter(c => checkedAreas().includes(c.area)).length;
+    const available = playable().filter(c => Rules.inAreas(c, checkedAreas())).length;
     // A small card set still allows one game with everything in the chosen areas.
     const lengths = LENGTHS.filter(n => n <= available);
     if (lengths.length === 0 && available > 0) lengths.push(available);
@@ -139,7 +141,7 @@ function tileFor(card, option, i, opened, closed) {
 /** Shows an earlier card of this game with its answers. Nothing can be played there. */
 function renderOld() {
     const { card, opened } = state.history[viewing];
-    $('roundInfo').textContent = `Kierros ${viewing + 1}/${state.cards.length} · ${AREAS[card.area]}`;
+    $('roundInfo').textContent = `Kierros ${viewing + 1}/${state.cards.length} · ${areaName(card)}`;
     $('question').textContent = card.question;
     $('status').replaceChildren(el('span'), el('strong', { textContent: 'Pelattu kortti' }));
     $('tiles').replaceChildren(...card.options.map((option, i) => tileFor(card, option, i, opened, true)));
@@ -176,7 +178,7 @@ function render(message = '') {
     viewing = null;
     selected = null;
     closeSheet();
-    $('roundInfo').textContent = `Kierros ${state.round + 1}/${state.cards.length} · ${AREAS[card.area]}`;
+    $('roundInfo').textContent = `Kierros ${state.round + 1}/${state.cards.length} · ${areaName(card)}`;
     $('question').textContent = card.question;
     $('scores').replaceChildren(...state.players.map((p, i) => {
         const item = el('li', { className: !roundOver && i === state.turn ? 'turn' : p.status });

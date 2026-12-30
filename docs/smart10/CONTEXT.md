@@ -48,7 +48,7 @@ Tapa, jolla kortin vaihtoehtoihin vastataan:
 - *Numero*: kullekin vaihtoehdolle annetaan luku. Käytetään vain, kun tarkan luvun voi kohtuudella tietää. Muuten kortti tehdään järjestyskorttina.
 
 **Aihealue**:
-Jokainen kortti kuuluu yhteen: Suomi, maantiede, historia, luonto, tiede (myös tekniikka), kulttuuri, musiikki, pop (elokuvat, tv, video- ja lautapelit, sarjakuvat ja netti, ei musiikkia), ruoka ja juoma, kieli ja sanat, myytit ja uskonnot tai urheilu (myös e-urheilu). Aloittaja valitsee ennen peliä, mitkä ovat mukana, vähintään kaksi.
+Kortti kuuluu yhteen tai useampaan: Suomi, maantiede, historia, luonto, tiede (myös tekniikka), kulttuuri, musiikki, pop (elokuvat, tv, pelit, sarjakuvat ja netti, ei musiikkia), elokuvat, pelit (video-, lauta- ja korttipelit sekä e-urheilu), autot (myös moottoriurheilu), 90-luku, ruoka ja juoma, kieli ja sanat, myytit ja uskonnot tai urheilu (myös e-urheilu). Aloittaja valitsee ennen peliä, mitkä ovat mukana, vähintään kaksi. Yhteinen kortti tulee peliin enintään kerran, vaikka useampi sen aihealueista olisi valittu. Jokaisessa aihealueessa on vähintään 40 korttia.
 
 **Arvio**:
 Pelaajien antama kortin arvosana 1–5 kierroksen jälkeen. Ennen uusien korttien luonnostelua luetaan arviot (`GET /quiz/ratings`) ja virheilmoitukset (`GET /quiz/reports`): hyvin arvioitujen kaltaisia tehdään lisää ja huonoimpien tyyliä vältetään. Arvosanan 1 saanut kortti voidaan poistaa korttitiedostosta.
