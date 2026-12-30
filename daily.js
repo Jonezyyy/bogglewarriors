@@ -62,6 +62,8 @@ function saveProgress() {
             date: today,
             boardLetters,
             foundWords: Array.from(foundWords.entries()),
+            gameId: playLog?.id,
+            log: playLog?.words(),
             timeLeft,
         }));
     } catch (_) { /* quota exceeded — ignore */ }
@@ -128,6 +130,18 @@ let isCountdown    = false;
 let challengeDate  = null;  // will be set from server response
 let viewingDate    = null;  // date currently shown in the results drawer
 let pollInterval   = null;
+let playLog        = null;
+
+function startPlayLog(id, words = {}) {
+    playLog = window.PlayLog?.start({
+        mode: 'daily',
+        language: 'fi',
+        letters: boardLetters,
+        id,
+        ...words,
+        duration: () => (GAME_DURATION - timeLeft) * 1000,
+    });
+}
 
 // Sounds (reuse existing assets)
 const sounds = window.Sounds.create({
@@ -170,8 +184,8 @@ async function submitWord() {
     const word = boardInput.word();
     boardInput.clear();
 
-    if (word.length < 3) { flash('Too short — min 3 letters', '#ff9900', 2000); return; }
-    if (foundWords.has(word)) { flash('Word already found!', '#ff9900', 2000); return; }
+    if (word.length < 3) { playLog?.rejected(word, 'short'); flash('Too short — min 3 letters', '#ff9900', 2000); return; }
+    if (foundWords.has(word)) { playLog?.rejected(word, 'duplicate'); flash('Word already found!', '#ff9900', 2000); return; }
 
     // Validate via server
     let result;
@@ -182,11 +196,13 @@ async function submitWord() {
         );
         result = await r.json();
     } catch {
+        playLog?.rejected(word, 'error');
         flash('Server is not responding', '#ff4444', 3000);
         return;
     }
 
     if (!result.exists) {
+        playLog?.rejected(word, 'unknown');
         flash('Not a word', '#ff4444');
         sounds.play('incorrect');
         return;
@@ -194,6 +210,7 @@ async function submitWord() {
 
     // Reject base word if its plural is already found (matches solo game behavior)
     if (result.nominativePlural && !result.isNominativePlural && foundWords.has(result.nominativePlural)) {
+        playLog?.rejected(word, 'plural');
         flash('Plural already found!', '#ff9900', 2000);
         sounds.play('incorrect');
         return;
@@ -204,6 +221,7 @@ async function submitWord() {
         isNominativePlural: result.isNominativePlural,
     });
 
+    playLog?.found(word);
     const score = calculateScore(word);
     const total = calculateTotalScore();
     totalScoreEl.textContent = total;
@@ -314,6 +332,7 @@ async function endGame() {
     if (isGameOver) return;
     clearInterval(timerInterval);
     isGameOver = true;
+    playLog?.end('finished');
     boardInput.clear();
     gameEl.classList.add('game-over');
     timerEl.textContent = "Time's up!";
@@ -713,6 +732,7 @@ async function startGame() {
     boardLetters = boardData.letters;
     startCountdown(() => {
         timeLeft = GAME_DURATION;
+        startPlayLog();
         startTimer();
         saveProgress();
     });
@@ -805,6 +825,8 @@ async function init() {
             timeLeft = progress.timeLeft;
             totalScoreEl.textContent = calculateTotalScore();
             updateFoundWordsList();
+            startPlayLog(progress.gameId,
+                progress.log ?? { found: Array.from(foundWords.keys(), word => ({ word })) });
             // Resume directly into the timer (skip welcome modal + countdown)
             startTimer();
             return;

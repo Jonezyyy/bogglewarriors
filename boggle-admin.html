@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Boggle Warriors – statistics</title>
+    <style>
+        body { font: 14px/1.4 system-ui, sans-serif; margin: 0 auto; max-width: 1100px; padding: 16px; color: #2f3432; background: #f6f3ec; }
+        input, select, button { font: inherit; padding: 6px 10px; }
+        .scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; background: #fff; }
+        th, td { padding: 5px 8px; border-bottom: 1px solid #ddd8cc; text-align: right; }
+        th { background: #ebe7dd; white-space: nowrap; }
+        th.text, td.text { text-align: left; }
+    </style>
+</head>
+<body>
+    <h1>Boggle Warriors – statistics</h1>
+    <form id="login">
+        <input type="password" id="key" placeholder="Admin key" autocomplete="current-password" required>
+        <select id="mode" aria-label="Game mode">
+            <option value="">All modes</option>
+            <option value="classic">Classic</option>
+            <option value="zen">Zen</option>
+            <option value="daily">Daily</option>
+        </select>
+        <button type="submit">Show</button>
+    </form>
+    <p id="summary" role="status"></p>
+    <div id="content" hidden>
+        <h2>Overview</h2>
+        <p>“Played out” means finished; for Zen, left with at least one word.</p>
+        <div class="scroll"><table id="modeTable"></table></div>
+        <h2>Does the board make people play again?</h2>
+        <p>Small game counts say little: telling 50 % from 60 % takes about 400 games per row.</p>
+        <div class="scroll"><table id="starTable"></table></div>
+        <h2>Coming back</h2>
+        <p>Browsers that played again on a later day, within the given number of days of their first game.</p>
+        <div class="scroll"><table id="retentionTable"></table></div>
+        <div class="scroll"><table id="dayTable"></table></div>
+        <h2>Rejected words</h2>
+        <p>“unknown” words that people keep trying may be missing from the dictionary.</p>
+        <div class="scroll"><table id="rejectedTable"></table></div>
+        <h2>Most found words</h2>
+        <div class="scroll"><table id="foundTable"></table></div>
+        <h2>Latest boards</h2>
+        <div class="scroll"><table id="boardTable"></table></div>
+    </div>
+
+    <script>
+    const API = ['localhost', '127.0.0.1'].includes(location.hostname) ? '' : 'https://bogglewarriors-production.up.railway.app';
+    const $ = id => document.getElementById(id);
+    const percent = value => (value === null ? '–' : `${value} %`);
+    const stars = value => (value ? '★'.repeat(value) : 'not rated');
+
+    // Words are typed by players, so everything goes in as text, never as HTML.
+    function table(node, columns, rows) {
+        const cell = (tag, text, isText) => {
+            const element = document.createElement(tag);
+            element.textContent = text ?? '–';
+            if (isText) element.className = 'text';
+            return element;
+        };
+        const line = cells => {
+            const tr = document.createElement('tr');
+            tr.append(...cells);
+            return tr;
+        };
+        node.replaceChildren(
+            line(columns.map(c => cell('th', c.title, c.text))),
+            ...rows.map(row => line(columns.map(c => cell('td', c.value(row), c.text)))),
+        );
+    }
+
+    function render(data) {
+        table($('modeTable'), [
+            { title: 'Mode', text: true, value: r => r.mode },
+            { title: 'Language', text: true, value: r => r.language },
+            { title: 'Games', value: r => r.games },
+            { title: 'Browsers', value: r => r.devices },
+            { title: 'Played out', value: r => percent(r.played) },
+            { title: 'Words per game', value: r => r.words },
+            { title: 'Score per game', value: r => r.score },
+        ], data.modes);
+        table($('starTable'), [
+            { title: 'Board', text: true, value: r => stars(r.stars) },
+            { title: 'Games', value: r => r.games },
+            { title: 'Played again within 30 min', value: r => `${percent(r.replayed)} of ${r.replayBase}` },
+            { title: 'Back within 7 days', value: r => `${percent(r.returned)} of ${r.weekBase}` },
+            { title: 'Quit mid-game', value: r => percent(r.quit) },
+            { title: 'Words found of possible', value: r => percent(r.share) },
+        ], data.stars);
+        table($('retentionTable'), [
+            { title: 'Within days', text: true, value: r => r.days },
+            { title: 'Browsers', value: r => r.devices },
+            { title: 'Came back', value: r => percent(r.returned) },
+        ], data.retention);
+        table($('dayTable'), [
+            { title: 'Day', text: true, value: r => r.date },
+            { title: 'Games', value: r => r.games },
+            { title: 'Browsers', value: r => r.devices },
+            { title: 'New browsers', value: r => r.newDevices },
+        ], data.days);
+        const words = [
+            { title: 'Word', text: true, value: r => r.word },
+            { title: 'Language', text: true, value: r => r.language },
+            { title: 'Times', value: r => r.count },
+            { title: 'Browsers', value: r => r.devices },
+        ];
+        table($('rejectedTable'), [...words.slice(0, 2), { title: 'Reason', text: true, value: r => r.reason }, ...words.slice(2)], data.rejected);
+        table($('foundTable'), words, data.found);
+        table($('boardTable'), [
+            { title: 'Time', text: true, value: r => new Date(r.at).toLocaleString('fi-FI') },
+            { title: 'Mode', text: true, value: r => `${r.mode} (${r.language})` },
+            { title: 'Board', text: true, value: r => r.letters.toUpperCase().match(/.{4}/g).join(' ') },
+            { title: 'Rating', text: true, value: r => stars(r.stars) },
+            { title: 'Possible', value: r => r.possibleWords },
+            { title: 'Found', value: r => r.words },
+            { title: 'Score', value: r => r.score },
+            { title: 'Status', text: true, value: r => (r.status === 'started' ? 'no result' : r.mode === 'zen' ? 'left' : r.status) },
+        ], data.boards);
+    }
+
+    async function load() {
+        const key = $('key').value;
+        $('summary').textContent = 'Loading…';
+        try {
+            const response = await fetch(`${API}/play/stats?mode=${$('mode').value}`, { headers: { 'x-admin-key': key } });
+            if (!response.ok) throw new Error(response.status === 403 ? 'Wrong key.' : `Error ${response.status}.`);
+            const data = await response.json();
+            const { games, devices, since } = data.totals;
+            const from = since ? ` since ${new Date(since).toLocaleDateString('fi-FI')}` : '';
+            $('summary').textContent = `${games} games, ${devices} browsers${from}.`;
+            $('content').hidden = false;
+            render(data);
+            sessionStorage.setItem('bw_admin_key', key);
+        } catch (err) {
+            console.error('Statistics failed:', err);
+            $('content').hidden = true;
+            $('summary').textContent = `Could not load the statistics. ${err.message}`;
+        }
+    }
+
+    $('login').addEventListener('submit', event => { event.preventDefault(); load(); });
+    $('mode').addEventListener('change', () => { if ($('key').value) load(); });
+    const saved = sessionStorage.getItem('bw_admin_key');
+    if (saved) { $('key').value = saved; load(); }
+    </script>
+</body>
+</html>

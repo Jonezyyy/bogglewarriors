@@ -10,6 +10,8 @@ scores, and mounts a date-seeded competitive mode:
 - **Stupid 10** (`tietovisa.html`, `tietovisa.js`, `tietovisa-rules.js`, `tietovisa-cards.json`, `tietovisa-server.js`): pass-and-play quiz checked in the browser; only error reports and 1–5 card ratings reach the server (`POST /quiz/report`, `POST /quiz/rating`, admin `GET /quiz/reports`, `GET /quiz/ratings`). Terms and decisions in `docs/smart10/`.
 - **Daily Challenge** (`daily.html`, `daily.js`, `daily.css`, `server-daily.js`): one shared board per Helsinki date, one submission per `uuid` per day, ranked by unique-word scoring.
 
+- **Statistics** (`log.js`, `boggle-stats.js`, `boggle-admin.html`): Timed, Zen and Daily games are logged under a random browser id (board, finished or quit, found and rejected words); the dashboard shows them to an admin. Play with friends is not logged.
+
 Front-end is plain browser JS (no bundler). `leaderboard.css` is shared styling.
 
 ## Local Interface & Invariants
@@ -18,6 +20,7 @@ Front-end is plain browser JS (no bundler). `leaderboard.css` is shared styling.
 - `server.js`: Express app. Routes: `GET /validate-word/:word`, `GET /words`, `POST /words` (admin), `POST /finnish-words` (admin), `POST /board-analysis`, `GET /leaderboard`, `GET /leaderboard/qualifies`, `POST /scores`, `GET /db-version`, `GET /daily`, `GET /daily/:date`. Exports `app`, `dictionary`, `dbReady` (Promise). Also serves the whole project directory via `express.static`.
 - `dictionary.js`: `loadDictionary(file)`, `createDictionary({ entries, fetch })` → `lookup(word, lang)`, `analyzeBoard(letters)`, `singularByPlural`. Every word check goes through it. `lookup` rejects when a word could not be checked; `/validate-word` then answers 503. The server does not start without the Finnish word list.
 - `server-daily.js`: `registerDailyRoutes(app, scoresDb, dictionary)` → `GET /daily/board`, `POST /daily/submit`, `GET /daily/leaderboard`, `GET /daily/result`.
+- `boggle-stats.js`: `registerBoggleStats(app, scoresDb, dictionary, requireAdmin)` → `POST /play/event`, admin `GET /play/stats`; `summarise(rows, now, mode)` computes the dashboard figures.
 - `dated-board.js`: `createDatedBoards({ scoresDb, dictionary, table, diceSet, seedOffset })` → `boardFor`, `isValidDate`, `closesAt`, `db`; used by `server-daily.js` with table `daily_boards`.
 - `server-utils.js`: `BOARD_SIZE`, `BOARD_CELLS`, `MAX_WORD_LENGTH`, `getScoreMode`, `normalizeBoardLetters`, `buildBoardNeighbors`, `BOARD_NEIGHBORS`, `analyzeFinnishBoard`, `getTodayHelsinki`, `generateDailyBoard`, `normalizeWordForDedup`, `computeDailyScores`.
 - `build-word-db.js`: offline script that reads `kaikki.org-dictionary-Finnish.jsonl` and writes `words.db` (`finnish_words`, `meta` with `version` and `word_count`).
@@ -28,6 +31,7 @@ Front-end is plain browser JS (no bundler). `leaderboard.css` is shared styling.
 - `dice-sets.js`: `FINNISH_DICE`, `ENGLISH_DICE`, re-exported the same way from `dice-sets.browser.js`.
 - `script.js`: timed/zen game; calls `/board-analysis`, `/leaderboard`, `/leaderboard/qualifies`, `/scores`, `/validate-word`.
 - `daily.js`: daily client; uses `localStorage` keys `bw_uuid`, `bw_nickname`, `bw_daily_<date>` (result), `bw_daily_progress_<date>`; calls `/daily/board`, `/daily/submit`, `/daily/leaderboard`.
+- `log.js`: `window.PlayLog.start(...)`, used by `script.js` and `daily.js`; keeps its browser id in `localStorage` key `bw_play_device`.
 - `.htaccess`: rewrites non-file `daily(/...)` requests to `/daily.html`.
 
 ### Invariants
@@ -46,7 +50,7 @@ Front-end is plain browser JS (no bundler). `leaderboard.css` is shared styling.
 - Dictionary data (`words.db`, opened `OPEN_READONLY`) and scores (`scores.db`) are separate databases.
 
 ## Global Side Effects
-- `scores.db` (path from `SCORES_DB_PATH`, `:memory:` under tests) tables: `scores`, `daily_boards`, `daily_submissions`, `daily_word_index`. Schema is created/migrated at startup, including a one-time copy from a legacy `words.db` (`DB_PATH`).
+- `scores.db` (path from `SCORES_DB_PATH`, `:memory:` under tests) tables: `scores`, `daily_boards`, `daily_submissions`, `daily_word_index`, `boggle_games`. Schema is created/migrated at startup, including a one-time copy from a legacy `words.db` (`DB_PATH`).
 - `words.db` tables: `finnish_words`, `meta` (created by `build-word-db.js`; no word check reads them); the `words` table read/written by `GET/POST /words` has no CREATE statement in this repo; `server.js` opens it `OPEN_READONLY`, so the admin `POST /words` and `POST /finnish-words` inserts depend on the file being writable in practice (unverified).
 - Outbound HTTP to `api.dictionaryapi.dev` for English validation.
 - Listens on `PORT` (default 3000) unless `VITEST` is set.

@@ -7,6 +7,7 @@ import { getScoreMode, normalizeBoardLetters } from './server-utils.js';
 import { loadDictionary } from './dictionary.js';
 import { registerDailyRoutes } from './server-daily.js';
 import { registerQuizRoutes } from './tietovisa-server.js';
+import { registerBoggleStats } from './boggle-stats.js';
 import { attachMultiplayer } from './multiplayer-server.js';
 
 const app = express();
@@ -216,6 +217,7 @@ export const dbReady = new Promise(resolve => { _resolveDbReady = resolve; });
 
 registerDailyRoutes(app, scoresDb, dictionary);
 registerQuizRoutes(app, scoresDb, requireAdmin);
+registerBoggleStats(app, scoresDb, dictionary, requireAdmin);
 
 // Serve daily.html for /daily/* deep-links
 app.get('/daily/:date', (req, res) => {
