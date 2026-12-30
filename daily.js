@@ -451,6 +451,9 @@ async function refreshLeaderboard() {
     updateDateNav();
 }
 
+// One to five stars.
+const RATING_LABELS = ['Very few words', 'Not many words', 'A decent number of words', 'Plenty of words', 'A lot of words'];
+
 /** Board rating as stars; left empty when the server sent none. The word count is for the leaderboard only. */
 function renderRating(el, { stars, possibleWords }, { showCount = false } = {}) {
     el.textContent = '';
@@ -463,11 +466,11 @@ function renderRating(el, { stars, possibleWords }, { showCount = false } = {}) 
             if (i > stars) star.className = 'empty';
             row.appendChild(star);
         }
-        el.append(row);
-        if (showCount) el.append(`${possibleWords} possible words`);
+        const label = RATING_LABELS[stars - 1];
+        el.append(row, showCount ? `${label} · ${possibleWords} possible` : label);
     }
     const count = showCount ? `, ${possibleWords} possible words` : '';
-    if (stars) el.setAttribute('aria-label', `Board rating ${stars} of 5${count}`);
+    if (stars) el.setAttribute('aria-label', `Board rating ${stars} of 5, ${RATING_LABELS[stars - 1]}${count}`);
     else el.removeAttribute('aria-label');
 }
 
