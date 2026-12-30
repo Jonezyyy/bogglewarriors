@@ -165,6 +165,22 @@ export function normalizeWordForDedup(word, singularByPlural) {
     return singularByPlural.get(word) ?? word;
 }
 
+/** Fewest possible words needed for 2, 3, 4 and 5 stars. */
+const STAR_MINIMUMS = [30, 44, 60, 82];
+
+/**
+ * Rate a board by how many words can be found on it: 1 star is a poor board,
+ * 5 stars an awesome one. A singular and its plural count once.
+ * @param {Array<{word: string}>} words  every findable word on the board
+ * @param {Map<string,string>} singularByPlural
+ * @returns {{possibleWords: number, stars: number}}
+ */
+export function rateBoard(words, singularByPlural) {
+    const possibleWords = new Set(words.map(w => normalizeWordForDedup(w.word, singularByPlural))).size;
+    const stars = 1 + STAR_MINIMUMS.filter(min => possibleWords >= min).length;
+    return { possibleWords, stars };
+}
+
 /**
  * Count, for every normalized word, how many different submissions contain it.
  * A submission counts once per normalized word, so a player who found both

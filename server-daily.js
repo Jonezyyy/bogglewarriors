@@ -11,6 +11,7 @@ import {
     countOwnersByNormalizedWord,
     annotateWords,
     calculateWordScore,
+    rateBoard,
 } from './server-utils.js';
 
 
@@ -48,6 +49,7 @@ export function registerDailyRoutes(app, scoresDb, dictionary) {
                 closesAt: challengeClosesAt(board.date),
                 totalBoardWords: board.analyzedWords.totalWords,
                 maxScore: board.analyzedWords.maxScore,
+                ...rateBoard(board.analyzedWords.words, singularByPlural),
             });
         } catch (err) {
             console.error('GET /daily/board error:', err.message);
@@ -180,8 +182,15 @@ export function registerDailyRoutes(app, scoresDb, dictionary) {
                 return base;
             });
 
+            // Read only: browsing to a date must not create a board for it.
+            const stored = await dbGet('SELECT analyzed_words FROM daily_boards WHERE date = ?', [date]);
+            const rating = stored
+                ? rateBoard(JSON.parse(stored.analyzed_words).words, singularByPlural)
+                : null;
+
             res.json({
                 date,
+                ...rating,
                 isClosed: date < today,
                 playerCount: submissions.length,
                 entries,

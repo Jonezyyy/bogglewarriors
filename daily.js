@@ -97,6 +97,7 @@ const resultsOverlay   = document.getElementById('resultsOverlay');
 const playersList      = document.getElementById('players-list');
 const resultsSummaryEl = document.getElementById('results-summary');
 const resultsDateEl    = document.getElementById('results-date');
+const resultsRatingEl  = document.getElementById('results-rating');
 const prevDayBtn       = document.getElementById('prevDayBtn');
 const nextDayBtn       = document.getElementById('nextDayBtn');
 const playingAsLabel   = document.getElementById('playing-as-label');
@@ -442,11 +443,39 @@ async function refreshLeaderboard() {
     try {
         const r = await fetch(`${API}/daily/leaderboard?date=${date}&includeWords=true`);
         const data = await r.json();
+        renderRating(resultsRatingEl, data);
         renderPlayers(data.entries || []);
     } catch (err) {
         console.error('Leaderboard poll error:', err);
     }
     updateDateNav();
+}
+
+/** Board rating as stars; left empty when the server sent none. */
+function renderRating(el, { stars, possibleWords }) {
+    el.textContent = '';
+    if (stars) {
+        const row = document.createElement('span');
+        row.className = 'stars';
+        for (let i = 1; i <= 5; i++) {
+            const star = document.createElement('span');
+            star.textContent = '★';
+            if (i > stars) star.className = 'empty';
+            row.appendChild(star);
+        }
+        el.append(row, `${possibleWords} possible words`);
+    }
+    if (stars) el.setAttribute('aria-label', `Board rating ${stars} of 5, ${possibleWords} possible words`);
+    else el.removeAttribute('aria-label');
+}
+
+/** Show today's rating in the modals that come before the game. */
+async function showTodaysRating() {
+    try {
+        const r = await fetch(`${API}/daily/board`);
+        const data = await r.json();
+        document.querySelectorAll('.modal .board-rating').forEach(el => renderRating(el, data));
+    } catch (_) { /* the rating is optional */ }
 }
 
 function updateDateNav() {
@@ -463,6 +492,7 @@ prevDayBtn.addEventListener('click', async () => {
     resultsSummaryEl.textContent = '';
     playingAsLabel.textContent = '';
     playersList.innerHTML = '';
+    resultsRatingEl.textContent = '';
     await refreshLeaderboard();
 });
 
@@ -487,6 +517,7 @@ nextDayBtn.addEventListener('click', async () => {
         playingAsLabel.textContent = '';
     }
     playersList.innerHTML = '';
+    resultsRatingEl.textContent = '';
     await refreshLeaderboard();
 });
 
@@ -781,6 +812,7 @@ async function init() {
     // First time today — show the board behind the modal immediately
     renderBoard(rollDice(FINNISH_DICE));
     gameEl.classList.remove('hidden');
+    showTodaysRating();
 
     if (!getNickname()) {
         showOverlay(nicknameOverlay);

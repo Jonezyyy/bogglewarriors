@@ -252,3 +252,19 @@ describe('analyzeFinnishBoard', () => {
         expect(result.words).toEqual([]);
     });
 });
+
+import { rateBoard } from '../../server-utils.js';
+
+describe('rateBoard', () => {
+    const words = n => Array.from({ length: n }, (_, i) => ({ word: `sana${i}` }));
+
+    it.each([[0, 1], [29, 1], [30, 2], [43, 2], [44, 3], [59, 3], [60, 4], [81, 4], [82, 5]])(
+        'gives %i words %i stars', (count, stars) => {
+            expect(rateBoard(words(count), new Map())).toEqual({ possibleWords: count, stars });
+        });
+
+    it('counts a singular and its plural once', () => {
+        const plural = new Map([['talot', 'talo']]);
+        expect(rateBoard([{ word: 'talo' }, { word: 'talot' }], plural).possibleWords).toBe(1);
+    });
+});

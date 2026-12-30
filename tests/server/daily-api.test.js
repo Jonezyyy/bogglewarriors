@@ -39,6 +39,22 @@ describe('GET /daily/board', () => {
         expect(typeof res.body.closesAt).toBe('string');
         expect(typeof res.body.totalBoardWords).toBe('number');
         expect(typeof res.body.maxScore).toBe('number');
+        expect(res.body.possibleWords).toBeGreaterThan(0);
+        expect([1, 2, 3, 4, 5]).toContain(res.body.stars);
+    });
+
+    it('gives the leaderboard the same rating as the board', async () => {
+        const board = await request(app).get('/daily/board?date=2026-01-01');
+        const res = await request(app).get('/daily/leaderboard?date=2026-01-01');
+        expect(res.body.stars).toBe(board.body.stars);
+        expect(res.body.possibleWords).toBe(board.body.possibleWords);
+    });
+
+    it('does not rate, or create, a board nobody has opened', async () => {
+        const first = await request(app).get('/daily/leaderboard?date=1999-01-01');
+        expect(first.body.stars).toBeUndefined();
+        const again = await request(app).get('/daily/leaderboard?date=1999-01-01');
+        expect(again.body.stars).toBeUndefined();
     });
 
     it('returns a board for an explicit past date', async () => {
