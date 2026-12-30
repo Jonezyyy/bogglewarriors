@@ -71,7 +71,9 @@ function toggle(type, name, value, text, checked) {
 }
 
 function updateSetup() {
-    const available = playable().filter(c => Rules.inAreas(c, checkedAreas())).length;
+    // Before anything is chosen the lengths are counted from every card.
+    const areas = checkedAreas().length ? checkedAreas() : Object.keys(AREAS);
+    const available = playable().filter(c => Rules.inAreas(c, areas)).length;
     // A small card set still allows one game with everything in the chosen areas.
     const lengths = LENGTHS.filter(n => n <= available);
     if (lengths.length === 0 && available > 0) lengths.push(available);
@@ -87,7 +89,7 @@ function updateSetup() {
 async function init() {
     const saved = readList(NAMES_KEY);
     (saved.length >= 1 ? saved.slice(0, 8) : ['', '']).forEach(name => addNameRow(name));
-    $('areas').append(...Object.entries(AREAS).map(([value, text]) => toggle('checkbox', 'area', value, text, true)));
+    $('areas').append(...Object.entries(AREAS).map(([value, text]) => toggle('checkbox', 'area', value, text, false)));
     try {
         const response = await fetch('tietovisa-cards.json');
         if (!response.ok) throw new Error(response.status);
