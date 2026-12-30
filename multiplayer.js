@@ -33,14 +33,12 @@
     let noticeTimer = null;
     let avatar = Number(localStorage.getItem('bw_avatar')) || 0;
 
-    const sounds = {
-        tap: new Audio('sounds/tap.m4a'),
-        correct: new Audio('sounds/correct_answer.mp3'),
-        wrong: new Audio('sounds/incorrect_answer.mp3'),
-        timeUp: new Audio('sounds/time_up.mp3'),
-    };
-    sounds.tap.volume = 0.5;
-    const play = sound => { sound.currentTime = 0; sound.play().catch(() => {}); };
+    const sounds = window.Sounds.create({
+        tap: { src: 'sounds/tap.m4a', volume: 0.5 },
+        correct: { src: 'sounds/correct_answer.mp3' },
+        wrong: { src: 'sounds/incorrect_answer.mp3' },
+        timeUp: { src: 'sounds/time_up.mp3' },
+    });
 
     /** Small DOM builder; player names only ever go in as text. */
     function el(tag, props = {}, ...children) {
@@ -157,7 +155,7 @@
             boardInput.clear();
             $('game').classList.add('game-over');
             $('selected-word').textContent = "Time's up!";
-            if (phaseChanged) play(sounds.timeUp);
+            if (phaseChanged) sounds.play('timeUp');
         } else renderResults();
     }
 
@@ -218,7 +216,7 @@
         isLocked: () => state?.phase !== 'playing',
         isOver: () => state?.phase !== 'playing',
         onSwipeEnd: () => submitWord(),
-        onTileAdded: () => play(sounds.tap),
+        onTileAdded: () => sounds.play('tap'),
         keepSelectionOn: '#submitWord',
     });
 
@@ -255,10 +253,10 @@
         if (state?.phase !== 'playing') return;
         if (ok) {
             flash(`+${calculateScore(word)} ${word.toUpperCase()}`, '#00dd00');
-            play(sounds.correct);
+            sounds.play('correct');
         } else {
             flash(WORD_ERRORS[reason] ?? 'Not accepted', '#ff4444');
-            play(sounds.wrong);
+            sounds.play('wrong');
         }
     }
 

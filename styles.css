@@ -631,28 +631,29 @@ button.mode-card {
     animation: shuffleShake 0.3s both infinite;
 }
 
-@keyframes scale {
-    10%  { background-color: #16c65b; transform: scale(0.9); }
-    50%  { background-color: #16c65b; transform: scale(1.1); }
-    90%  { background-color: #16c65b; }
-    100% { background-color: #16c65b; transform: scale(1); }
+/* Result flashes: the colour is fixed and only the transform moves, because an
+   animated background colour repaints the tile on every frame. */
+@keyframes correctWordPop {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.1); }
 }
 
-.correct-word {
-    animation: scale 0.3s ease forwards;
+.tile.correct-word {
+    background-color: #16c65b;
+    box-shadow: 0 6px 0 #0d8a3e, 0 9px 14px rgba(0, 0, 0, 0.22);
+    animation: correctWordPop 0.3s ease;
 }
 
 @keyframes invalidWordShake {
-    0%   { background-color: #d96a00; transform: translateX(0); }
-    25%  { background-color: #d96a00; transform: translateX(-5px); }
-    30%  { background-color: #ff4444; transform: translateX(-5px); }
-    50%  { background-color: #ff4444; transform: translateX(5px); }
-    75%  { background-color: #d96a00; transform: translateX(-5px); }
-    100% { background-color: #d96a00; transform: translateX(0); }
+    0%, 100% { transform: translateX(0); }
+    25%, 75% { transform: translateX(-5px); }
+    50%      { transform: translateX(5px); }
 }
 
-.invalid-word {
-    animation: invalidWordShake 0.3s ease forwards;
+.tile.invalid-word {
+    background-color: #ff4444;
+    box-shadow: 0 6px 0 #b32020, 0 9px 14px rgba(0, 0, 0, 0.22);
+    animation: invalidWordShake 0.3s ease;
 }
 
 @keyframes pointsPopup {
