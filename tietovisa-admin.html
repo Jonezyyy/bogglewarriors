@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Stupid 10 – tilastot</title>
+    <style>
+        body { font: 14px/1.4 system-ui, sans-serif; margin: 0 auto; max-width: 1200px; padding: 16px; color: #2f3432; background: #f6f3ec; }
+        input, select, button { font: inherit; padding: 6px 10px; }
+        .scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; background: #fff; }
+        th, td { padding: 5px 8px; border-bottom: 1px solid #ddd8cc; text-align: right; vertical-align: top; }
+        th { background: #ebe7dd; cursor: pointer; white-space: nowrap; }
+        th.text, td.text { text-align: left; }
+        tr.card { cursor: pointer; }
+        td.detail { background: #f6f3ec; text-align: left; }
+        td.detail table { width: auto; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Stupid 10 – tilastot</h1>
+    <form id="login">
+        <input type="password" id="key" placeholder="Ylläpitäjän avain" autocomplete="current-password" required>
+        <button type="submit">Näytä</button>
+    </form>
+    <p id="summary" role="status"></p>
+    <div id="content" hidden>
+        <h2>Aihealueet</h2>
+        <p>Kahden aihealueen kortti lasketaan molempiin.</p>
+        <div class="scroll"><table id="areaTable"></table></div>
+        <h2>Kortit</h2>
+        <p>
+            <select id="area" aria-label="Aihealue"></select>
+            <input type="search" id="search" placeholder="Hae kysymystä tai tunnusta">
+        </p>
+        <div class="scroll"><table id="cardTable"></table></div>
+    </div>
+
+    <script src="tietovisa-rules.js?v=5"></script>
+    <script>
+    const { AREAS } = window.TietovisaRules;
+    const API = ['localhost', '127.0.0.1'].includes(location.hostname) ? '' : 'https://bogglewarriors-production.up.railway.app';
+    const $ = id => document.getElementById(id);
+    // Reports are written by players, so everything goes in as text, never as HTML.
+    const el = (tag, props = {}, ...children) => {
+        const node = Object.assign(document.createElement(tag), props);
+        node.append(...children);
+        return node;
+    };
+    const percent = (part, whole) => (whole ? Math.round(100 * part / whole) : null);
+    const shown = value => (value ?? '–');
+
+    let rows = [];
+    let options = new Map();
+    let reports = new Map();
+
+    /** A table that sorts by the column whose heading is pressed. */
+    function table(node, columns, data, state, detail) {
+        const column = columns[state.column];
+        const sorted = [...data].sort((a, b) => {
+            const x = column.value(a), y = column.value(b);
+            // Missing values stay last in both directions.
+            if (x === null || y === null) return (x === null) - (y === null);
+            return state.direction * (typeof x === 'string' ? x.localeCompare(y, 'fi', { numeric: true }) : x - y);
+        });
+        const head = el('tr', {}, ...columns.map((c, i) => {
+            const arrow = i === state.column ? (state.direction > 0 ? ' ▲' : ' ▼') : '';
+            const th = el('th', { className: c.text ? 'text' : '' }, c.title + arrow);
+            th.addEventListener('click', () => {
+                state.direction = i === state.column ? -state.direction : (c.text ? 1 : -1);
+                state.column = i;
+                table(node, columns, data, state, detail);
+            });
+            return th;
+        }));
+        node.replaceChildren(head, ...sorted.map(row => {
+            const tr = el('tr', {}, ...columns.map(c => el('td', { className: c.text ? 'text' : '' }, String(shown(c.value(row))))));
+            if (detail) {
+                tr.className = 'card';
+                tr.addEventListener('click', () => {
+                    if (tr.nextElementSibling?.dataset.detail) return tr.nextElementSibling.remove();
+                    const cell = el('td', { className: 'detail', colSpan: columns.length }, ...detail(row));
+                    const extra = el('tr', {}, cell);
+                    extra.dataset.detail = '1';
+                    tr.after(extra);
+                });
+            }
+            return tr;
+        }));
+    }
+
+    const CARD_COLUMNS = [
+        { title: 'Kortti', text: true, value: r => r.id },
+        { title: 'Kysymys', text: true, value: r => r.question },
+        { title: 'Aihealueet', text: true, value: r => r.areas.map(a => AREAS[a]).join(', ') },
+        { title: 'Näytöt', value: r => r.shows },
+        { title: 'Selaimet', value: r => r.devices },
+        { title: 'Vastaukset', value: r => r.answers },
+        { title: 'Oikein %', value: r => percent(r.correct, r.answers) },
+        { title: 'Passit', value: r => r.passes },
+        { title: 'Vaihdot', value: r => r.swaps },
+        { title: 'Vastausaika s', value: r => (r.answer_ms == null ? null : Math.round(r.answer_ms / 100) / 10) },
+        { title: 'Arvio', value: r => r.average },
+        { title: 'Arvioita', value: r => r.ratings },
+        { title: 'Ilmoitukset', value: r => (reports.get(r.id) ?? []).length },
+    ];
+    const cardSort = { column: 3, direction: -1 };
+
+    function cardDetail(card) {
+        const stats = options.get(card.id) ?? new Map();
+        const answerRows = card.options.map(o => {
+            const s = stats.get(o.text);
+            return el('tr', {}, el('td', { className: 'text' }, o.text), el('td', { className: 'text' }, String(o.answer)),
+                el('td', {}, String(s?.answers ?? 0)), el('td', {}, String(shown(percent(s?.correct, s?.answers)))));
+        });
+        const head = el('tr', {}, ...['Vaihtoehto', 'Oikea vastaus', 'Vastaukset', 'Oikein %'].map(t => el('th', {}, t)));
+        const notes = (reports.get(card.id) ?? []).map(r => el('li', {}, r.message));
+        return [el('table', {}, head, ...answerRows), ...(notes.length ? [el('ul', {}, ...notes)] : [])];
+    }
+
+    function renderCards() {
+        const area = $('area').value;
+        const text = $('search').value.trim().toLowerCase();
+        const list = rows.filter(r => (!area || r.areas.includes(area))
+            && (!text || `${r.id} ${r.question}`.toLowerCase().includes(text)));
+        table($('cardTable'), CARD_COLUMNS, list, cardSort, cardDetail);
+    }
+
+    function renderAreas(stats) {
+        const list = Object.entries(AREAS).map(([id, name]) => {
+            const cards = rows.filter(r => r.areas.includes(id));
+            const sum = key => cards.reduce((total, r) => total + r[key], 0);
+            return {
+                name, cards: cards.length, unseen: cards.filter(r => !r.shows).length,
+                games: stats.areas[id]?.games ?? 0, finished: stats.areas[id]?.finished ?? 0,
+                shows: sum('shows'), answers: sum('answers'), correct: sum('correct'), passes: sum('passes'), swaps: sum('swaps'),
+            };
+        });
+        table($('areaTable'), [
+            { title: 'Aihealue', text: true, value: r => r.name },
+            { title: 'Valittu peleihin', value: r => r.games },
+            { title: 'Osuus peleistä %', value: r => percent(r.games, stats.totals.games) },
+            { title: 'Loppuun pelattu %', value: r => percent(r.finished, r.games) },
+            { title: 'Kortteja', value: r => r.cards },
+            { title: 'Näkemättä', value: r => r.unseen },
+            { title: 'Näytöt', value: r => r.shows },
+            { title: 'Oikein %', value: r => percent(r.correct, r.answers) },
+            { title: 'Passit', value: r => r.passes },
+            { title: 'Vaihdot', value: r => r.swaps },
+        ], list, { column: 1, direction: -1 });
+    }
+
+    async function load(key) {
+        const get = async path => {
+            const response = await fetch(`${API}${path}`, { headers: { 'x-admin-key': key } });
+            if (!response.ok) throw new Error(response.status === 403 ? 'Väärä avain.' : `Virhe ${response.status}.`);
+            return response.json();
+        };
+        $('summary').textContent = 'Ladataan…';
+        try {
+            const [cards, stats, ratings, reportRows] = await Promise.all([
+                fetch('tietovisa-cards.json').then(r => r.json()),
+                get('/quiz/stats'), get('/quiz/ratings'), get('/quiz/reports'),
+            ]);
+            const byCard = new Map(stats.cards.map(r => [r.card_id, r]));
+            const rated = new Map(ratings.map(r => [r.card_id, r]));
+            options = new Map();
+            for (const o of stats.options) {
+                if (!options.has(o.card_id)) options.set(o.card_id, new Map());
+                options.get(o.card_id).set(o.option, o);
+            }
+            reports = new Map();
+            for (const r of reportRows) reports.set(r.card_id, [...(reports.get(r.card_id) ?? []), r]);
+            rows = cards.map(card => ({
+                shows: 0, devices: 0, answers: 0, correct: 0, passes: 0, swaps: 0, answer_ms: null,
+                ...byCard.get(card.id), ...card,
+                average: rated.get(card.id)?.average ?? null, ratings: rated.get(card.id)?.count ?? 0,
+            }));
+            const { events, limit, games, devices, since } = stats.totals;
+            const from = since ? `, alkaen ${new Date(since).toLocaleDateString('fi-FI')}` : '';
+            $('summary').textContent = `${games ?? 0} peliä, ${devices} selainta, ${events}/${limit} tapahtumaa${from}.`;
+            $('content').hidden = false;
+            renderAreas(stats);
+            renderCards();
+            sessionStorage.setItem('bw_admin_key', key);
+        } catch (err) {
+            console.error('Statistics failed:', err);
+            $('content').hidden = true;
+            $('summary').textContent = `Tilastojen haku epäonnistui. ${err.message}`;
+        }
+    }
+
+    $('area').append(el('option', { value: '' }, 'Kaikki aihealueet'),
+        ...Object.entries(AREAS).map(([value, name]) => el('option', { value }, name)));
+    $('area').addEventListener('change', renderCards);
+    $('search').addEventListener('input', renderCards);
+    $('login').addEventListener('submit', event => { event.preventDefault(); load($('key').value); });
+    const saved = sessionStorage.getItem('bw_admin_key');
+    if (saved) load(saved);
+    </script>
+</body>
+</html>
