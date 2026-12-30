@@ -33,8 +33,8 @@ describe('play log', () => {
 
         const body = await stats();
         expect(body.totals).toMatchObject({ games: 1, devices: 1 });
-        expect(body.found).toEqual([{ word, count: 1, devices: 1 }]);
-        expect(body.rejected).toEqual([{ word: 'qqq', reason: 'unknown', count: 1, devices: 1 }]);
+        expect(body.found).toEqual([{ word, language: 'fi', count: 1, devices: 1 }]);
+        expect(body.rejected).toEqual([{ word: 'qqq', language: 'fi', reason: 'unknown', count: 1, devices: 1 }]);
         expect(body.boards[0]).toMatchObject({ mode: 'classic', words: 1, status: 'finished', letters: LETTERS.join('') });
         expect([1, 2, 3, 4, 5]).toContain(body.boards[0].stars);
     });
@@ -80,6 +80,21 @@ describe('summarise', () => {
     it('leaves open windows out', () => {
         const [level] = summarise([game('a', now - 2 * MINUTE, { status: 'started', ended_at: null })], now).stars;
         expect(level).toMatchObject({ replayBase: 0, replayed: null, weekBase: 0, quit: null });
+    });
+
+    it('splits games by mode and language, leaving out empty Zen games', () => {
+        const then = now - DAY;
+        const result = summarise([
+            game('a', then, { mode: 'zen', language: 'fi', status: 'quit', word_count: 4, score: 6 }),
+            game('b', then, { mode: 'zen', language: 'fi', word_count: 0, score: 0 }),
+            game('c', then, { language: 'en', score: 12, rejected: '[{"word":"abc","reason":"unknown"}]' }),
+        ], now);
+        expect(result.modes).toEqual([
+            { mode: 'zen', language: 'fi', games: 2, devices: 2, played: 50, words: 4, score: 6 },
+            { mode: 'classic', language: 'en', games: 1, devices: 1, played: 100, words: 10, score: 12 },
+        ]);
+        expect(result.rejected[0]).toMatchObject({ word: 'abc', language: 'en' });
+        expect(result.stars[0].share).toBe(14);
     });
 
     it('counts a follow-up in another mode', () => {

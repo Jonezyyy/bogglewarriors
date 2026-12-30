@@ -63,6 +63,7 @@ function saveProgress() {
             boardLetters,
             foundWords: Array.from(foundWords.entries()),
             gameId: playLog?.id,
+            log: playLog?.words(),
             timeLeft,
         }));
     } catch (_) { /* quota exceeded — ignore */ }
@@ -131,13 +132,13 @@ let viewingDate    = null;  // date currently shown in the results drawer
 let pollInterval   = null;
 let playLog        = null;
 
-function startPlayLog(id, words) {
+function startPlayLog(id, words = {}) {
     playLog = window.PlayLog?.start({
         mode: 'daily',
         language: 'fi',
         letters: boardLetters,
         id,
-        words,
+        ...words,
         duration: () => (GAME_DURATION - timeLeft) * 1000,
     });
 }
@@ -824,7 +825,8 @@ async function init() {
             timeLeft = progress.timeLeft;
             totalScoreEl.textContent = calculateTotalScore();
             updateFoundWordsList();
-            startPlayLog(progress.gameId, Array.from(foundWords.keys()));
+            startPlayLog(progress.gameId,
+                progress.log ?? { found: Array.from(foundWords.keys(), word => ({ word })) });
             // Resume directly into the timer (skip welcome modal + countdown)
             startTimer();
             return;

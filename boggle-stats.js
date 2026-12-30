@@ -67,7 +67,16 @@ export function summarise(rows, now, mode = null) {
             if (!stars.has(key)) stars.set(key, blank());
             const bucket = stars.get(key);
             bucket.games++;
-            modes.set(game.mode, (modes.get(game.mode) ?? 0) + 1);
+            const modeKey = `${game.mode} ${game.language}`;
+            if (!modes.has(modeKey)) {
+                modes.set(modeKey, {
+                    mode: game.mode, language: game.language, games: 0, devices: new Set(),
+                    played: 0, words: 0, score: 0,
+                });
+            }
+            const split = modes.get(modeKey);
+            split.games++;
+            split.devices.add(device);
             if (!days.has(game.day)) days.set(game.day, { games: 0, devices: new Set(), fresh: new Set() });
             const day = days.get(game.day);
             day.games++;
@@ -90,14 +99,26 @@ export function summarise(rows, now, mode = null) {
                 bucket.quitBase++;
                 if (game.status !== 'finished') bucket.quit++;
             }
-            if (game.status === 'finished' && game.possible_words) {
-                bucket.shareBase++;
-                bucket.share += game.word_count / game.possible_words;
+            // Leaving is how Zen ends, but one left without a word was not played.
+            const played = game.mode === 'zen'
+                ? game.status !== 'started' && game.word_count > 0
+                : game.status === 'finished';
+            if (played) {
+                split.played++;
+                split.words += game.word_count;
+                split.score += game.score;
+                if (game.possible_words) {
+                    bucket.shareBase++;
+                    bucket.share += game.word_count / game.possible_words;
+                }
             }
 
-            for (const { word } of JSON.parse(game.found ?? '[]')) addWord(found, word, { word }, device);
+            const { language } = game;
+            for (const { word } of JSON.parse(game.found ?? '[]')) {
+                addWord(found, `${language} ${word}`, { word, language }, device);
+            }
             for (const { word, reason } of JSON.parse(game.rejected ?? '[]')) {
-                addWord(rejected, `${reason} ${word}`, { word, reason }, device);
+                addWord(rejected, `${language} ${reason} ${word}`, { word, language, reason }, device);
             }
         });
     }
@@ -131,7 +152,15 @@ export function summarise(rows, now, mode = null) {
             devices: devices.size,
             since: counted.length ? Math.min(...counted.map(g => g.started_at)) : null,
         },
-        modes: Object.fromEntries(modes),
+        modes: [...modes.values()].sort((a, b) => b.games - a.games).map(m => ({
+            mode: m.mode,
+            language: m.language,
+            games: m.games,
+            devices: m.devices.size,
+            played: percent(m.played, m.games),
+            words: m.played ? Math.round(10 * m.words / m.played) / 10 : null,
+            score: m.played ? Math.round(10 * m.score / m.played) / 10 : null,
+        })),
         stars: [...stars].sort(([a], [b]) => a - b).map(([rating, b]) => ({
             stars: rating || null,
             games: b.games,

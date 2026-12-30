@@ -29,6 +29,9 @@
     </form>
     <p id="summary" role="status"></p>
     <div id="content" hidden>
+        <h2>Overview</h2>
+        <p>“Played out” means finished; for Zen, left with at least one word.</p>
+        <div class="scroll"><table id="modeTable"></table></div>
         <h2>Does the board make people play again?</h2>
         <p>Small game counts say little: telling 50 % from 60 % takes about 400 games per row.</p>
         <div class="scroll"><table id="starTable"></table></div>
@@ -71,6 +74,15 @@
     }
 
     function render(data) {
+        table($('modeTable'), [
+            { title: 'Mode', text: true, value: r => r.mode },
+            { title: 'Language', text: true, value: r => r.language },
+            { title: 'Games', value: r => r.games },
+            { title: 'Browsers', value: r => r.devices },
+            { title: 'Played out', value: r => percent(r.played) },
+            { title: 'Words per game', value: r => r.words },
+            { title: 'Score per game', value: r => r.score },
+        ], data.modes);
         table($('starTable'), [
             { title: 'Board', text: true, value: r => stars(r.stars) },
             { title: 'Games', value: r => r.games },
@@ -92,10 +104,11 @@
         ], data.days);
         const words = [
             { title: 'Word', text: true, value: r => r.word },
+            { title: 'Language', text: true, value: r => r.language },
             { title: 'Times', value: r => r.count },
             { title: 'Browsers', value: r => r.devices },
         ];
-        table($('rejectedTable'), [words[0], { title: 'Reason', text: true, value: r => r.reason }, ...words.slice(1)], data.rejected);
+        table($('rejectedTable'), [...words.slice(0, 2), { title: 'Reason', text: true, value: r => r.reason }, ...words.slice(2)], data.rejected);
         table($('foundTable'), words, data.found);
         table($('boardTable'), [
             { title: 'Time', text: true, value: r => new Date(r.at).toLocaleString('fi-FI') },
@@ -105,7 +118,7 @@
             { title: 'Possible', value: r => r.possibleWords },
             { title: 'Found', value: r => r.words },
             { title: 'Score', value: r => r.score },
-            { title: 'Status', text: true, value: r => (r.status === 'started' ? 'no result' : r.status) },
+            { title: 'Status', text: true, value: r => (r.status === 'started' ? 'no result' : r.mode === 'zen' ? 'left' : r.status) },
         ], data.boards);
     }
 

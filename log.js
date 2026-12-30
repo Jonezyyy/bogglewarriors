@@ -37,22 +37,21 @@
     }
 
     /**
-     * Begin logging a game. `id` and `words` carry on a resumed one; `duration`
-     * returns the milliseconds played, when the game has a clock of its own.
+     * Begin logging a game. `id`, `found` and `rejected` carry on a resumed one;
+     * `duration` returns the milliseconds played, when the game has a clock of its own.
      */
-    function start({ mode, language, letters, group = false, id = randomId(), words = [], duration }) {
+    function start({ mode, language, letters, group = false, id = randomId(), found = [], rejected = [], duration }) {
         const startedAt = Date.now();
         const device = deviceId();
-        const found = words.map(word => ({ word }));
-        const rejected = [];
-        const elapsed = () => Date.now() - startedAt;
+        // A resumed game's word times carry on from what was already played.
+        const playedBefore = duration ? duration() : 0;
+        const elapsed = () => playedBefore + Date.now() - startedAt;
 
         const report = status => send({
             type: 'end',
             device,
             gameId: id,
-            // Zen has no end of its own: leaving it is how it finishes.
-            status: mode === 'zen' ? 'finished' : status,
+            status,
             durationMs: Math.round(duration ? duration() : elapsed()),
             found,
             rejected,
@@ -63,11 +62,13 @@
         const game = {
             id,
             report,
+            words: () => ({ found, rejected }),
             found(word) { found.push({ word, ms: elapsed() }); },
             rejected(word, reason) { rejected.push({ word, reason, ms: elapsed() }); },
             end(status) {
                 if (!open.delete(game)) return;
-                report(status);
+                // Zen has no end of its own: leaving it is how it finishes.
+                report(mode === 'zen' ? 'finished' : status);
             },
         };
         open.add(game);
