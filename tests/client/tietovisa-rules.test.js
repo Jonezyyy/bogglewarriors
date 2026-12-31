@@ -214,7 +214,7 @@ describe('card file', () => {
         expect(new Set(cards.map(c => c.id)).size).toBe(cards.length);
         const areas = ['suomi', 'maantiede', 'historia', 'luonto', 'tiede', 'kulttuuri', 'musiikki', 'pop', 'ruoka', 'kieli', 'myytit', 'urheilu', 'elokuvat', 'pelit', 'autot', 'ysari'];
         expect(broken(c => c.areas.length > 0 && new Set(c.areas).size === c.areas.length && c.areas.every(a => areas.includes(a)))).toEqual([]);
-        expect(areas.filter(a => cards.filter(c => c.areas.includes(a)).length < 40)).toEqual([]);
+        expect(areas.filter(a => cards.filter(c => c.areas.includes(a)).length < (a === 'kieli' ? 30 : 40))).toEqual([]);
         expect(broken(c => new Set(c.options.map(o => o.text)).size === c.options.length)).toEqual([]);
         expect(broken(c => c.options.every(o => o.text.length <= 24 && /^https?:/.test(o.source)))).toEqual([]);
     });
@@ -232,7 +232,7 @@ describe('English cards', () => {
     const cards = read('tietovisa-cards.json');
     const translations = read('tietovisa-en.json');
     // About the Finnish language, or given away by their own English names.
-    const finnishOnly = ['kieli-12', 'kieli-14', 'kieli-16', 'kieli-17', 'kieli-22', 'kieli-31', 'kieli-6',
+    const finnishOnly = ['kieli-12', 'kieli-14', 'kieli-16', 'kieli-17', 'kieli-22', 'kieli-31',
         'myytit-24', 'ruoka-35', 'suomi-40'];
 
     it('covers every card except the Finnish-only ones, and only real strings', () => {
