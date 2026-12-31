@@ -26,6 +26,23 @@ describe('quiz rules', () => {
         expect(s.roundOver).toBe(true);
     });
 
+    it('names the leaders only once someone has banked points', () => {
+        const s = game(['A', 'B']);
+        R.guess(s, 0, 1);
+        expect(R.leaders(s)).toEqual([]);
+        R.guess(s, 1, 2);
+        R.pass(s);
+        expect(R.leaders(s).map(p => p.name)).toEqual(['A']);
+        R.pass(s);
+        expect(R.leaders(s).map(p => p.name)).toEqual(['A', 'B']);
+    });
+
+    it('has a background drawing for every area', () => {
+        for (const area of Object.keys(R.AREAS)) {
+            expect(readFileSync(`images/areas/${area}.svg`, 'utf8')).toContain('<svg');
+        }
+    });
+
     it('banks for everyone still in once all options are open', () => {
         const s = game(['A', 'B']);
         for (let i = 0; i < 10; i++) R.guess(s, i, i + 1);

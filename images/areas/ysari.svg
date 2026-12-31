@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="180" viewBox="0 0 200 180">
+<rect width="200" height="180" fill="#f4ebf2"/>
+<g fill="none" stroke="#8f5c86" stroke-opacity=".2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(14 14) rotate(-10 20 20)"><rect x="3" y="9" width="34" height="23" rx="3"/><circle cx="13" cy="20" r="3.5"/><circle cx="27" cy="20" r="3.5"/><path d="M16.5 20h7M10 32l3-5h14l3 5M9 13h22"/></g>
+<g transform="translate(82 30) rotate(12 20 20)"><path d="M5 5h25l5 5v25H5zM12 5v10h14V5M22 8v4"/><rect x="10" y="22" width="20" height="13" rx="1"/></g>
+<g transform="translate(148 12) rotate(-6 20 20)"><path d="M4 14l6-7 6 7 6-7 6 7 6-7M4 27l6-7 6 7 6-7 6 7 6-7"/></g>
+<g transform="translate(44 82) rotate(8 20 20)"><path d="M4 14l6-7 6 7 6-7 6 7 6-7M4 27l6-7 6 7 6-7 6 7 6-7"/></g>
+<g transform="translate(116 92) rotate(-12 20 20)"><rect x="3" y="9" width="34" height="23" rx="3"/><circle cx="13" cy="20" r="3.5"/><circle cx="27" cy="20" r="3.5"/><path d="M16.5 20h7M10 32l3-5h14l3 5M9 13h22"/></g>
+<g transform="translate(12 134) rotate(10 20 20)"><path d="M5 5h25l5 5v25H5zM12 5v10h14V5M22 8v4"/><rect x="10" y="22" width="20" height="13" rx="1"/></g>
+<g transform="translate(82 136) rotate(-5 20 20)"><path d="M4 14l6-7 6 7 6-7 6 7 6-7M4 27l6-7 6 7 6-7 6 7 6-7"/></g>
+<g transform="translate(150 132) rotate(14 20 20)"><path d="M5 5h25l5 5v25H5zM12 5v10h14V5M22 8v4"/><rect x="10" y="22" width="20" height="13" rx="1"/></g>
+</g>
+</svg>
