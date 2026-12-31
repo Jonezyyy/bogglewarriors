@@ -45,23 +45,24 @@
 .look-9 { --player: #4f6a24; }
 .look-10 { --player: #2b6a9b; }
 .look-11 { --player: #6b3a3a; }
-/* The paper and ink of each area, the same as in its drawing. */
-[data-area="suomi"] { --area: #eaf0f4; --area-ink: #4d7088; }
-[data-area="maantiede"] { --area: #eaf2ee; --area-ink: #4c7a6c; }
-[data-area="historia"] { --area: #f3ecdf; --area-ink: #8a6d42; }
-[data-area="luonto"] { --area: #edf2e4; --area-ink: #5f7d46; }
-[data-area="tiede"] { --area: #eaeef5; --area-ink: #55698f; }
-[data-area="kulttuuri"] { --area: #f3eaee; --area-ink: #8b5a70; }
-[data-area="musiikki"] { --area: #efebf5; --area-ink: #6d5c94; }
-[data-area="pop"] { --area: #f6ecea; --area-ink: #a0605a; }
-[data-area="elokuvat"] { --area: #efede8; --area-ink: #6b655a; }
-[data-area="pelit"] { --area: #e9f0f1; --area-ink: #4a7880; }
-[data-area="ruoka"] { --area: #f5eee0; --area-ink: #93703a; }
-[data-area="kieli"] { --area: #ebf0f0; --area-ink: #587474; }
-[data-area="myytit"] { --area: #eeecf4; --area-ink: #665f8e; }
-[data-area="urheilu"] { --area: #edf1e6; --area-ink: #66804a; }
-[data-area="autot"] { --area: #eeeeec; --area-ink: #686c70; }
-[data-area="ysari"] { --area: #f4ebf2; --area-ink: #8f5c86; }
+/* The paper and ink of each area, the same as in its drawing, and a lighter
+   paper for the answer buttons on it. */
+[data-area="suomi"] { --area: #eaf0f4; --area-light: #f8fafb; --area-ink: #4d7088; }
+[data-area="maantiede"] { --area: #eaf2ee; --area-light: #f8faf9; --area-ink: #4c7a6c; }
+[data-area="historia"] { --area: #f3ecdf; --area-light: #fbf8f4; --area-ink: #8a6d42; }
+[data-area="luonto"] { --area: #edf2e4; --area-light: #f9faf6; --area-ink: #5f7d46; }
+[data-area="tiede"] { --area: #eaeef5; --area-light: #f8f9fc; --area-ink: #55698f; }
+[data-area="kulttuuri"] { --area: #f3eaee; --area-light: #fbf8f9; --area-ink: #8b5a70; }
+[data-area="musiikki"] { --area: #efebf5; --area-light: #f9f8fc; --area-ink: #6d5c94; }
+[data-area="pop"] { --area: #f6ecea; --area-light: #fcf8f8; --area-ink: #a0605a; }
+[data-area="elokuvat"] { --area: #efede8; --area-light: #f9f9f7; --area-ink: #6b655a; }
+[data-area="pelit"] { --area: #e9f0f1; --area-light: #f7fafa; --area-ink: #4a7880; }
+[data-area="ruoka"] { --area: #f5eee0; --area-light: #fcf9f4; --area-ink: #93703a; }
+[data-area="kieli"] { --area: #ebf0f0; --area-light: #f8fafa; --area-ink: #587474; }
+[data-area="myytit"] { --area: #eeecf4; --area-light: #f9f8fb; --area-ink: #665f8e; }
+[data-area="urheilu"] { --area: #edf1e6; --area-light: #f9faf6; --area-ink: #66804a; }
+[data-area="autot"] { --area: #eeeeec; --area-light: #f9f9f8; --area-ink: #686c70; }
+[data-area="ysari"] { --area: #f4ebf2; --area-light: #fbf8fa; --area-ink: #8f5c86; }
 .quiz-page .avatar { display: block; flex-shrink: 0; width: 44px; height: 44px; }
 .quiz-page .avatar svg { display: block; width: 100%; height: 100%; }
 .quiz-page .avatar svg > rect:first-child { fill: var(--player); }
@@ -145,14 +146,14 @@ html:has(.quiz-page) { background: #f6f3ec; }
    (images/areas), all the way down. Text there needs a solid ground. */
 #board { flex: 1; display: flex; flex-direction: column; margin: 0 -14px; padding: 12px 14px calc(4px + env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; background: var(--area) center top / 200px 180px; }
 #board .q-link, #board legend, #board label { border-radius: 12px; background-color: var(--area); }
-#board .q-segment span { border-color: var(--area-ink); background: var(--area); }
-#board .q-segment input:checked + span { border-color: var(--q-main); background: var(--card); }
+#board .q-segment span { border-color: var(--area-ink); background: var(--area-light); }
+#board .q-segment input:checked + span { border-color: var(--q-main); background: var(--q-chosen); }
 #tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 9px; }
 #tiles button {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     min-height: 58px; padding: 6px 8px; border-radius: 14px; white-space: normal; overflow-wrap: anywhere; hyphens: auto;
     font-size: clamp(15px, 4.4vw, 19px); line-height: 1.15; text-align: center;
-    border: 1.5px solid var(--area-ink); background: var(--area); color: var(--ink); font-weight: 600;
+    border: 1.5px solid var(--area-ink); background: var(--area-light); color: var(--ink); font-weight: 600;
 }
 #tiles button small { margin-top: 3px; font-size: 14px; font-weight: 700; }
 #tiles button:disabled { opacity: 1; color: var(--q-text); }
@@ -160,8 +161,8 @@ html:has(.quiz-page) { background: #f6f3ec; }
 #tiles button.wrong { border-color: var(--q-on-wrong); background: var(--q-wrong); color: var(--q-on-wrong); }
 #tiles button.right small::before { content: "✓ "; }
 #tiles button.wrong small::before { content: "✕ "; }
-#tiles button.unopened { border-color: transparent; color: var(--q-soft); }
-#tiles button.selected { border-color: var(--q-main); background: var(--card); }
+#tiles button.unopened { border-color: transparent; background: var(--area); color: var(--q-soft); }
+#tiles button.selected { border-color: var(--q-main); background: var(--q-chosen); }
 /* The full page width, clipped, so a sliding name can never widen the page. */
 #quizGame { margin: 0 -14px; padding: 0 14px; overflow-x: clip; flex: 1; display: flex; flex-direction: column; }
 /* The pass button follows the tiles, but never leaves the screen. */
@@ -234,7 +235,7 @@ html:has(.quiz-page) { background: #f6f3ec; }
 .q-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .q-choices.order { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .q-choices.truefalse { grid-template-columns: 1fr; }
-.quiz-page .q-choice { min-height: 48px; padding: 6px; border-radius: 12px; white-space: normal; font-size: 17px; font-weight: 600; color: var(--ink); border: 1.5px solid var(--area-ink); background: var(--area); }
+.quiz-page .q-choice { min-height: 48px; padding: 6px; border-radius: 12px; white-space: normal; font-size: 17px; font-weight: 600; color: var(--ink); border: 1.5px solid var(--area-ink); background: var(--area-light); }
 .quiz-page .q-choice:disabled { color: var(--q-soft); background: none; border-color: transparent; text-decoration: line-through; }
 
 .quiz-page .q-choice.right { color: var(--q-on-right); background: var(--q-right); border-color: var(--q-on-right); text-decoration: none; }
