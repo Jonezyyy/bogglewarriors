@@ -58,6 +58,12 @@ describe('quiz rules', () => {
         expect([s.over, R.targetReached(s)]).toEqual([true, false]);
     });
 
+    it('gives equal points the same place', () => {
+        const s = game(['A', 'B', 'C', 'D']);
+        [3, 7, 7, 1].forEach((total, i) => { s.players[i].total = total; });
+        expect(R.standings(s).map(x => [x.player.name, x.place])).toEqual([['B', 1], ['C', 1], ['A', 3], ['D', 4]]);
+    });
+
     it('names the leaders only once someone has banked points', () => {
         const s = game(['A', 'B']);
         R.guess(s, 0, 1);

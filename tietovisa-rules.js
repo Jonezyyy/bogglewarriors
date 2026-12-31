@@ -147,8 +147,14 @@
         return state.players.filter(p => p.total === best);
     }
 
+    /** The players from first to last with their places; equal points share one. */
+    function standings(state) {
+        return [...state.players].sort((a, b) => b.total - a.total)
+            .map(player => ({ player, place: 1 + state.players.filter(p => p.total > player.total).length }));
+    }
+
     /** Who is ahead on banked points; nobody before the first ones. */
     const leaders = state => winners(state).filter(p => p.total > 0);
 
-    root.TietovisaRules = { AREAS, inAreas, pickCards, dealOptions, choicesFor, newGame, guess, pass, untouched, swapCard, targetReached, nextRound, winners, leaders };
+    root.TietovisaRules = { AREAS, inAreas, pickCards, dealOptions, choicesFor, newGame, guess, pass, untouched, swapCard, targetReached, nextRound, winners, standings, leaders };
 })(globalThis);
