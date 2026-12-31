@@ -65,8 +65,9 @@
         state.turn = state.round % state.players.length;
     }
 
-    function newGame(names, cards, random = Math.random) {
-        const state = { players: names.map(name => ({ name, total: 0 })), cards: [...cards], round: 0, random, over: false, history: [] };
+    /** Played until someone has `target` banked points at the end of a round. */
+    function newGame(names, cards, random = Math.random, target = Infinity) {
+        const state = { players: names.map(name => ({ name, total: 0 })), cards: [...cards], round: 0, target, random, over: false, history: [] };
         startRound(state);
         return state;
     }
@@ -125,10 +126,15 @@
         return true;
     }
 
-    function nextRound(state) {
+    /** The round is played to its end, so everyone gets the same chance. */
+    const targetReached = state => state.roundOver && state.players.some(p => p.total >= state.target);
+
+    /** Goes on with the given card, or with the next one already in the game. */
+    function nextRound(state, card = null) {
         if (!state.roundOver || state.over) return;
         state.history.push({ card: state.card, opened: state.opened });
-        if (state.round + 1 >= state.cards.length) {
+        if (card && !targetReached(state)) state.cards.push(card);
+        if (targetReached(state) || state.round + 1 >= state.cards.length) {
             state.over = true;
             return;
         }
@@ -144,5 +150,5 @@
     /** Who is ahead on banked points; nobody before the first ones. */
     const leaders = state => winners(state).filter(p => p.total > 0);
 
-    root.TietovisaRules = { AREAS, inAreas, pickCards, dealOptions, choicesFor, newGame, guess, pass, untouched, swapCard, nextRound, winners, leaders };
+    root.TietovisaRules = { AREAS, inAreas, pickCards, dealOptions, choicesFor, newGame, guess, pass, untouched, swapCard, targetReached, nextRound, winners, leaders };
 })(globalThis);

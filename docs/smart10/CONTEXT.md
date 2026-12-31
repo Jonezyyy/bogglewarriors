@@ -20,7 +20,7 @@ Kortti, jonka tarkistava agentti on ratkaissut sokkona lähteiden perusteella sa
 Pelaajan pelistä tekemä ilmoitus, että kortissa on virhe.
 
 **Peli**:
-Aloittajan valitsema määrä kierroksia (5, 10 tai 15). Eniten pisteitä kerännyt voittaa. Yksin pelattaessa tavoite on oma ennätys samanpituisessa pelissä.
+Pelataan aloittajan valitsemaan pisterajaan (10, 20 tai 30). Peli päättyy sen kierroksen lopussa, jolla jonkun talletetut pisteet yltävät rajaan, tai kun kortit loppuvat. Eniten pisteitä kerännyt voittaa, ja tasapisteissä voitto jaetaan. Yksin pelattaessa tavoite on täyttää raja mahdollisimman harvalla kierroksella.
 
 **Kierros**:
 Yhden kortin pelaaminen. Vuoro kiertää vastaus kerrallaan. Jos kaikki vaihtoehdot avataan, mukana olevat tallettavat pisteensä.

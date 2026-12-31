@@ -26,6 +26,38 @@ describe('quiz rules', () => {
         expect(s.roundOver).toBe(true);
     });
 
+    it('ends after the round in which someone reaches the target', () => {
+        const s = R.newGame(['A', 'B'], [card()], () => 0.999999, 2);
+        R.guess(s, 0, 1);
+        R.pass(s);
+        R.pass(s);
+        expect(R.targetReached(s)).toBe(false);
+        R.nextRound(s, card('b')); // B starts
+        expect([s.over, s.round, s.card.id]).toEqual([false, 1, 'b']);
+        R.guess(s, 0, 1);
+        R.guess(s, 1, 2);
+        R.pass(s);
+        R.pass(s);
+        expect(R.targetReached(s)).toBe(true);
+        R.nextRound(s, card('c'));
+        expect([s.over, s.cards.length, R.winners(s).map(p => p.name)]).toEqual([true, 2, ['A']]);
+    });
+
+    it('goes on past the target until the round is over', () => {
+        const s = R.newGame(['A', 'B'], [card()], () => 0.999999, 1);
+        R.guess(s, 0, 1);
+        R.guess(s, 1, 2);
+        R.pass(s);
+        expect([s.players[0].total, s.roundOver, R.targetReached(s)]).toEqual([1, false, false]);
+    });
+
+    it('ends when the cards run out', () => {
+        const s = R.newGame(['A'], [card()], () => 0.999999, 30);
+        R.pass(s);
+        R.nextRound(s);
+        expect([s.over, R.targetReached(s)]).toEqual([true, false]);
+    });
+
     it('names the leaders only once someone has banked points', () => {
         const s = game(['A', 'B']);
         R.guess(s, 0, 1);

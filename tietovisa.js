@@ -3,13 +3,13 @@ const Rules = window.TietovisaRules;
 // A local server answers for itself, so test games stay out of the real statistics.
 const API = ['localhost', '127.0.0.1'].includes(location.hostname) ? '' : 'https://bogglewarriors-production.up.railway.app';
 const AREAS = Rules.AREAS;
-const LENGTHS = [5, 10, 15];
+const TARGETS = [10, 20, 30];
 const PLAYED_KEY = 'bw_quiz_played';
 const HIDDEN_KEY = 'bw_quiz_hidden';
 const PENDING_KEY = 'bw_quiz_pending_ratings';
 const NAMES_KEY = 'bw_quiz_names';
 const LOOKS_KEY = 'bw_quiz_looks';
-const BEST_KEY = 'bw_quiz_best';
+const BEST_KEY = 'bw_quiz_best_rounds';
 const DEVICE_KEY = 'bw_quiz_device';
 
 const $ = id => document.getElementById(id);
@@ -61,7 +61,8 @@ function logEvent(type, data) {
     }).catch(err => console.error('Statistic not sent:', err));
 }
 
-const logGame = type => logEvent(type, { areas: gameAreas, rounds: state.cards.length, players: state.players.length });
+/** At the start this is round one, at the end the number of rounds played. */
+const logGame = type => logEvent(type, { areas: gameAreas, rounds: Math.min(state.round + 1, 100), players: state.players.length });
 /** What an answer or a pass happened to, read before the rules change it. */
 const turnData = () => ({
     cardId: state.card.id,
@@ -141,19 +142,11 @@ function toggle(type, name, value, text, checked) {
 }
 
 function updateSetup() {
-    // Before anything is chosen the lengths are counted from every card.
-    const areas = checkedAreas().length ? checkedAreas() : Object.keys(AREAS);
-    const available = playable().filter(c => Rules.inAreas(c, areas)).length;
-    // A small card set still allows one game with everything in the chosen areas.
-    const lengths = LENGTHS.filter(n => n <= available);
-    if (lengths.length === 0 && available > 0) lengths.push(available);
-    const chosen = Number(document.querySelector('#lengths input:checked')?.value);
-    const pick = lengths.includes(chosen) ? chosen : lengths[0];
-    $('lengths').replaceChildren(...lengths.map(n => toggle('radio', 'length', n, String(n), n === pick)));
+    const available = playable().some(c => Rules.inAreas(c, checkedAreas()));
     const players = names().length;
     // An empty second row must not start a solo game unnoticed.
     $('startBtn').textContent = players === 1 ? 'Aloita yksinpeli' : 'Aloita peli';
-    $('startBtn').disabled = !(checkedAreas().length >= 2 && players >= 1 && players <= 8 && lengths.length);
+    $('startBtn').disabled = !(checkedAreas().length >= 2 && players >= 1 && players <= 8 && available);
 }
 
 async function init() {
@@ -171,6 +164,7 @@ async function init() {
         console.error('Could not load cards:', err);
         $('setupError').textContent = 'Korttien lataus epäonnistui. Lataa sivu uudelleen.';
     }
+    $('targets').append(...TARGETS.map(n => toggle('radio', 'target', n, `${n} p`, n === 20)));
     updateSetup();
     flushRatings();
 }
@@ -180,10 +174,10 @@ $('setupForm').addEventListener('input', updateSetup);
 $('setupForm').addEventListener('submit', event => {
     event.preventDefault();
     if ($('startBtn').disabled) return;
-    const count = Number(document.querySelector('#lengths input:checked').value);
+    const target = Number(document.querySelector('#targets input:checked').value);
     store(NAMES_KEY, names());
     gameAreas = checkedAreas();
-    state = Rules.newGame(names(), Rules.pickCards(playable(), gameAreas, count, readList(PLAYED_KEY)));
+    state = Rules.newGame(names(), Rules.pickCards(playable(), gameAreas, 1, readList(PLAYED_KEY)), Math.random, target);
     const looks = nameInputs().filter(i => i.value.trim()).map(i => Number(i.previousElementSibling.dataset.look));
     store(LOOKS_KEY, looks);
     state.players.forEach((p, i) => { p.look = looks[i]; });
@@ -298,7 +292,7 @@ function standing() {
 /** Shows an earlier card of this game with its answers. Nothing can be played there. */
 function renderOld() {
     const { card, opened } = state.history[viewing];
-    $('roundInfo').textContent = `Kierros ${viewing + 1}/${state.cards.length} · ${areaName(card)}`;
+    $('roundInfo').textContent = `Kierros ${viewing + 1} · ${areaName(card)}`;
     showQuestion(card);
     showStatus('', 'Pelattu kortti');
     $('tiles').replaceChildren(...card.options.map((option, i) => tileFor(card, option, i, opened, true)));
@@ -324,7 +318,7 @@ function turnCard(step) {
     window.scrollTo(0, 0);
 }
 
-/** Another card for this round: from the chosen areas and not yet in this game. */
+/** A card for the next round, or in place of this one: from the chosen areas and not yet in this game. */
 const spareCard = () => Rules.pickCards(
     playable().filter(c => !state.cards.some(used => used.id === c.id)), gameAreas, 1, readList(PLAYED_KEY))[0];
 
@@ -334,7 +328,7 @@ function render(message = '') {
     viewing = null;
     selected = null;
     closeSheet();
-    $('roundInfo').textContent = `Kierros ${state.round + 1}/${state.cards.length} · ${areaName(card)}`;
+    $('roundInfo').textContent = `Tavoite ${state.target} p · ${areaName(card)}`;
     showQuestion(card);
     // Only one new leader is news; the first bank of a game counts too.
     const [leader, tied] = Rules.leaders(state);
@@ -343,7 +337,7 @@ function render(message = '') {
     lastMessage = message;
     showScores();
     if (roundOver) {
-        showStatus('Kierros päättyi', standing(), Rules.leaders(state).length === 1 ? leader : null);
+        showStatus(Rules.targetReached(state) ? 'Tavoite täynnä' : 'Kierros päättyi', standing(), Rules.leaders(state).length === 1 ? leader : null);
         lastTurn = null;
     } else {
         const player = state.players[state.turn];
@@ -360,7 +354,7 @@ function render(message = '') {
     const points = roundOver ? 0 : state.players[state.turn].points;
     $('passBtn').textContent = points ? `Passaa ja talleta ${points} p` : 'Passaa';
     $('nextBtn').classList.toggle('hidden', !roundOver);
-    $('nextBtn').textContent = state.round + 1 < state.cards.length ? 'Seuraava kortti' : 'Lopputulos';
+    $('nextBtn').textContent = !Rules.targetReached(state) && spareCard() ? 'Seuraava kortti' : 'Lopputulos';
 }
 
 function play(index, value) {
@@ -516,7 +510,7 @@ $('backBtn').addEventListener('click', () => turnCard(state.history.length - vie
 $('nextBtn').addEventListener('click', () => {
     saveRating(state.card.id);
     showRating();
-    Rules.nextRound(state);
+    Rules.nextRound(state, spareCard());
     resetReport();
     if (!state.over) {
         showCard();
@@ -529,7 +523,7 @@ $('nextBtn').addEventListener('click', () => {
     const solo = state.players.length === 1;
     $('standings').classList.toggle('hidden', solo);
     $('best').classList.toggle('hidden', !solo);
-    if (solo) return showSoloResult(state.players[0].total, state.cards.length);
+    if (solo) return showSoloResult(state.players[0].total, state.round + 1);
     $('winner').textContent = `Voittaja: ${Rules.winners(state).map(p => p.name).join(' ja ')}`;
     $('standings').replaceChildren(...[...state.players].sort((a, b) => b.total - a.total)
         .map(p => {
@@ -539,20 +533,21 @@ $('nextBtn').addEventListener('click', () => {
         }));
 });
 
-/** One player plays against their own best score for the same game length. */
+/** One player tries to reach the target in as few rounds as possible. */
 function showSoloResult(total, rounds) {
+    $('winner').textContent = `Sait ${total} p`;
+    if (!Rules.targetReached(state)) {
+        $('best').textContent = 'Kortit loppuivat ennen tavoitetta.';
+        return;
+    }
     let best = {};
     try { best = JSON.parse(localStorage.getItem(BEST_KEY)) || {}; } catch { /* start over */ }
-    const previous = best[rounds];
-    $('winner').textContent = `Sait ${total} p`;
-    if (previous === undefined || total > previous) {
-        store(BEST_KEY, { ...best, [rounds]: total });
-        $('best').textContent = previous === undefined
-            ? `Tämä on ensimmäinen tuloksesi ${rounds} kierroksen pelissä.`
-            : `Uusi ennätys! Edellinen oli ${previous} p.`;
-    } else {
-        $('best').textContent = `Ennätyksesi ${rounds} kierroksen pelissä on ${previous} p.`;
-    }
+    const previous = best[state.target];
+    const result = `${state.target} pistettä täyttyi ${rounds} kierroksella.`;
+    if (previous === undefined || rounds < previous) store(BEST_KEY, { ...best, [state.target]: rounds });
+    if (previous === undefined) $('best').textContent = `${result} Tämä on ensimmäinen tuloksesi.`;
+    else if (rounds < previous) $('best').textContent = `Uusi ennätys! ${result} Edellinen ennätys oli ${previous}.`;
+    else $('best').textContent = `${result} Ennätyksesi on ${previous}.`;
 }
 
 $('againBtn').addEventListener('click', () => {
