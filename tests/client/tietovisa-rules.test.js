@@ -226,3 +226,31 @@ describe('card file', () => {
             || String(c.options.map(o => o.answer).sort((a, b) => a - b)) === '1,2,3,4,5,6,7,8,9,10')).toEqual([]);
     });
 });
+
+describe('English cards', () => {
+    const read = name => JSON.parse(readFileSync(new URL(`../../${name}`, import.meta.url)));
+    const cards = read('tietovisa-cards.json');
+    const translations = read('tietovisa-en.json');
+    // Their point is the Finnish language itself, so English has no version of them.
+    const finnishOnly = ['kieli-12', 'kieli-14', 'kieli-16', 'kieli-31', 'kieli-6', 'ruoka-35'];
+
+    it('covers every card except the Finnish-only ones, and only real strings', () => {
+        expect(cards.filter(c => !translations[c.id]).map(c => c.id).sort()).toEqual(finnishOnly);
+        const unknown = Object.entries(translations).flatMap(([id, { t }]) => {
+            const card = cards.find(c => c.id === id);
+            const strings = [...(card?.options.map(o => o.text) ?? []), ...(card?.choices ?? [])];
+            return Object.keys(t).filter(key => !strings.includes(key)).map(key => `${id} ${key}`);
+        });
+        expect(unknown).toEqual([]);
+    });
+
+    it('keeps options apart, answers reachable and the Finnish text as the key', () => {
+        const english = R.localize(cards, translations);
+        const broken = english.filter(c => new Set(c.options.map(o => o.text)).size !== c.options.length
+            || (c.choices && (new Set(c.choices).size !== c.choices.length
+                || c.options.some(o => c.type === 'choice' && !c.choices.includes(o.answer))))).map(c => c.id);
+        expect(broken).toEqual([]);
+        const original = cards.find(c => c.id === 'suomi-12');
+        expect(english.find(c => c.id === 'suomi-12').options.map(o => o.key)).toEqual(original.options.map(o => o.text));
+    });
+});

@@ -281,3 +281,12 @@ html:has(.quiz-page) { background: #f6f3ec; }
     .place-2 .q-step { height: 84px; }
     .place-1 .q-step { height: 112px; }
 }
+
+/* Language flags in the setup screen's top bar. */
+.q-top { grid-template-columns: 82px 1fr 82px; }
+.q-top > a { justify-self: start; }
+.q-langs { display: flex; gap: 2px; justify-self: end; }
+.q-langs.hidden { visibility: hidden; display: flex; }
+.q-langs button { padding: 6px 4px; background: none; border: 0; box-shadow: none; cursor: pointer; opacity: .45; min-width: 0; }
+.q-langs button[aria-pressed="true"] { opacity: 1; }
+.q-langs img { display: block; width: 30px; height: 19px; border-radius: 3px; object-fit: cover; }
