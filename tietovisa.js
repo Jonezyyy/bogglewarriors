@@ -145,6 +145,7 @@ const TEXT = {
 let lang = 'fi';
 try { if (localStorage.getItem(LANG_KEY) === 'en') lang = 'en'; } catch { /* private mode */ }
 let t = TEXT[lang];
+let wantedLang = lang;
 let translations = null; // English cards, fetched when first needed
 
 const $ = id => document.getElementById(id);
@@ -256,7 +257,6 @@ function addNameRow(value = '', look = freeLook(-1)) {
     remove.addEventListener('click', () => { row.remove(); numberRows(); updateSetup(); });
     row.append(seat, input, remove);
     $('names').append(row);
-    remove.setAttribute('aria-label', t.removePlayer);
     numberRows();
     return input;
 }
@@ -309,6 +309,8 @@ async function init() {
 
 /** Relabels the setup screen; the language cannot change during a game. */
 async function setLanguage(next) {
+    wantedLang = next;
+    let failed = false;
     if (next === 'en' && !translations) {
         try {
             const response = await fetch('tietovisa-en.json');
@@ -316,12 +318,15 @@ async function setLanguage(next) {
             translations = await response.json();
         } catch (err) {
             console.error('Could not load translations:', err);
-            $('setupError').textContent = TEXT[next].loadError;
+            failed = true;
         }
+        if (wantedLang !== next) return; // a later tap decides
     }
-    lang = next;
+    // Without its cards English cannot be played; the saved choice stays for the next visit.
+    lang = failed ? 'fi' : next;
     t = TEXT[lang];
-    try { localStorage.setItem(LANG_KEY, lang); } catch { /* private mode */ }
+    if (!failed) try { localStorage.setItem(LANG_KEY, lang); } catch { /* private mode */ }
+    $('setupError').textContent = failed || !cards.length ? t.loadError : '';
     document.documentElement.lang = lang;
     for (const node of document.querySelectorAll('[data-t]')) node.textContent = t[node.dataset.t];
     for (const node of document.querySelectorAll('[data-t-label]')) node.setAttribute('aria-label', t[node.dataset.tLabel]);

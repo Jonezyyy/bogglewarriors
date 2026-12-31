@@ -231,8 +231,9 @@ describe('English cards', () => {
     const read = name => JSON.parse(readFileSync(new URL(`../../${name}`, import.meta.url)));
     const cards = read('tietovisa-cards.json');
     const translations = read('tietovisa-en.json');
-    // Their point is the Finnish language itself, so English has no version of them.
-    const finnishOnly = ['kieli-12', 'kieli-14', 'kieli-16', 'kieli-31', 'kieli-6', 'ruoka-35'];
+    // About the Finnish language, or given away by their own English names.
+    const finnishOnly = ['kieli-12', 'kieli-14', 'kieli-16', 'kieli-17', 'kieli-22', 'kieli-31', 'kieli-6',
+        'myytit-24', 'ruoka-35', 'suomi-40'];
 
     it('covers every card except the Finnish-only ones, and only real strings', () => {
         expect(cards.filter(c => !translations[c.id]).map(c => c.id).sort()).toEqual(finnishOnly);
