@@ -9,7 +9,7 @@
     <link rel="icon" type="image/svg+xml" href="images/fav_icon.svg">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <link rel="stylesheet" href="styles.css?v=34">
-    <link rel="stylesheet" href="tietovisa.css?v=15">
+    <link rel="stylesheet" href="tietovisa.css?v=16">
 </head>
 <body class="quiz-page">
     <header class="q-top">
@@ -75,16 +75,18 @@
 
         <section id="final" class="hidden">
             <h1 id="winner"></h1>
-            <p id="best" class="q-lead hidden"></p>
-            <ol id="standings"></ol>
+            <p id="best" class="q-lead"></p>
+            <ol id="podium"></ol>
+            <ul id="standings"></ul>
             <div class="q-bar"><button type="button" class="q-primary" id="againBtn">Uusi peli</button></div>
         </section>
     </main>
 
+    <div id="confetti" aria-hidden="true"></div>
     <div id="answer" class="q-sheet-wrap hidden"><div class="q-sheet" role="dialog" aria-modal="true" aria-label="Vastaa"></div></div>
 
     <script src="avatars.js?v=1"></script>
-    <script src="tietovisa-rules.js?v=7"></script>
-    <script src="tietovisa.js?v=13"></script>
+    <script src="tietovisa-rules.js?v=8"></script>
+    <script src="tietovisa.js?v=14"></script>
 </body>
 </html>

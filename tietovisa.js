@@ -223,7 +223,9 @@ function showQuestion(card) {
 }
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const animate = (node, frames, ms) => { if (!calm.matches) node.animate(frames, { duration: ms, easing: 'cubic-bezier(.2, .8, .3, 1)' }); };
+const animate = (node, frames, ms, delay = 0) => {
+    if (!calm.matches) node.animate(frames, { duration: ms, delay, fill: 'backwards', easing: 'cubic-bezier(.2, .8, .3, 1)' });
+};
 
 /** The line above the card. With a player it is a banner in their colour. */
 function showStatus(small, large, player = null) {
@@ -520,25 +522,85 @@ $('nextBtn').addEventListener('click', () => {
     }
     logGame('finish');
     show('final');
-    const solo = state.players.length === 1;
-    $('standings').classList.toggle('hidden', solo);
-    $('best').classList.toggle('hidden', !solo);
-    if (solo) return showSoloResult(state.players[0].total, state.round + 1);
-    $('winner').textContent = `Voittaja: ${Rules.winners(state).map(p => p.name).join(' ja ')}`;
-    $('standings').replaceChildren(...[...state.players].sort((a, b) => b.total - a.total)
-        .map(p => {
-            const item = el('li');
-            item.append(icon(lookOf(p)), el('span', { textContent: p.name }), el('b', { textContent: `${p.total} p` }));
-            return item;
-        }));
+    showResult();
 });
 
-/** One player tries to reach the target in as few rounds as possible. */
+const joinNames = list => [list.slice(0, -1).join(', '), list.at(-1)].filter(Boolean).join(' ja ');
+
+function showResult() {
+    const rounds = state.round + 1;
+    const places = Rules.standings(state);
+    const scored = places[0].player.total > 0;
+    let celebrate = scored;
+    if (state.players.length === 1) {
+        celebrate = showSoloResult(state.players[0].total, rounds);
+    } else {
+        const winners = Rules.winners(state).map(p => p.name);
+        $('winner').textContent = !celebrate ? 'Kukaan ei saanut pisteitä'
+            : `${winners.length > 1 ? 'Voittajat' : 'Voittaja'}: ${joinNames(winners)}`;
+        $('best').textContent = `Peli kesti ${rounds} ${rounds === 1 ? 'kierroksen' : 'kierrosta'}.`;
+    }
+    // Without a single point there is nobody to put on the podium.
+    const onPodium = p => scored && p.place <= 3;
+    $('podium').classList.toggle('hidden', !scored);
+    showPodium(places.filter(onPodium), celebrate);
+    $('standings').replaceChildren(...places.filter(p => !onPodium(p)).map(({ player, place }) => {
+        const item = el('li');
+        item.append(el('span', { textContent: `${place}.` }), icon(lookOf(player)),
+            el('span', { textContent: player.name }), el('b', { textContent: `${player.total} p` }));
+        return item;
+    }));
+    if (celebrate) throwConfetti(state.players.length === 1 ? 300 : 1500);
+}
+
+/** First in the middle, the others in turn on its left and right. The steps
+    rise from the third to the first, as at a prize giving. */
+function showPodium(places, celebrate) {
+    $('podium').replaceChildren(...places.map(({ player, place }, i) => {
+        const column = el('li', { className: `look-${lookOf(player)} place-${place}` });
+        column.style.order = i % 2 ? -i : i;
+        const step = el('div', { className: 'q-step' });
+        step.append(el('strong', { textContent: `${place}.` }), el('span', { textContent: `${player.total} p` }));
+        const crown = el('span', { className: 'q-crown' });
+        if (place === 1 && celebrate) column.append(crown);
+        column.append(icon(lookOf(player)), el('span', { className: 'q-podium-name', textContent: player.name }), step);
+        return column;
+    }));
+    for (const column of $('podium').children) {
+        const place = Number(column.className.match(/place-(\d)/)[1]);
+        const wait = places.length === 1 ? 0 : (3 - place) * 500;
+        animate(column, [{ transform: 'translateY(105%)' }, { transform: 'none' }], 700, wait);
+        const crown = column.querySelector('.q-crown');
+        if (crown) animate(crown, [{ transform: 'translateY(-60px) rotate(-25deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], 500, wait + 500);
+    }
+}
+
+/** Paper in the players' colours falls once over the page. */
+function throwConfetti(wait) {
+    if (calm.matches) return;
+    const pick = list => list[Math.floor(Math.random() * list.length)];
+    const looks = [...state.players.map(p => `look-${lookOf(p)}`), 'gold'];
+    const drop = innerHeight + 40;
+    $('confetti').replaceChildren(...Array.from({ length: 80 }, () => {
+        const paper = el('i', { className: pick(looks) });
+        paper.style.left = `${Math.random() * 100}%`;
+        const drift = Math.random() * 120 - 60;
+        const turn = Math.random() * 1080 - 540;
+        paper.animate([
+            { transform: 'translate(0, 0) rotate(0) rotateX(0)' },
+            { transform: `translate(${drift}px, ${drop}px) rotate(${turn}deg) rotateX(${turn * 2}deg)` },
+        ], { duration: 2200 + Math.random() * 1800, delay: wait + Math.random() * 900, easing: 'cubic-bezier(.3, .4, .7, 1)' }).onfinish = () => paper.remove();
+        return paper;
+    }));
+}
+
+/** One player tries to reach the target in as few rounds as possible.
+    Returns whether there is something to celebrate. */
 function showSoloResult(total, rounds) {
     $('winner').textContent = `Sait ${total} p`;
     if (!Rules.targetReached(state)) {
         $('best').textContent = 'Kortit loppuivat ennen tavoitetta.';
-        return;
+        return false;
     }
     let best = {};
     try { best = JSON.parse(localStorage.getItem(BEST_KEY)) || {}; } catch { /* start over */ }
@@ -548,9 +610,11 @@ function showSoloResult(total, rounds) {
     if (previous === undefined) $('best').textContent = `${result} Tämä on ensimmäinen tuloksesi.`;
     else if (rounds < previous) $('best').textContent = `Uusi ennätys! ${result} Edellinen ennätys oli ${previous}.`;
     else $('best').textContent = `${result} Ennätyksesi on ${previous}.`;
+    return true;
 }
 
 $('againBtn').addEventListener('click', () => {
+    $('confetti').replaceChildren();
     show('setup');
     updateSetup();
 });
