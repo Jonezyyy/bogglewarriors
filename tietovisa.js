@@ -394,7 +394,7 @@ function tileFor(card, option, i, opened, closed) {
 function showQuestion(card) {
     $('question').textContent = card.question;
     document.body.dataset.area = areaOf(card);
-    $('board').style.backgroundImage = `url("images/areas/${areaOf(card)}.svg")`;
+    document.body.style.setProperty('--drawing', `url("images/areas/${areaOf(card)}.svg")`);
 }
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
