@@ -122,3 +122,15 @@
     .quiz-page #quizGame:has(#roundEnd:not(.hidden)) #tiles small { font-size: 18px; }
     .quiz-page #quizGame:has(#roundEnd:not(.hidden)) #question { font-size: 26px; }
 }
+
+/* Stupid 10: the area drawing reaches both edges of the screen and grows
+   with it, instead of a narrow panel of phone-sized drawings. */
+@media (min-width: 700px) and (min-height: 600px) {
+    .quiz-page #quizGame { overflow-x: visible; }
+    .quiz-page #board {
+        margin-inline: calc(50% - 50vw);
+        padding-inline: calc(50vw - var(--column) / 2);
+        border-radius: 0;
+        background-size: clamp(260px, 32vmin, 420px) auto;
+    }
+}
