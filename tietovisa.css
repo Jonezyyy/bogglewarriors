@@ -111,7 +111,7 @@ html:has(.quiz-page) { background: #f6f3ec; }
 
 /* ─── Round ─────────────────────────────────────────────────────────────── */
 #scores { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-#scores li { display: flex; gap: 8px; align-items: center; padding: 4px 12px 4px 5px; border-radius: 999px; border: 1px solid transparent; font-size: 17px; }
+#scores li { display: flex; gap: 8px; align-items: center; padding: 4px 12px 4px 5px; border-radius: 999px; border: 1px solid transparent; background: #f6f3ec; font-size: 17px; }
 #scores li .avatar { position: relative; width: 28px; height: 28px; }
 #scores b { font-variant-numeric: tabular-nums; }
 /* The leader wears a crown. */
@@ -132,7 +132,7 @@ html:has(.quiz-page) { background: #f6f3ec; }
 #scores.crowd li .avatar { width: 18px; height: 18px; }
 #scores li.turn { border-color: var(--player); background: var(--card); font-weight: 700; }
 #scores li.out, #scores li.passed { color: var(--q-soft); }
-#question { margin: 0 0 6px; padding: 8px 6px; font-size: 23px; font-weight: 700; line-height: 1.2; text-align: center; text-wrap: balance; }
+#question { border-radius: 16px; background: #f6f3ec; margin: 0 0 6px; padding: 8px 6px; font-size: 23px; font-weight: 700; line-height: 1.2; text-align: center; text-wrap: balance; }
 #status { text-align: center; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 60px; margin: 0 0 8px; padding: 6px 12px; border-radius: 16px; background: var(--panel); line-height: 1.2; }
 #status.turn { text-align: left; justify-content: flex-start; color: #ffffff; background: var(--player); }
 #status.turn .avatar { border-radius: 14px; box-shadow: 0 0 0 2px #ffffff; }
@@ -140,9 +140,11 @@ html:has(.quiz-page) { background: #f6f3ec; }
 #status small { display: block; font-size: 14px; }
 #status small:empty { display: none; }
 #status strong { font-size: 24px; }
-/* Below the question everything lies on a quiet drawing of the area
-   (images/areas), all the way down. Text there needs a solid ground. */
-#board { flex: 1; display: flex; flex-direction: column; margin: 0 -14px; padding: 12px 14px calc(4px + env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; background: var(--area) var(--drawing, none) center top / 200px 180px; }
+/* During a game the whole screen, header included, lies on a quiet drawing of
+   the area (images/areas). Text there needs a solid ground. */
+.quiz-page:has(#quizGame:not(.hidden)) { background: var(--area) var(--drawing, none) center top / 200px 180px; }
+.quiz-page:has(#quizGame:not(.hidden)) .q-top p { justify-self: center; padding: 4px 12px; border-radius: 12px; background: #f6f3ec; }
+#board { flex: 1; display: flex; flex-direction: column; margin: 0 -14px; padding: 12px 14px calc(4px + env(safe-area-inset-bottom)); }
 #board .q-link, #board legend, #board label { border-radius: 12px; background-color: var(--area); }
 #board .q-segment span { border-color: var(--area-ink); background: var(--area-light); }
 #board .q-segment input:checked + span { border-color: var(--q-main); background: var(--q-chosen); }

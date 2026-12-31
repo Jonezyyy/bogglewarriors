@@ -123,14 +123,7 @@
     .quiz-page #quizGame:has(#roundEnd:not(.hidden)) #question { font-size: 26px; }
 }
 
-/* Stupid 10: during a game the area drawing covers the whole screen, header
-   included, and grows with it. Text over it gets a solid ground. */
+/* Stupid 10: the area drawing grows with the screen. */
 @media (min-width: 700px) and (min-height: 600px) {
-    .quiz-page:has(#quizGame:not(.hidden)) {
-        background: var(--area) var(--drawing, none) center top / clamp(260px, 32vmin, 420px) auto;
-    }
-    .quiz-page #board { background: none; }
-    .quiz-page #question,
-    .quiz-page:has(#quizGame:not(.hidden)) h1,
-    .quiz-page #scores li { border-radius: 16px; background-color: #f6f3ec; }
+    .quiz-page:has(#quizGame:not(.hidden)) { background-size: clamp(260px, 32vmin, 420px) auto; }
 }
