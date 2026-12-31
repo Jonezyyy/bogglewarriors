@@ -135,8 +135,8 @@ html:has(.quiz-page) { background: #f6f3ec; }
 #scores li.turn { border-color: var(--player); background: var(--card); font-weight: 700; }
 #scores li.out, #scores li.passed { color: var(--q-soft); }
 #question { margin: 0 0 6px; padding: 8px 6px; font-size: 23px; font-weight: 700; line-height: 1.2; text-align: center; text-wrap: balance; }
-#status { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 60px; margin: 0 0 8px; padding: 6px 12px; border-radius: 16px; background: var(--panel); line-height: 1.2; }
-#status.turn { justify-content: flex-start; color: #ffffff; background: var(--player); }
+#status { text-align: center; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 60px; margin: 0 0 8px; padding: 6px 12px; border-radius: 16px; background: var(--panel); line-height: 1.2; }
+#status.turn { text-align: left; justify-content: flex-start; color: #ffffff; background: var(--player); }
 #status.turn .avatar { border-radius: 14px; box-shadow: 0 0 0 2px #ffffff; }
 .q-turn-text { min-width: 0; overflow-wrap: anywhere; }
 #status small { display: block; font-size: 14px; }
@@ -161,7 +161,7 @@ html:has(.quiz-page) { background: #f6f3ec; }
 #tiles button.wrong { border-color: var(--q-on-wrong); background: var(--q-wrong); color: var(--q-on-wrong); }
 #tiles button.right small::before { content: "✓ "; }
 #tiles button.wrong small::before { content: "✕ "; }
-#tiles button.unopened { border-color: transparent; background: var(--area); color: var(--q-soft); }
+#tiles button.unopened { color: var(--ink); }
 #tiles button.selected { border-color: var(--q-main); background: var(--q-chosen); }
 /* The full page width, clipped, so a sliding name can never widen the page. */
 #quizGame { margin: 0 -14px; padding: 0 14px; overflow-x: clip; flex: 1; display: flex; flex-direction: column; }
