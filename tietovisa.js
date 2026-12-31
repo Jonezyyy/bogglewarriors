@@ -84,20 +84,20 @@ const areaName = card => AREAS[areaOf(card)];
 const nameInputs = () => [...document.querySelectorAll('#names input')];
 const names = () => nameInputs().map(i => i.value.trim().slice(0, 16)).filter(Boolean);
 
-/** The picture of a player: a gladiator that brings its own colour. */
+/** The picture of a player: a hero that brings its own colour. */
 function icon(look) {
-    const avatar = Avatars.element(look);
+    const avatar = Heroes.element(look);
     avatar.classList.add(`look-${look}`);
     avatar.setAttribute('aria-hidden', 'true');
     return avatar;
 }
 const lookOf = player => player.look ?? state.players.indexOf(player);
 
-/** The next gladiator after this one that no other player has. */
+/** The next hero after this one that no other player has. */
 function freeLook(from) {
     const taken = [...document.querySelectorAll('.q-seat')].map(b => Number(b.dataset.look));
-    for (let step = 1; step <= Avatars.count; step++) {
-        const look = (from + step) % Avatars.count;
+    for (let step = 1; step <= Heroes.count; step++) {
+        const look = (from + step) % Heroes.count;
         if (!taken.includes(look)) return look;
     }
     return from;
@@ -151,7 +151,7 @@ function updateSetup() {
 
 async function init() {
     const saved = readList(NAMES_KEY);
-    const stored = readList(LOOKS_KEY).filter(n => Number.isInteger(n) && n >= 0 && n < Avatars.count);
+    const stored = readList(LOOKS_KEY).filter(n => Number.isInteger(n) && n >= 0 && n < Heroes.count);
     // Saved pictures count only as a full set of different ones.
     const looks = stored.length === saved.length && new Set(stored).size === stored.length ? stored : [];
     (saved.length >= 1 ? saved.slice(0, 8) : ['', '']).forEach((name, i) => addNameRow(name, looks[i]));
