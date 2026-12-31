@@ -1,0 +1,108 @@
+/* iPad and other tablets, often mirrored to a TV and read from across the
+   room: everything grows with the screen. Loaded last on every game page. */
+@media (min-width: 700px) and (min-height: 600px) {
+    :root {
+        --tile-size: min(150px, 17vw, 11.5vh);
+        --column: min(760px, 92vw);
+    }
+
+    #top-bar { height: 80px; padding: 0 24px; }
+    .icon-btn { width: 56px; height: 56px; }
+    .icon-btn svg { width: 26px; height: 26px; }
+    #timer { font-size: clamp(36px, 6vmin, 60px); }
+    #language-indicator, #roundLabel { font-size: 18px; }
+
+    /* Home */
+    #home { width: min(1000px, 92vw); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; align-content: start; gap: 22px; padding-top: 80px; }
+    #home > .logo, #home > .tagline, #home > .classic { grid-column: 1 / -1; }
+    .logo-row { gap: 10px; }
+    .logo-row span { width: min(76px, 8vmin); font-size: min(46px, 5vmin); }
+    .tagline { font-size: 22px; }
+    .mode-card { padding: 22px; }
+    .mode-card strong { font-size: 26px; }
+    .mode-desc, .switch { font-size: 18px; }
+    .mode-icon { width: 68px; height: 68px; }
+    .play-btn { height: 66px; font-size: 24px; }
+
+    /* Word game: solo, Daily and with friends */
+    #game { padding-top: 90px; }
+    #selected-word { font-size: clamp(28px, 4.5vmin, 44px); }
+    #board-top-row { min-height: 52px; }
+    #newGame, #submitWord { height: 72px; font-size: 28px; }
+    #sidebar h3 { font-size: 24px; }
+    #sidebar h4, #boardStats h4, #sidebar .found-words-category h4 { font-size: 18px; }
+    .found-words-list, li.missed, #myWords li { font-size: 22px; }
+
+    /* Rooms, lobby and results */
+    .panel-view { padding-top: 90px; }
+    .panel-view h1 { font-size: 40px; }
+    .panel-view label, .field-label, .hint { font-size: 18px; }
+    #roomCode { font-size: clamp(56px, 10vmin, 110px); }
+    #countdownNumber { font-size: clamp(160px, 30vmin, 320px); }
+    .player-name { font-size: 24px; }
+    .chips li { font-size: 20px; min-height: 40px; }
+    .score { font-size: 32px; }
+
+    /* Overlays */
+    .modal { max-width: 520px; padding: 32px 30px; }
+    .modal h2 { font-size: 34px; }
+    .modal p { font-size: 20px; }
+    .drawer { width: 500px; }
+    .lb-name, .player-nickname, .player-score { font-size: 22px; }
+    .lb-score { font-size: 24px; }
+    .player-words { font-size: 18px; }
+
+    /* Stupid 10 */
+    .quiz-page { --column: min(1100px, 94vw); }
+    .quiz-page .q-top p { font-size: 22px; }
+    .quiz-page .q-top a { font-size: 32px; }
+    .quiz-page .q-lead, .quiz-page .q-group legend { font-size: 22px; }
+    .quiz-page .q-chips label { flex: 1 1 22%; }
+    .quiz-page .q-chips span, .quiz-page .q-segment span { min-height: 60px; font-size: 21px; }
+    .quiz-page input[type="text"] { min-height: 58px; font-size: 22px; }
+    .quiz-page .q-primary { min-height: 68px; font-size: 26px; }
+    .quiz-page #scores li, .quiz-page #scores.many li, .quiz-page #scores.crowd li { font-size: clamp(20px, 3vmin, 32px); }
+    .quiz-page #scores li .avatar { width: clamp(34px, 5vmin, 54px); height: clamp(34px, 5vmin, 54px); }
+    .quiz-page #status strong { font-size: clamp(30px, 4vmin, 44px); }
+    .quiz-page #status { min-height: 60px; }
+    .quiz-page #status small, .quiz-page .q-sheet p { font-size: 20px; }
+    #revealBtn { font-size: 18px; padding: 10px 14px; }
+    .quiz-page #question { font-size: clamp(30px, 4.6vmin, 52px); }
+    .quiz-page #tiles { gap: 10px; }
+    .quiz-page #tiles button { min-height: clamp(56px, 7vh, 100px); font-size: clamp(22px, 3.2vmin, 34px); }
+    .quiz-page #tiles button small { font-size: clamp(18px, 2.6vmin, 28px); }
+    .quiz-page .q-link, .quiz-page #roundEnd legend { font-size: 18px; }
+    .quiz-page #roundEnd, .quiz-page .q-primary { max-width: 640px; }
+    .quiz-page .q-sheet { max-width: 820px; padding: 24px; }
+    .quiz-page .q-sheet h3 { font-size: 36px; }
+    .quiz-page .q-choice { min-height: 68px; font-size: 26px; }
+    .quiz-page #standings li { font-size: 26px; }
+    .quiz-page .q-podium-name { font-size: 26px; }
+    .quiz-page #podium li { flex-basis: 220px; }
+}
+
+/* Landscape, as on a TV: the found words sit beside the board. */
+@media (min-width: 900px) and (min-height: 600px) and (orientation: landscape) {
+    :root { --tile-size: min(150px, 11vw, 13vh); }
+
+    #game {
+        display: grid;
+        grid-template-columns: auto minmax(320px, 520px);
+        grid-template-rows: auto auto 1fr;
+        justify-content: center;
+        align-items: start;
+        column-gap: 48px;
+        width: min(1300px, 94vw);
+    }
+    #board-container { grid-column: 1; width: auto; }
+    #buttons { grid-column: 1; }
+    #sidebar { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+    #foundWordsContainer { max-height: calc(100vh - 320px); }
+}
+
+/* Stupid 10 in landscape: five tiles to a row, so a whole round, rating and
+   next button included, stays on screen. */
+@media (min-width: 900px) and (min-height: 600px) and (orientation: landscape) {
+    .quiz-page #tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .quiz-page #tiles button { min-height: clamp(90px, 14vh, 150px); }
+}
