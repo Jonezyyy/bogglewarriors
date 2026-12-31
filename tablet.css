@@ -106,3 +106,19 @@
     .quiz-page #tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .quiz-page #tiles button { min-height: clamp(90px, 14vh, 150px); }
 }
+
+/* Stupid 10: the tiles take the height that is left, so a tall or large
+   window has no empty lower half. */
+@media (min-width: 700px) and (min-height: 600px) {
+    .quiz-page #tiles { flex: 1 1 auto; max-height: 800px; }
+}
+@media (min-width: 900px) and (min-height: 600px) and (orientation: landscape) {
+    .quiz-page #tiles { max-height: 440px; }
+}
+
+/* Laptop heights: keep a finished round as readable as an open one. */
+@media (min-width: 900px) and (min-height: 600px) and (max-height: 740px) and (orientation: landscape) {
+    .quiz-page #quizGame:has(#roundEnd:not(.hidden)) #tiles button { min-height: 90px; font-size: 20px; }
+    .quiz-page #quizGame:has(#roundEnd:not(.hidden)) #tiles small { font-size: 18px; }
+    .quiz-page #quizGame:has(#roundEnd:not(.hidden)) #question { font-size: 26px; }
+}
