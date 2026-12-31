@@ -8,6 +8,7 @@ const PLAYED_KEY = 'bw_quiz_played';
 const HIDDEN_KEY = 'bw_quiz_hidden';
 const PENDING_KEY = 'bw_quiz_pending_ratings';
 const NAMES_KEY = 'bw_quiz_names';
+const LOOKS_KEY = 'bw_quiz_looks';
 const BEST_KEY = 'bw_quiz_best';
 const DEVICE_KEY = 'bw_quiz_device';
 
@@ -82,7 +83,7 @@ const areaName = card => AREAS[areaOf(card)];
 const nameInputs = () => [...document.querySelectorAll('#names input')];
 const names = () => nameInputs().map(i => i.value.trim().slice(0, 16)).filter(Boolean);
 
-/** The picture of a player: the same gladiator and colour all through a game. */
+/** The picture of a player: a gladiator that brings its own colour. */
 function icon(look) {
     const avatar = Avatars.element(look);
     avatar.classList.add(`look-${look}`);
@@ -91,13 +92,31 @@ function icon(look) {
 }
 const lookOf = player => player.look ?? state.players.indexOf(player);
 
-function addNameRow(value = '') {
+/** The next gladiator after this one that no other player has. */
+function freeLook(from) {
+    const taken = [...document.querySelectorAll('.q-seat')].map(b => Number(b.dataset.look));
+    for (let step = 1; step <= Avatars.count; step++) {
+        const look = (from + step) % Avatars.count;
+        if (!taken.includes(look)) return look;
+    }
+    return from;
+}
+
+function setLook(seat, look) {
+    seat.dataset.look = look;
+    seat.replaceChildren(icon(look));
+}
+
+function addNameRow(value = '', look = freeLook(-1)) {
     const row = el('div', { className: 'q-name' });
+    const seat = el('button', { type: 'button', className: 'q-seat' });
+    setLook(seat, look);
+    seat.addEventListener('click', () => setLook(seat, freeLook(Number(seat.dataset.look))));
     const input = el('input', { type: 'text', maxLength: 16, value, autocomplete: 'off', enterKeyHint: 'done' });
     const remove = el('button', { type: 'button', className: 'q-remove', textContent: '✕' });
     remove.setAttribute('aria-label', 'Poista pelaaja');
     remove.addEventListener('click', () => { row.remove(); numberRows(); updateSetup(); });
-    row.append(el('span', { className: 'q-seat' }), input, remove);
+    row.append(seat, input, remove);
     $('names').append(row);
     numberRows();
     return input;
@@ -108,7 +127,7 @@ function numberRows() {
     inputs.forEach((input, i) => {
         input.placeholder = `Pelaaja ${i + 1}`;
         input.setAttribute('aria-label', `Pelaaja ${i + 1}`);
-        input.previousElementSibling.replaceChildren(icon(i));
+        input.previousElementSibling.setAttribute('aria-label', `Vaihda pelaajan ${i + 1} hahmo`);
         input.nextElementSibling.disabled = inputs.length <= 1;
     });
     $('addPlayer').classList.toggle('hidden', inputs.length >= 8);
@@ -139,7 +158,10 @@ function updateSetup() {
 
 async function init() {
     const saved = readList(NAMES_KEY);
-    (saved.length >= 1 ? saved.slice(0, 8) : ['', '']).forEach(name => addNameRow(name));
+    const stored = readList(LOOKS_KEY).filter(n => Number.isInteger(n) && n >= 0 && n < Avatars.count);
+    // Saved pictures count only as a full set of different ones.
+    const looks = stored.length === saved.length && new Set(stored).size === stored.length ? stored : [];
+    (saved.length >= 1 ? saved.slice(0, 8) : ['', '']).forEach((name, i) => addNameRow(name, looks[i]));
     $('areas').append(...Object.entries(AREAS).map(([value, text]) => toggle('checkbox', 'area', value, text, false)));
     try {
         const response = await fetch('tietovisa-cards.json');
@@ -162,8 +184,8 @@ $('setupForm').addEventListener('submit', event => {
     store(NAMES_KEY, names());
     gameAreas = checkedAreas();
     state = Rules.newGame(names(), Rules.pickCards(playable(), gameAreas, count, readList(PLAYED_KEY)));
-    // An empty row is skipped, but the others keep the picture shown beside them.
-    const looks = nameInputs().flatMap((input, i) => (input.value.trim() ? [i] : []));
+    const looks = nameInputs().filter(i => i.value.trim()).map(i => Number(i.previousElementSibling.dataset.look));
+    store(LOOKS_KEY, looks);
     state.players.forEach((p, i) => { p.look = looks[i]; });
     lastTurn = null;
     lastLeaders = [];
@@ -199,10 +221,11 @@ function tileFor(card, option, i, opened, closed) {
     return tile;
 }
 
-/** The question on the background of its area. */
+/** The question, with the colours and the drawing of its area below it. */
 function showQuestion(card) {
     $('question').textContent = card.question;
-    $('card').style.backgroundImage = `url("images/areas/${areaOf(card)}.svg")`;
+    document.body.dataset.area = areaOf(card);
+    $('board').style.backgroundImage = `url("images/areas/${areaOf(card)}.svg")`;
 }
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
