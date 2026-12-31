@@ -142,7 +142,7 @@ html:has(.quiz-page) { background: #f6f3ec; }
 #status strong { font-size: 24px; }
 /* Below the question everything lies on a quiet drawing of the area
    (images/areas), all the way down. Text there needs a solid ground. */
-#board { flex: 1; display: flex; flex-direction: column; margin: 0 -14px; padding: 12px 14px calc(4px + env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; background: var(--area) center top / 200px 180px; }
+#board { flex: 1; display: flex; flex-direction: column; margin: 0 -14px; padding: 12px 14px calc(4px + env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; background: var(--area) var(--drawing, none) center top / 200px 180px; }
 #board .q-link, #board legend, #board label { border-radius: 12px; background-color: var(--area); }
 #board .q-segment span { border-color: var(--area-ink); background: var(--area-light); }
 #board .q-segment input:checked + span { border-color: var(--q-main); background: var(--q-chosen); }
