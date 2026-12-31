@@ -141,5 +141,8 @@
         return state.players.filter(p => p.total === best);
     }
 
-    root.TietovisaRules = { AREAS, inAreas, pickCards, dealOptions, choicesFor, newGame, guess, pass, untouched, swapCard, nextRound, winners };
+    /** Who is ahead on banked points; nobody before the first ones. */
+    const leaders = state => winners(state).filter(p => p.total > 0);
+
+    root.TietovisaRules = { AREAS, inAreas, pickCards, dealOptions, choicesFor, newGame, guess, pass, untouched, swapCard, nextRound, winners, leaders };
 })(globalThis);

@@ -18,6 +18,8 @@ let state = null;
 let selected = null;
 let rating = 0;
 let gameAreas = [];
+let lastTurn = null; // the player whose turn was last announced
+let lastLeaders = [];
 let viewing = null; // index of the earlier card on screen, null for the current one
 
 function readList(key) {
@@ -75,9 +77,19 @@ function showCard() {
 // ── Setup ──────────────────────────────────────────────────────────────
 const checkedAreas = () => [...document.querySelectorAll('#areas input:checked')].map(i => i.value);
 /** A shared card is named after the first of its areas that is in this game. */
-const areaName = card => AREAS[card.areas.find(a => gameAreas.includes(a))];
+const areaOf = card => card.areas.find(a => gameAreas.includes(a)) ?? card.areas[0];
+const areaName = card => AREAS[areaOf(card)];
 const nameInputs = () => [...document.querySelectorAll('#names input')];
 const names = () => nameInputs().map(i => i.value.trim().slice(0, 16)).filter(Boolean);
+
+/** The picture of a player: the same gladiator and colour all through a game. */
+function icon(look) {
+    const avatar = Avatars.element(look);
+    avatar.classList.add(`look-${look}`);
+    avatar.setAttribute('aria-hidden', 'true');
+    return avatar;
+}
+const lookOf = player => player.look ?? state.players.indexOf(player);
 
 function addNameRow(value = '') {
     const row = el('div', { className: 'q-name' });
@@ -85,7 +97,7 @@ function addNameRow(value = '') {
     const remove = el('button', { type: 'button', className: 'q-remove', textContent: '✕' });
     remove.setAttribute('aria-label', 'Poista pelaaja');
     remove.addEventListener('click', () => { row.remove(); numberRows(); updateSetup(); });
-    row.append(input, remove);
+    row.append(el('span', { className: 'q-seat' }), input, remove);
     $('names').append(row);
     numberRows();
     return input;
@@ -96,6 +108,7 @@ function numberRows() {
     inputs.forEach((input, i) => {
         input.placeholder = `Pelaaja ${i + 1}`;
         input.setAttribute('aria-label', `Pelaaja ${i + 1}`);
+        input.previousElementSibling.replaceChildren(icon(i));
         input.nextElementSibling.disabled = inputs.length <= 1;
     });
     $('addPlayer').classList.toggle('hidden', inputs.length >= 8);
@@ -149,6 +162,12 @@ $('setupForm').addEventListener('submit', event => {
     store(NAMES_KEY, names());
     gameAreas = checkedAreas();
     state = Rules.newGame(names(), Rules.pickCards(playable(), gameAreas, count, readList(PLAYED_KEY)));
+    // An empty row is skipped, but the others keep the picture shown beside them.
+    const looks = nameInputs().flatMap((input, i) => (input.value.trim() ? [i] : []));
+    state.players.forEach((p, i) => { p.look = looks[i]; });
+    lastTurn = null;
+    lastLeaders = [];
+    $('scores').replaceChildren();
     show('quizGame');
     logGame('game');
     showCard();
@@ -180,12 +199,85 @@ function tileFor(card, option, i, opened, closed) {
     return tile;
 }
 
+/** The question on the background of its area. */
+function showQuestion(card) {
+    $('question').textContent = card.question;
+    $('card').style.backgroundImage = `url("images/areas/${areaOf(card)}.svg")`;
+}
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const animate = (node, frames, ms) => { if (!calm.matches) node.animate(frames, { duration: ms, easing: 'cubic-bezier(.2, .8, .3, 1)' }); };
+
+/** The line above the card. With a player it is a banner in their colour. */
+function showStatus(small, large, player = null) {
+    const text = el('span', { className: 'q-turn-text' });
+    text.append(el('small', { textContent: small }), ' ', el('strong', { textContent: large }));
+    $('status').className = player ? `turn look-${lookOf(player)}` : '';
+    $('status').replaceChildren(...(player ? [icon(lookOf(player))] : []), text);
+}
+
+/** The players in order of points. A changed order slides into place, and
+    whoever takes the lead jumps. */
+function showScores() {
+    const list = $('scores');
+    const before = new Map([...list.children].map(li => [li.dataset.seat, li.getBoundingClientRect()]));
+    const leaders = Rules.leaders(state);
+    list.classList.toggle('pair', state.players.length === 2);
+    list.classList.toggle('many', state.players.length > 2);
+    list.classList.toggle('crowd', state.players.length > 4);
+    list.style.setProperty('--columns', state.players.length > 6 ? 4 : state.players.length > 4 ? 3 : state.players.length);
+    list.replaceChildren(...[...state.players].sort((a, b) => b.total - a.total).map(p => {
+        const seat = state.players.indexOf(p);
+        const turn = !state.roundOver && seat === state.turn;
+        const lead = leaders.includes(p) && state.players.length > 1;
+        const item = el('li', { className: `look-${lookOf(p)} ${turn ? 'turn' : p.status}${lead ? ' lead' : ''}` });
+        item.dataset.seat = seat;
+        const mark = p.status === 'out' ? '✕ ' : p.status === 'passed' ? '✓ ' : '';
+        const extra = p.status === 'in' && p.points ? ` +${p.points}` : '';
+        item.append(icon(lookOf(p)), el('span', { textContent: mark + p.name }), el('b', { textContent: `${p.total}${extra}` }));
+        if (lead) item.append(el('span', { className: 'q-sr', textContent: 'johdossa' }));
+        return item;
+    }));
+    for (const item of list.children) {
+        const old = before.get(item.dataset.seat);
+        const now = item.getBoundingClientRect();
+        const [x, y] = old ? [old.left - now.left, old.top - now.top] : [0, 0];
+        const player = state.players[item.dataset.seat];
+        if (leaders.includes(player) && !lastLeaders.includes(player) && state.players.length > 1) {
+            animate(item, [
+                { transform: `translate(${x}px, ${y}px)`, zIndex: 1 },
+                { transform: 'translateY(-6px) scale(1.12)', zIndex: 1, offset: 0.45 },
+                { transform: 'none', zIndex: 1 },
+            ], 900);
+        } else if (x || y) {
+            animate(item, [{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], 500);
+        }
+    }
+    lastLeaders = leaders;
+}
+
+/** The phone changes hands: the banner slides in and the picture jumps. */
+function announceTurn() {
+    const [avatar] = $('status').children;
+    // From the left: a banner past the right edge would widen the page on a phone.
+    animate($('status'), [{ transform: 'translateX(-60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 380);
+    animate(avatar, [{ transform: 'scale(.5)' }, { transform: 'scale(1.35)', offset: 0.55 }, { transform: 'none' }], 750);
+}
+
+/** What the scores say at the end of a round. */
+function standing() {
+    const leaders = Rules.leaders(state);
+    if (state.players.length === 1) return `${state.players[0].total} p`;
+    if (!leaders.length) return 'Ei vielä pisteitä';
+    return leaders.length === 1 ? `${leaders[0].name} johtaa` : `Tasatilanne, ${leaders[0].total} p`;
+}
+
 /** Shows an earlier card of this game with its answers. Nothing can be played there. */
 function renderOld() {
     const { card, opened } = state.history[viewing];
     $('roundInfo').textContent = `Kierros ${viewing + 1}/${state.cards.length} · ${areaName(card)}`;
-    $('question').textContent = card.question;
-    $('status').replaceChildren(el('span'), el('strong', { textContent: 'Pelattu kortti' }));
+    showQuestion(card);
+    showStatus('', 'Pelattu kortti');
     $('tiles').replaceChildren(...card.options.map((option, i) => tileFor(card, option, i, opened, true)));
     for (const id of ['roundEnd', 'passBtn', 'nextBtn', 'swapBtn']) $(id).classList.add('hidden');
     renderNav();
@@ -216,21 +308,27 @@ const spareCard = () => Rules.pickCards(
 let lastMessage = '';
 function render(message = '') {
     const { card, opened, roundOver } = state;
-    lastMessage = message;
     viewing = null;
     selected = null;
     closeSheet();
     $('roundInfo').textContent = `Kierros ${state.round + 1}/${state.cards.length} · ${areaName(card)}`;
-    $('question').textContent = card.question;
-    $('scores').replaceChildren(...state.players.map((p, i) => {
-        const item = el('li', { className: !roundOver && i === state.turn ? 'turn' : p.status });
-        const mark = p.status === 'out' ? '✕ ' : p.status === 'passed' ? '✓ ' : '';
-        const extra = p.status === 'in' && p.points ? ` +${p.points}` : '';
-        item.append(el('span', { textContent: mark + p.name }), el('b', { textContent: `${p.total}${extra}` }));
-        return item;
-    }));
-    const turn = roundOver ? 'Kierros päättyi.' : state.players.length === 1 ? 'Sinun vuorosi' : `Vuorossa ${state.players[state.turn].name}`;
-    $('status').replaceChildren(el('span', { textContent: message }), el('strong', { textContent: turn }));
+    showQuestion(card);
+    // Only one new leader is news; the first bank of a game counts too.
+    const [leader, tied] = Rules.leaders(state);
+    const news = leader && !tied && state.players.length > 1 && !(lastLeaders.length === 1 && lastLeaders[0] === leader);
+    if (news && !roundOver) message = `${leader.name} siirtyi johtoon!`;
+    lastMessage = message;
+    showScores();
+    if (roundOver) {
+        showStatus('Kierros päättyi', standing(), Rules.leaders(state).length === 1 ? leader : null);
+        lastTurn = null;
+    } else {
+        const player = state.players[state.turn];
+        const solo = state.players.length === 1;
+        showStatus(solo ? message : `${message} Vuorossa`.trim(), solo ? 'Sinun vuorosi' : player.name, player);
+        if (lastTurn !== player && !solo) announceTurn();
+        lastTurn = player;
+    }
     $('tiles').replaceChildren(...card.options.map((option, i) => tileFor(card, option, i, opened, roundOver)));
     $('swapBtn').classList.toggle('hidden', !Rules.untouched(state) || !spareCard());
     renderNav();
@@ -308,8 +406,10 @@ function choose(index, tile) {
         input.addEventListener('keydown', e => { if (e.key === 'Enter') play(selected, input.value); });
         choices.append(input, button('Vastaa', () => play(selected, input.value)));
     }
+    const player = state.players[state.turn];
+    $('answer').firstElementChild.className = `q-sheet look-${lookOf(player)}`;
     $('answer').firstElementChild.replaceChildren(
-        el('p', { className: 'q-hint', textContent: `${state.players[state.turn].name} vastaa` }),
+        el('p', { className: 'q-hint', textContent: `${player.name} vastaa` }),
         el('h3', { textContent: card.options[index].text }),
         choices,
         ...(canCancel() ? [button('Peruuta', closeSheet, 'q-link')] : []),
@@ -409,7 +509,11 @@ $('nextBtn').addEventListener('click', () => {
     if (solo) return showSoloResult(state.players[0].total, state.cards.length);
     $('winner').textContent = `Voittaja: ${Rules.winners(state).map(p => p.name).join(' ja ')}`;
     $('standings').replaceChildren(...[...state.players].sort((a, b) => b.total - a.total)
-        .map(p => el('li', { textContent: `${p.name} – ${p.total} p` })));
+        .map(p => {
+            const item = el('li');
+            item.append(icon(lookOf(p)), el('span', { textContent: p.name }), el('b', { textContent: `${p.total} p` }));
+            return item;
+        }));
 });
 
 /** One player plays against their own best score for the same game length. */

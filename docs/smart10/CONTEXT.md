@@ -48,7 +48,10 @@ Tapa, jolla kortin vaihtoehtoihin vastataan:
 - *Numero*: kullekin vaihtoehdolle annetaan luku. Käytetään vain, kun tarkan luvun voi kohtuudella tietää. Muuten kortti tehdään järjestyskorttina.
 
 **Aihealue**:
-Kortti kuuluu yhteen tai useampaan: Suomi, maantiede, historia, luonto, tiede (myös tekniikka), kulttuuri, musiikki, pop (elokuvat, tv, pelit, sarjakuvat ja netti, ei musiikkia), elokuvat, pelit (video-, lauta- ja korttipelit sekä e-urheilu), autot (myös moottoriurheilu), 90-luku, ruoka ja juoma, kieli ja sanat, myytit ja uskonnot tai urheilu (myös e-urheilu). Aloittaja valitsee ennen peliä, mitkä ovat mukana, vähintään kaksi. Yhteinen kortti tulee peliin enintään kerran, vaikka useampi sen aihealueista olisi valittu. Jokaisessa aihealueessa on vähintään 40 korttia.
+Kortti kuuluu yhteen tai useampaan: Suomi, maantiede, historia, luonto, tiede (myös tekniikka), kulttuuri, musiikki, pop (elokuvat, tv, pelit, sarjakuvat ja netti, ei musiikkia), elokuvat, pelit (video-, lauta- ja korttipelit sekä e-urheilu), autot (myös moottoriurheilu), 90-luku, ruoka ja juoma, kieli ja sanat, myytit ja uskonnot tai urheilu (myös e-urheilu). Aloittaja valitsee ennen peliä, mitkä ovat mukana, vähintään kaksi. Yhteinen kortti tulee peliin enintään kerran, vaikka useampi sen aihealueista olisi valittu. Jokaisessa aihealueessa on vähintään 40 korttia. Kullakin on oma taustakuvansa (`images/areas/<tunnus>.svg`), joka näkyy kortin takana.
+
+**Johtaja**:
+Pelaaja, jolla on eniten talletettuja pisteitä. Merkitään kruunulla. Kierroksen tallettamattomat pisteet eivät vaikuta, eikä johtajaa ole ennen ensimmäistä talletusta.
 
 **Tilasto**:
 Nimettömät pelitapahtumat: kortin näyttö, vastaus, passaus, vaihto sekä pelin aloitus ja loppu aihealueineen. Selain tunnistetaan vain satunnaisella tunnisteella. Yhteenvedot näkyvät sivulla `tietovisa-admin.html` (vaatii ylläpitäjän avaimen).
