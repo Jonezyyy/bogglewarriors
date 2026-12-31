@@ -2,7 +2,6 @@
 const Rules = window.TietovisaRules;
 // A local server answers for itself, so test games stay out of the real statistics.
 const API = ['localhost', '127.0.0.1'].includes(location.hostname) ? '' : 'https://bogglewarriors-production.up.railway.app';
-const AREAS = Rules.AREAS;
 const TARGETS = [10, 20, 30];
 const PLAYED_KEY = 'bw_quiz_played';
 const HIDDEN_KEY = 'bw_quiz_hidden';
@@ -11,6 +10,143 @@ const NAMES_KEY = 'bw_quiz_names';
 const LOOKS_KEY = 'bw_quiz_looks';
 const BEST_KEY = 'bw_quiz_best_rounds';
 const DEVICE_KEY = 'bw_quiz_device';
+
+const LANG_KEY = 'bw_quiz_lang';
+const TEXT = {
+    fi: {
+        back: 'Etusivulle',
+        lead: 'Yksi puhelin, 1–8 pelaajaa. Vastaa tai passaa.',
+        players: 'Pelaajat',
+        addPlayer: '+ Lisää pelaaja',
+        pickAreas: 'Valitse vähintään 2 aihetta',
+        target: 'Montako pistettä voittoon?',
+        start: 'Aloita peli',
+        startSolo: 'Aloita yksinpeli',
+        scores: 'Pisteet',
+        rate: 'Arvioi kortti: 1 huono – 5 loistava',
+        pass: 'Passaa',
+        backToGame: 'Palaa peliin',
+        prev: 'Edellinen kortti',
+        next: 'Seuraava kortti',
+        swap: 'Vaihda kortti',
+        report: 'Ilmoita virhe',
+        reportLabel: 'Mikä kortissa on vialla?',
+        send: 'Lähetä',
+        again: 'Uusi peli',
+        answer: 'Vastaa',
+        removePlayer: 'Poista pelaaja',
+        loadError: 'Korttien lataus epäonnistui. Lataa sivu uudelleen.',
+        true: 'Totta',
+        false: 'Ei',
+        sayTrue: 'Totta!',
+        leading: 'johdossa',
+        noPoints: 'Ei vielä pisteitä',
+        playedCard: 'Pelattu kortti',
+        targetDone: 'Tavoite täynnä',
+        roundDone: 'Kierros päättyi',
+        turnOf: 'Vuorossa',
+        yourTurn: 'Sinun vuorosi',
+        result: 'Lopputulos',
+        continue: 'Jatka',
+        cancel: 'Peruuta',
+        swapped: 'Kortti vaihdettu.',
+        nobody: 'Kukaan ei saanut pisteitä',
+        winner: 'Voittaja',
+        winners: 'Voittajat',
+        and: ' ja ',
+        ranOut: 'Kortit loppuivat ennen tavoitetta.',
+        thanks: 'Kiitos, ilmoitus lähetetty.',
+        sendFailed: 'Lähetys epäonnistui.',
+        playerN: n => `Pelaaja ${n}`,
+        changeLook: n => `Vaihda pelaajan ${n} hahmo`,
+        pts: n => `${n} p`,
+        leads: name => `${name} johtaa`,
+        tie: n => `Tasatilanne, ${n} p`,
+        roundInfo: (n, area) => `Kierros ${n} · ${area}`,
+        goal: (n, area) => `Tavoite ${n} p · ${area}`,
+        tookLead: name => `${name} siirtyi johtoon!`,
+        passBank: n => `Passaa ja talleta ${n} p`,
+        right: name => `${name}: oikein!`,
+        wrong: name => `${name}: väärin.`,
+        passed: name => `${name} passasi.`,
+        answers: name => `${name} vastaa`,
+        lasted: n => `Peli kesti ${n} ${n === 1 ? 'kierroksen' : 'kierrosta'}.`,
+        youGot: n => `Sait ${n} p`,
+        soloDone: (t, n) => `${t} pistettä täyttyi ${n} kierroksella.`,
+        first: 'Tämä on ensimmäinen tuloksesi.',
+        record: n => `Uusi ennätys! Edellinen ennätys oli ${n}.`,
+        best: n => `Ennätyksesi on ${n}.`,
+    },
+    en: {
+        back: 'Home',
+        lead: 'One phone, 1–8 players. Answer or pass.',
+        players: 'Players',
+        addPlayer: '+ Add player',
+        pickAreas: 'Pick at least 2 topics',
+        target: 'How many points to win?',
+        start: 'Start game',
+        startSolo: 'Start solo game',
+        scores: 'Scores',
+        rate: 'Rate the card: 1 poor – 5 great',
+        pass: 'Pass',
+        backToGame: 'Back to the game',
+        prev: 'Previous card',
+        next: 'Next card',
+        swap: 'Swap card',
+        report: 'Report a mistake',
+        reportLabel: 'What is wrong with the card?',
+        send: 'Send',
+        again: 'New game',
+        answer: 'Answer',
+        removePlayer: 'Remove player',
+        loadError: 'Could not load the cards. Reload the page.',
+        true: 'True',
+        false: 'False',
+        sayTrue: 'True!',
+        leading: 'in the lead',
+        noPoints: 'No points yet',
+        playedCard: 'Played card',
+        targetDone: 'Target reached',
+        roundDone: 'Round over',
+        turnOf: 'Turn',
+        yourTurn: 'Your turn',
+        result: 'Final result',
+        continue: 'Continue',
+        cancel: 'Cancel',
+        swapped: 'Card swapped.',
+        nobody: 'Nobody scored a point',
+        winner: 'Winner',
+        winners: 'Winners',
+        and: ' and ',
+        ranOut: 'The cards ran out before the target.',
+        thanks: 'Thanks, the report was sent.',
+        sendFailed: 'Sending failed.',
+        playerN: n => `Player ${n}`,
+        changeLook: n => `Change the character of player ${n}`,
+        pts: n => `${n} pts`,
+        leads: name => `${name} leads`,
+        tie: n => `Tied at ${n} pts`,
+        roundInfo: (n, area) => `Round ${n} · ${area}`,
+        goal: (n, area) => `Target ${n} pts · ${area}`,
+        tookLead: name => `${name} takes the lead!`,
+        passBank: n => `Pass and bank ${n} pts`,
+        right: name => `${name}: correct!`,
+        wrong: name => `${name}: wrong.`,
+        passed: name => `${name} passed.`,
+        answers: name => `${name} answers`,
+        lasted: n => `The game took ${n} ${n === 1 ? 'round' : 'rounds'}.`,
+        youGot: n => `You got ${n} pts`,
+        soloDone: (t, n) => `${t} points in ${n} ${n === 1 ? 'round' : 'rounds'}.`,
+        first: 'This is your first result.',
+        record: n => `New record! The old record was ${n}.`,
+        best: n => `Your record is ${n}.`,
+    },
+};
+let lang = 'fi';
+try { if (localStorage.getItem(LANG_KEY) === 'en') lang = 'en'; } catch { /* private mode */ }
+let t = TEXT[lang];
+let wantedLang = lang;
+let translations = null; // English cards, fetched when first needed
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
@@ -37,7 +173,9 @@ function store(key, value) {
 const addOnce = (key, value) => store(key, [...new Set([...readList(key), value])]);
 /** Moves the card to the end of the list, so the longest unseen one returns first. */
 const markPlayed = id => store(PLAYED_KEY, [...readList(PLAYED_KEY).filter(x => x !== id), id]);
-const playable = () => cards.filter(c => !readList(HIDDEN_KEY).includes(c.id));
+const deck = () => lang === 'en' ? Rules.localize(cards, translations ?? {}) : cards;
+const playable = () => deck().filter(c => !readList(HIDDEN_KEY).includes(c.id));
+const areaNames = () => lang === 'en' ? Rules.AREAS_EN : Rules.AREAS;
 
 // ── Statistics ─────────────────────────────────────────────────────────
 /** A random id for this browser. It says nothing about who is playing. */
@@ -80,7 +218,7 @@ function showCard() {
 const checkedAreas = () => [...document.querySelectorAll('#areas input:checked')].map(i => i.value);
 /** A shared card is named after the first of its areas that is in this game. */
 const areaOf = card => card.areas.find(a => gameAreas.includes(a)) ?? card.areas[0];
-const areaName = card => AREAS[areaOf(card)];
+const areaName = card => areaNames()[areaOf(card)];
 const nameInputs = () => [...document.querySelectorAll('#names input')];
 const names = () => nameInputs().map(i => i.value.trim().slice(0, 16)).filter(Boolean);
 
@@ -115,7 +253,7 @@ function addNameRow(value = '', look = freeLook(-1)) {
     seat.addEventListener('click', () => setLook(seat, freeLook(Number(seat.dataset.look))));
     const input = el('input', { type: 'text', maxLength: 16, value, autocomplete: 'off', enterKeyHint: 'done' });
     const remove = el('button', { type: 'button', className: 'q-remove', textContent: '✕' });
-    remove.setAttribute('aria-label', 'Poista pelaaja');
+    remove.setAttribute('aria-label', t.removePlayer);
     remove.addEventListener('click', () => { row.remove(); numberRows(); updateSetup(); });
     row.append(seat, input, remove);
     $('names').append(row);
@@ -126,9 +264,9 @@ function addNameRow(value = '', look = freeLook(-1)) {
 function numberRows() {
     const inputs = nameInputs();
     inputs.forEach((input, i) => {
-        input.placeholder = `Pelaaja ${i + 1}`;
-        input.setAttribute('aria-label', `Pelaaja ${i + 1}`);
-        input.previousElementSibling.setAttribute('aria-label', `Vaihda pelaajan ${i + 1} hahmo`);
+        input.placeholder = t.playerN(i + 1);
+        input.setAttribute('aria-label', t.playerN(i + 1));
+        input.previousElementSibling.setAttribute('aria-label', t.changeLook(i + 1));
         input.nextElementSibling.disabled = inputs.length <= 1;
     });
     $('addPlayer').classList.toggle('hidden', inputs.length >= 8);
@@ -145,7 +283,7 @@ function updateSetup() {
     const available = playable().some(c => Rules.inAreas(c, checkedAreas()));
     const players = names().length;
     // An empty second row must not start a solo game unnoticed.
-    $('startBtn').textContent = players === 1 ? 'Aloita yksinpeli' : 'Aloita peli';
+    $('startBtn').textContent = players === 1 ? t.startSolo : t.start;
     $('startBtn').disabled = !(checkedAreas().length >= 2 && players >= 1 && players <= 8 && available);
 }
 
@@ -155,19 +293,55 @@ async function init() {
     // Saved pictures count only as a full set of different ones.
     const looks = stored.length === saved.length && new Set(stored).size === stored.length ? stored : [];
     (saved.length >= 1 ? saved.slice(0, 8) : ['', '']).forEach((name, i) => addNameRow(name, looks[i]));
-    $('areas').append(...Object.entries(AREAS).map(([value, text]) => toggle('checkbox', 'area', value, text, false)));
+    $('areas').append(...Object.entries(areaNames()).map(([value, text]) => toggle('checkbox', 'area', value, text, false)));
     try {
         const response = await fetch('tietovisa-cards.json');
         if (!response.ok) throw new Error(response.status);
         cards = await response.json();
     } catch (err) {
         console.error('Could not load cards:', err);
-        $('setupError').textContent = 'Korttien lataus epäonnistui. Lataa sivu uudelleen.';
+        $('setupError').textContent = t.loadError;
     }
-    $('targets').append(...TARGETS.map(n => toggle('radio', 'target', n, `${n} p`, n === 20)));
-    updateSetup();
+    $('targets').append(...TARGETS.map(n => toggle('radio', 'target', n, t.pts(n), n === 20)));
+    await setLanguage(lang);
     flushRatings();
 }
+
+/** Relabels the setup screen; the language cannot change during a game. */
+async function setLanguage(next) {
+    wantedLang = next;
+    let failed = false;
+    if (next === 'en' && !translations) {
+        try {
+            const response = await fetch('tietovisa-en.json');
+            if (!response.ok) throw new Error(response.status);
+            translations = await response.json();
+        } catch (err) {
+            console.error('Could not load translations:', err);
+            failed = true;
+        }
+        if (wantedLang !== next) return; // a later tap decides
+    }
+    // Without its cards English cannot be played; the saved choice stays for the next visit.
+    lang = failed ? 'fi' : next;
+    t = TEXT[lang];
+    if (!failed) try { localStorage.setItem(LANG_KEY, lang); } catch { /* private mode */ }
+    $('setupError').textContent = failed || !cards.length ? t.loadError : '';
+    document.documentElement.lang = lang;
+    for (const node of document.querySelectorAll('[data-t]')) node.textContent = t[node.dataset.t];
+    for (const node of document.querySelectorAll('[data-t-label]')) node.setAttribute('aria-label', t[node.dataset.tLabel]);
+    for (const input of document.querySelectorAll('#areas input')) input.nextElementSibling.textContent = areaNames()[input.value];
+    for (const input of document.querySelectorAll('#targets input')) input.nextElementSibling.textContent = t.pts(input.value);
+    for (const b of nameInputs()) b.nextElementSibling.setAttribute('aria-label', t.removePlayer);
+    for (const b of document.querySelectorAll('#langs button')) b.setAttribute('aria-pressed', b.dataset.lang === lang);
+    numberRows();
+    updateSetup();
+}
+
+$('langs').addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (button) setLanguage(button.dataset.lang);
+});
 
 $('addPlayer').addEventListener('click', () => { addNameRow().focus(); updateSetup(); });
 $('setupForm').addEventListener('input', updateSetup);
@@ -193,12 +367,13 @@ $('setupForm').addEventListener('submit', event => {
 function show(id) {
     for (const section of ['setup', 'quizGame', 'final']) $(section).classList.toggle('hidden', section !== id);
     if (id !== 'quizGame') $('roundInfo').textContent = 'Stupid 10';
+    $('langs').classList.toggle('hidden', id !== 'setup');
     window.scrollTo(0, 0);
 }
 
 // ── Game ───────────────────────────────────────────────────────────────
 function answerText(card, option) {
-    if (card.type === 'truefalse') return option.answer ? 'Totta' : 'Ei';
+    if (card.type === 'truefalse') return option.answer ? t.true : t.false;
     if (card.type === 'order') return `${option.answer}.`;
     return String(option.answer);
 }
@@ -254,7 +429,7 @@ function showScores() {
         const mark = p.status === 'out' ? '✕ ' : p.status === 'passed' ? '✓ ' : '';
         const extra = p.status === 'in' && p.points ? ` +${p.points}` : '';
         item.append(icon(lookOf(p)), el('span', { textContent: mark + p.name }), el('b', { textContent: `${p.total}${extra}` }));
-        if (lead) item.append(el('span', { className: 'q-sr', textContent: 'johdossa' }));
+        if (lead) item.append(el('span', { className: 'q-sr', textContent: t.leading }));
         return item;
     }));
     for (const item of list.children) {
@@ -286,17 +461,17 @@ function announceTurn() {
 /** What the scores say at the end of a round. */
 function standing() {
     const leaders = Rules.leaders(state);
-    if (state.players.length === 1) return `${state.players[0].total} p`;
-    if (!leaders.length) return 'Ei vielä pisteitä';
-    return leaders.length === 1 ? `${leaders[0].name} johtaa` : `Tasatilanne, ${leaders[0].total} p`;
+    if (state.players.length === 1) return t.pts(state.players[0].total);
+    if (!leaders.length) return t.noPoints;
+    return leaders.length === 1 ? t.leads(leaders[0].name) : t.tie(leaders[0].total);
 }
 
 /** Shows an earlier card of this game with its answers. Nothing can be played there. */
 function renderOld() {
     const { card, opened } = state.history[viewing];
-    $('roundInfo').textContent = `Kierros ${viewing + 1} · ${areaName(card)}`;
+    $('roundInfo').textContent = t.roundInfo(viewing + 1, areaName(card));
     showQuestion(card);
-    showStatus('', 'Pelattu kortti');
+    showStatus('', t.playedCard);
     $('tiles').replaceChildren(...card.options.map((option, i) => tileFor(card, option, i, opened, true)));
     for (const id of ['roundEnd', 'passBtn', 'nextBtn', 'swapBtn']) $(id).classList.add('hidden');
     renderNav();
@@ -330,21 +505,21 @@ function render(message = '') {
     viewing = null;
     selected = null;
     closeSheet();
-    $('roundInfo').textContent = `Tavoite ${state.target} p · ${areaName(card)}`;
+    $('roundInfo').textContent = t.goal(state.target, areaName(card));
     showQuestion(card);
     // Only one new leader is news; the first bank of a game counts too.
     const [leader, tied] = Rules.leaders(state);
     const news = leader && !tied && state.players.length > 1 && !(lastLeaders.length === 1 && lastLeaders[0] === leader);
-    if (news && !roundOver) message = `${leader.name} siirtyi johtoon!`;
+    if (news && !roundOver) message = t.tookLead(leader.name);
     lastMessage = message;
     showScores();
     if (roundOver) {
-        showStatus(Rules.targetReached(state) ? 'Tavoite täynnä' : 'Kierros päättyi', standing(), Rules.leaders(state).length === 1 ? leader : null);
+        showStatus(Rules.targetReached(state) ? t.targetDone : t.roundDone, standing(), Rules.leaders(state).length === 1 ? leader : null);
         lastTurn = null;
     } else {
         const player = state.players[state.turn];
         const solo = state.players.length === 1;
-        showStatus(solo ? message : `${message} Vuorossa`.trim(), solo ? 'Sinun vuorosi' : player.name, player);
+        showStatus(solo ? message : `${message} ${t.turnOf}`.trim(), solo ? t.yourTurn : player.name, player);
         if (lastTurn !== player && !solo) announceTurn();
         lastTurn = player;
     }
@@ -354,20 +529,20 @@ function render(message = '') {
     $('roundEnd').classList.toggle('hidden', !roundOver);
     $('passBtn').classList.toggle('hidden', roundOver);
     const points = roundOver ? 0 : state.players[state.turn].points;
-    $('passBtn').textContent = points ? `Passaa ja talleta ${points} p` : 'Passaa';
+    $('passBtn').textContent = points ? t.passBank(points) : t.pass;
     $('nextBtn').classList.toggle('hidden', !roundOver);
-    $('nextBtn').textContent = !Rules.targetReached(state) && spareCard() ? 'Seuraava kortti' : 'Lopputulos';
+    $('nextBtn').textContent = !Rules.targetReached(state) && spareCard() ? t.next : t.result;
 }
 
 function play(index, value) {
     const name = state.players[state.turn].name;
-    const data = { ...turnData(), option: state.card.options[index].text };
+    const data = { ...turnData(), option: state.card.options[index].key ?? state.card.options[index].text };
     const correct = Rules.guess(state, index, value);
     if (correct === null) return;
     logEvent('answer', { ...data, correct });
     turnStart = performance.now();
     markPlayed(state.card.id);
-    const message = correct ? `${name}: oikein!` : `${name}: väärin.`;
+    const message = correct ? t.right(name) : t.wrong(name);
     if (correct || state.card.type !== 'choice') return render(message);
     showMistake(state.card.options[index], value, message);
 }
@@ -381,7 +556,7 @@ function showMistake(option, value, message) {
         if (b.textContent === option.answer) b.classList.add('right');
     }
     sheet.querySelector('.q-hint').textContent = message;
-    const next = el('button', { type: 'button', className: 'q-primary', textContent: 'Jatka' });
+    const next = el('button', { type: 'button', className: 'q-primary', textContent: t.continue });
     next.addEventListener('click', () => { turnStart = performance.now(); render(message); });
     sheet.append(next);
     next.focus();
@@ -408,7 +583,7 @@ function choose(index, tile) {
     };
     const choices = el('div', { className: `q-choices ${card.type}` });
     if (card.type === 'truefalse') {
-        choices.append(button('Totta!', () => play(selected)));
+        choices.append(button(t.sayTrue, () => play(selected)));
     } else if (card.type === 'choice') {
         choices.append(...Rules.choicesFor(card, index, opened).map(c => button(c, () => play(selected, c))));
     } else if (card.type === 'order') {
@@ -421,17 +596,17 @@ function choose(index, tile) {
         });
     } else {
         const input = el('input', { type: 'number', inputMode: 'numeric' });
-        input.setAttribute('aria-label', 'Vastaus');
+        input.setAttribute('aria-label', t.answer);
         input.addEventListener('keydown', e => { if (e.key === 'Enter') play(selected, input.value); });
-        choices.append(input, button('Vastaa', () => play(selected, input.value)));
+        choices.append(input, button(t.answer, () => play(selected, input.value)));
     }
     const player = state.players[state.turn];
     $('answer').firstElementChild.className = `q-sheet look-${lookOf(player)}`;
     $('answer').firstElementChild.replaceChildren(
-        el('p', { className: 'q-hint', textContent: `${player.name} vastaa` }),
+        el('p', { className: 'q-hint', textContent: t.answers(player.name) }),
         el('h3', { textContent: card.options[index].text }),
         choices,
-        ...(canCancel() ? [button('Peruuta', closeSheet, 'q-link')] : []),
+        ...(canCancel() ? [button(t.cancel, closeSheet, 'q-link')] : []),
     );
     $('answer').classList.remove('hidden');
     $('quiz').inert = true;
@@ -492,7 +667,7 @@ $('passBtn').addEventListener('click', () => {
     logEvent('pass', turnData());
     Rules.pass(state);
     turnStart = performance.now();
-    render(`${name} passasi.`);
+    render(t.passed(name));
 });
 
 $('swapBtn').addEventListener('click', () => {
@@ -502,7 +677,7 @@ $('swapBtn').addEventListener('click', () => {
     logEvent('swap', { cardId: old });
     showCard();
     resetReport();
-    render('Kortti vaihdettu.');
+    render(t.swapped);
     window.scrollTo(0, 0);
 });
 $('prevCard').addEventListener('click', () => turnCard(-1));
@@ -525,7 +700,7 @@ $('nextBtn').addEventListener('click', () => {
     showResult();
 });
 
-const joinNames = list => [list.slice(0, -1).join(', '), list.at(-1)].filter(Boolean).join(' ja ');
+const joinNames = list => [list.slice(0, -1).join(', '), list.at(-1)].filter(Boolean).join(t.and);
 
 function showResult() {
     const rounds = state.round + 1;
@@ -536,9 +711,9 @@ function showResult() {
         celebrate = showSoloResult(state.players[0].total, rounds);
     } else {
         const winners = Rules.winners(state).map(p => p.name);
-        $('winner').textContent = !celebrate ? 'Kukaan ei saanut pisteitä'
-            : `${winners.length > 1 ? 'Voittajat' : 'Voittaja'}: ${joinNames(winners)}`;
-        $('best').textContent = `Peli kesti ${rounds} ${rounds === 1 ? 'kierroksen' : 'kierrosta'}.`;
+        $('winner').textContent = !celebrate ? t.nobody
+            : `${winners.length > 1 ? t.winners : t.winner}: ${joinNames(winners)}`;
+        $('best').textContent = t.lasted(rounds);
     }
     // Without a single point there is nobody to put on the podium.
     const onPodium = p => scored && p.place <= 3;
@@ -547,7 +722,7 @@ function showResult() {
     $('standings').replaceChildren(...places.filter(p => !onPodium(p)).map(({ player, place }) => {
         const item = el('li');
         item.append(el('span', { textContent: `${place}.` }), icon(lookOf(player)),
-            el('span', { textContent: player.name }), el('b', { textContent: `${player.total} p` }));
+            el('span', { textContent: player.name }), el('b', { textContent: t.pts(player.total) }));
         return item;
     }));
     if (celebrate) throwConfetti(state.players.length === 1 ? 300 : 1500);
@@ -560,7 +735,7 @@ function showPodium(places, celebrate) {
         const column = el('li', { className: `look-${lookOf(player)} place-${place}` });
         column.style.order = i % 2 ? -i : i;
         const step = el('div', { className: 'q-step' });
-        step.append(el('strong', { textContent: `${place}.` }), el('span', { textContent: `${player.total} p` }));
+        step.append(el('strong', { textContent: `${place}.` }), el('span', { textContent: t.pts(player.total) }));
         const crown = el('span', { className: 'q-crown' });
         if (place === 1 && celebrate) column.append(crown);
         column.append(icon(lookOf(player)), el('span', { className: 'q-podium-name', textContent: player.name }), step);
@@ -597,19 +772,19 @@ function throwConfetti(wait) {
 /** One player tries to reach the target in as few rounds as possible.
     Returns whether there is something to celebrate. */
 function showSoloResult(total, rounds) {
-    $('winner').textContent = `Sait ${total} p`;
+    $('winner').textContent = t.youGot(total);
     if (!Rules.targetReached(state)) {
-        $('best').textContent = 'Kortit loppuivat ennen tavoitetta.';
+        $('best').textContent = t.ranOut;
         return false;
     }
     let best = {};
     try { best = JSON.parse(localStorage.getItem(BEST_KEY)) || {}; } catch { /* start over */ }
     const previous = best[state.target];
-    const result = `${state.target} pistettä täyttyi ${rounds} kierroksella.`;
+    const result = t.soloDone(state.target, rounds);
     if (previous === undefined || rounds < previous) store(BEST_KEY, { ...best, [state.target]: rounds });
-    if (previous === undefined) $('best').textContent = `${result} Tämä on ensimmäinen tuloksesi.`;
-    else if (rounds < previous) $('best').textContent = `Uusi ennätys! ${result} Edellinen ennätys oli ${previous}.`;
-    else $('best').textContent = `${result} Ennätyksesi on ${previous}.`;
+    if (previous === undefined) $('best').textContent = `${result} ${t.first}`;
+    else if (rounds < previous) $('best').textContent = `${result} ${t.record(previous)}`;
+    else $('best').textContent = `${result} ${t.best(previous)}`;
     return true;
 }
 
@@ -630,14 +805,14 @@ $('reportForm').addEventListener('submit', async event => {
         const response = await fetch(`${API}/quiz/report`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ cardId, message }),
+            body: JSON.stringify({ cardId, message: lang === 'en' ? `[EN] ${message}`.slice(0, 300) : message }),
         });
         if (!response.ok) throw new Error(response.status);
         resetReport();
-        $('reportStatus').textContent = 'Kiitos, ilmoitus lähetetty.';
+        $('reportStatus').textContent = t.thanks;
     } catch (err) {
         console.error('Report failed:', err);
-        $('reportStatus').textContent = 'Lähetys epäonnistui.';
+        $('reportStatus').textContent = t.sendFailed;
     }
 });
 

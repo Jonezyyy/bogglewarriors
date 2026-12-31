@@ -14,6 +14,20 @@
 
     const AREAS = { suomi: 'Suomi', maantiede: 'Maantiede', historia: 'Historia', luonto: 'Luonto', tiede: 'Tiede', kulttuuri: 'Kulttuuri', musiikki: 'Musiikki', pop: 'Pop', elokuvat: 'Elokuvat', pelit: 'Pelit', ruoka: 'Ruoka ja juoma', kieli: 'Kieli ja sanat', myytit: 'Myytit ja uskonnot', urheilu: 'Urheilu', autot: 'Autot', ysari: '90-luku' };
 
+    const AREAS_EN = { suomi: 'Finland', maantiede: 'Geography', historia: 'History', luonto: 'Nature', tiede: 'Science', kulttuuri: 'Culture', musiikki: 'Music', pop: 'Pop', elokuvat: 'Films', pelit: 'Games', ruoka: 'Food and drink', kieli: 'Language and words', myytit: 'Myths and religions', urheilu: 'Sport', autot: 'Cars', ysari: 'The 90s' };
+
+    /** The cards in another language. `key` keeps the original option text for the
+        statistics; a card without a translation is left out. */
+    function localize(cards, translations) {
+        return cards.flatMap(card => {
+            const tr = translations[card.id];
+            if (!tr) return [];
+            const t = value => typeof value === 'string' ? tr.t[value] ?? value : value;
+            const options = card.options.map(o => ({ ...o, key: o.text, text: t(o.text), answer: t(o.answer) }));
+            return [{ ...card, question: tr.q, options, ...(card.choices && { choices: card.choices.map(t) }) }];
+        });
+    }
+
     const inAreas = (card, areas) => card.areas.some(a => areas.includes(a));
 
     /** Unplayed cards come first, then the ones played longest ago (`played` is
@@ -156,5 +170,5 @@
     /** Who is ahead on banked points; nobody before the first ones. */
     const leaders = state => winners(state).filter(p => p.total > 0);
 
-    root.TietovisaRules = { AREAS, inAreas, pickCards, dealOptions, choicesFor, newGame, guess, pass, untouched, swapCard, targetReached, nextRound, winners, standings, leaders };
+    root.TietovisaRules = { AREAS, AREAS_EN, localize, inAreas, pickCards, dealOptions, choicesFor, newGame, guess, pass, untouched, swapCard, targetReached, nextRound, winners, standings, leaders };
 })(globalThis);
