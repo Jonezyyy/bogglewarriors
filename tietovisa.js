@@ -410,9 +410,6 @@ function showStatus(small, large, player = null) {
     $('status').replaceChildren(...(player ? [icon(lookOf(player))] : []), text);
 }
 
-/** The seat of a wrong answer the scores have not shown yet. */
-let wrongSeat = null;
-
 /** The players in order of points. A changed order slides into place, and
     whoever takes the lead jumps. */
 function showScores() {
@@ -432,8 +429,7 @@ function showScores() {
         const mark = p.status === 'out' ? '✕ ' : p.status === 'passed' ? '✓ ' : '';
         const extra = p.status === 'in' && p.points ? ` +${p.points}` : '';
         const news = lead && !lastLeaders.includes(p);
-        const mood = seat === wrongSeat ? 'wrong' : news ? 'lead' : undefined;
-        item.append(icon(lookOf(p), mood), el('span', { textContent: mark + p.name }), el('b', { textContent: `${p.total}${extra}` }));
+        item.append(icon(lookOf(p), news ? 'lead' : undefined), el('span', { textContent: mark + p.name }), el('b', { textContent: `${p.total}${extra}` }));
         if (lead) item.append(el('span', { className: 'q-sr', textContent: t.leading }));
         return item;
     }));
@@ -453,7 +449,6 @@ function showScores() {
         }
     }
     lastLeaders = leaders;
-    wrongSeat = null;
 }
 
 /** The phone changes hands: the banner slides in and the picture jumps. */
@@ -546,32 +541,54 @@ function play(index, value) {
     const seat = state.turn;
     const correct = Rules.guess(state, index, value);
     if (correct === null) return;
-    if (!correct) wrongSeat = seat;
     logEvent('answer', { ...data, correct });
     turnStart = performance.now();
     markPlayed(state.card.id);
     const message = correct ? t.right(name) : t.wrong(name);
-    if (correct || state.card.type !== 'choice') return render(message);
-    showMistake(state.card.options[index], value, message, seat);
+    showAnswer(state.card.options[index], value, correct, message, seat);
 }
 
-/** Marks the tapped answer and the right one before the game goes on. */
-function showMistake(option, value, message, seat) {
+/** An answer is on the sheet and the game waits to go on: nothing cancels it. */
+let answered = false;
+
+/** Marks the tapped answer on the sheet and lets the player's hero react where
+    it was waiting. A wrong choice stays until it is read; anything else goes on
+    by itself once the hero has played. */
+function showAnswer(option, value, correct, message, seat) {
     const sheet = $('answer').firstElementChild;
-    sheet.querySelector('.avatar').replaceWith(icon(lookOf(state.players[seat]), 'wrong'));
+    const avatar = icon(lookOf(state.players[seat]), correct ? 'right' : 'wrong');
+    const type = state.card.type;
+    const read = !correct && type === 'choice';
+    answered = true;
+    const tapped = type === 'order' ? `${value}.` : type === 'truefalse' ? t.sayTrue : value;
     for (const b of sheet.querySelectorAll('.q-choice')) {
         b.disabled = true;
-        if (b.textContent === value) b.classList.add('wrong');
-        if (b.textContent === option.answer) b.classList.add('right');
+        if (type === 'number') continue;
+        if (b.textContent === tapped) b.classList.add(correct ? 'right' : 'wrong');
+        if (type === 'choice' && b.textContent === option.answer) b.classList.add('right');
     }
+    for (const input of sheet.querySelectorAll('input')) input.disabled = true;
+    sheet.querySelector('.q-link')?.remove();
+    // Closed answers are not struck through, as used places are while choosing.
+    sheet.querySelector('.q-choices').classList.add('done');
+    sheet.querySelector('.avatar').replaceWith(avatar);
     sheet.querySelector('.q-hint').textContent = message;
     const next = el('button', { type: 'button', className: 'q-primary', textContent: t.continue });
-    next.addEventListener('click', () => { turnStart = performance.now(); render(message); });
+    const goOn = () => {
+        // The button is gone if the game has moved on by other means.
+        if (!answered || !next.isConnected) return;
+        answered = false;
+        turnStart = performance.now();
+        render(message);
+    };
+    next.addEventListener('click', goOn);
     sheet.append(next);
     next.focus();
+    if (!read) setTimeout(goOn, 1800);
 }
 
 function closeSheet() {
+    answered = false;
     $('answer').classList.add('hidden');
     $('quiz').inert = false;
     document.querySelectorAll('#tiles button').forEach(b => b.classList.remove('selected'));
@@ -579,7 +596,7 @@ function closeSheet() {
 
 /** Seeing the answers of a choice card is a commitment: there is no way back.
     The other types can be cancelled, so a stray tap costs nothing. */
-const canCancel = () => state.card.type !== 'choice';
+const canCancel = () => !answered && state.card.type !== 'choice';
 
 function choose(index, tile) {
     const { card, opened } = state;
@@ -606,7 +623,11 @@ function choose(index, tile) {
     } else {
         const input = el('input', { type: 'number', inputMode: 'numeric' });
         input.setAttribute('aria-label', t.answer);
-        input.addEventListener('keydown', e => { if (e.key === 'Enter') play(selected, input.value); });
+        input.addEventListener('keydown', e => { if (e.key !== 'Enter') return;
+            // The same Enter would press the Continue button that takes the focus.
+            e.preventDefault();
+            play(selected, input.value);
+        });
         choices.append(input, button(t.answer, () => play(selected, input.value)));
     }
     const player = state.players[state.turn];
@@ -746,19 +767,15 @@ function showPodium(places, celebrate) {
         column.style.order = i % 2 ? -i : i;
         const step = el('div', { className: 'q-step' });
         step.append(el('strong', { textContent: `${place}.` }), el('span', { textContent: t.pts(player.total) }));
-        const crown = el('span', { className: 'q-crown' });
         const avatar = icon(lookOf(player), place === 1 && celebrate ? 'win' : 'lose');
-        // A hero with a whole body gets a crown of its own, on the head.
-        if (place === 1 && celebrate && !avatar.classList.contains('full')) column.append(crown);
-        column.append(avatar, el('span', { className: 'q-podium-name', textContent: player.name }), step);
+        step.append(el('span', { className: 'q-podium-name', textContent: player.name }));
+        column.append(avatar, step);
         return column;
     }));
     for (const column of $('podium').children) {
         const place = Number(column.className.match(/place-(\d)/)[1]);
         const wait = places.length === 1 ? 0 : (3 - place) * 500;
         animate(column, [{ transform: 'translateY(105%)' }, { transform: 'none' }], 700, wait);
-        const crown = column.querySelector('.q-crown');
-        if (crown) animate(crown, [{ transform: 'translateY(-60px) rotate(-25deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], 500, wait + 500);
     }
 }
 
