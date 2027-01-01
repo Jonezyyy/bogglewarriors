@@ -4,6 +4,7 @@ Browser word games (Timed, Zen, Daily, Play with friends) and the quiz Stupid 10
 
 Read the one that fits the task:
 - `README.md`: files, routes, invariants, environment variables. Update it when they change.
+- `docs/coding-standards.md`: how code is written here. Read before changing code.
 - `GLOSSARY.md`: terms of the word game.
 - `docs/smart10/CONTEXT.md` and `docs/smart10/adr/`: quiz terms, card rules and decisions. Read before touching the quiz.
 
