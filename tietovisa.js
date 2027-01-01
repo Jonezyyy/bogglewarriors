@@ -223,8 +223,8 @@ const nameInputs = () => [...document.querySelectorAll('#names input')];
 const names = () => nameInputs().map(i => i.value.trim().slice(0, 16)).filter(Boolean);
 
 /** The picture of a player: a hero that brings its own colour. */
-function icon(look) {
-    const avatar = Heroes.element(look);
+function icon(look, mood) {
+    const avatar = Heroes.element(look, mood);
     avatar.classList.add(`look-${look}`);
     avatar.setAttribute('aria-hidden', 'true');
     return avatar;
@@ -410,6 +410,9 @@ function showStatus(small, large, player = null) {
     $('status').replaceChildren(...(player ? [icon(lookOf(player))] : []), text);
 }
 
+/** The seat of a wrong answer the scores have not shown yet. */
+let wrongSeat = null;
+
 /** The players in order of points. A changed order slides into place, and
     whoever takes the lead jumps. */
 function showScores() {
@@ -428,7 +431,9 @@ function showScores() {
         item.dataset.seat = seat;
         const mark = p.status === 'out' ? '✕ ' : p.status === 'passed' ? '✓ ' : '';
         const extra = p.status === 'in' && p.points ? ` +${p.points}` : '';
-        item.append(icon(lookOf(p)), el('span', { textContent: mark + p.name }), el('b', { textContent: `${p.total}${extra}` }));
+        const news = lead && !lastLeaders.includes(p);
+        const mood = seat === wrongSeat ? 'wrong' : news ? 'lead' : undefined;
+        item.append(icon(lookOf(p), mood), el('span', { textContent: mark + p.name }), el('b', { textContent: `${p.total}${extra}` }));
         if (lead) item.append(el('span', { className: 'q-sr', textContent: t.leading }));
         return item;
     }));
@@ -448,6 +453,7 @@ function showScores() {
         }
     }
     lastLeaders = leaders;
+    wrongSeat = null;
 }
 
 /** The phone changes hands: the banner slides in and the picture jumps. */
@@ -537,19 +543,22 @@ function render(message = '') {
 function play(index, value) {
     const name = state.players[state.turn].name;
     const data = { ...turnData(), option: state.card.options[index].key ?? state.card.options[index].text };
+    const seat = state.turn;
     const correct = Rules.guess(state, index, value);
     if (correct === null) return;
+    if (!correct) wrongSeat = seat;
     logEvent('answer', { ...data, correct });
     turnStart = performance.now();
     markPlayed(state.card.id);
     const message = correct ? t.right(name) : t.wrong(name);
     if (correct || state.card.type !== 'choice') return render(message);
-    showMistake(state.card.options[index], value, message);
+    showMistake(state.card.options[index], value, message, seat);
 }
 
 /** Marks the tapped answer and the right one before the game goes on. */
-function showMistake(option, value, message) {
+function showMistake(option, value, message, seat) {
     const sheet = $('answer').firstElementChild;
+    sheet.querySelector('.avatar').replaceWith(icon(lookOf(state.players[seat]), 'wrong'));
     for (const b of sheet.querySelectorAll('.q-choice')) {
         b.disabled = true;
         if (b.textContent === value) b.classList.add('wrong');
@@ -603,6 +612,7 @@ function choose(index, tile) {
     const player = state.players[state.turn];
     $('answer').firstElementChild.className = `q-sheet look-${lookOf(player)}`;
     $('answer').firstElementChild.replaceChildren(
+        icon(lookOf(player), 'excited'),
         el('p', { className: 'q-hint', textContent: t.answers(player.name) }),
         el('h3', { textContent: card.options[index].text }),
         choices,
@@ -737,8 +747,10 @@ function showPodium(places, celebrate) {
         const step = el('div', { className: 'q-step' });
         step.append(el('strong', { textContent: `${place}.` }), el('span', { textContent: t.pts(player.total) }));
         const crown = el('span', { className: 'q-crown' });
-        if (place === 1 && celebrate) column.append(crown);
-        column.append(icon(lookOf(player)), el('span', { className: 'q-podium-name', textContent: player.name }), step);
+        const avatar = icon(lookOf(player), place === 1 && celebrate ? 'win' : 'lose');
+        // A hero with a whole body gets a crown of its own, on the head.
+        if (place === 1 && celebrate && !avatar.classList.contains('full')) column.append(crown);
+        column.append(avatar, el('span', { className: 'q-podium-name', textContent: player.name }), step);
         return column;
     }));
     for (const column of $('podium').children) {
