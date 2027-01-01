@@ -61,6 +61,7 @@
     .quiz-page .q-chips span, .quiz-page .q-segment span { min-height: 60px; font-size: 21px; }
     .quiz-page input[type="text"] { min-height: 58px; font-size: 22px; }
     .quiz-page .q-primary { min-height: 68px; font-size: 26px; }
+    .quiz-page .q-secondary { max-width: 640px; min-height: 60px; font-size: 21px; }
     .quiz-page #scores li, .quiz-page #scores.many li, .quiz-page #scores.crowd li { font-size: clamp(20px, 3vmin, 32px); }
     .quiz-page #scores li .avatar { width: clamp(34px, 5vmin, 54px); height: clamp(34px, 5vmin, 54px); }
     .quiz-page #status strong { font-size: clamp(30px, 4vmin, 44px); }
@@ -72,6 +73,7 @@
     .quiz-page #tiles button { min-height: clamp(56px, 7vh, 100px); font-size: clamp(22px, 3.2vmin, 34px); }
     .quiz-page #tiles button small { font-size: clamp(18px, 2.6vmin, 28px); }
     .quiz-page .q-link, .quiz-page #roundEnd legend { font-size: 18px; }
+    .quiz-page .q-link { min-height: 52px; }
     .quiz-page #roundEnd, .quiz-page .q-primary { max-width: 640px; }
     .quiz-page .q-sheet { max-width: 820px; padding: 24px; }
     .quiz-page .q-sheet h3 { font-size: 36px; }
@@ -126,4 +128,11 @@
 /* Stupid 10: the area drawing grows with the screen. */
 @media (min-width: 700px) and (min-height: 600px) {
     .quiz-page:has(#quizGame:not(.hidden)) { background-size: clamp(260px, 32vmin, 420px) auto; }
+}
+
+/* A finished round on an iPad in landscape: no stray scroll. */
+@media (min-width: 900px) and (min-height: 600px) and (max-height: 860px) and (orientation: landscape) {
+    .quiz-page .q-tools { padding: 0; }
+    .quiz-page #quizGame:has(#roundEnd:not(.hidden)) #status { margin-bottom: 4px; }
+    .quiz-page #quizGame:has(#roundEnd:not(.hidden)) #board { padding-top: 6px; }
 }
