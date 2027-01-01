@@ -762,10 +762,7 @@ function showPodium(places, celebrate) {
         column.style.order = i % 2 ? -i : i;
         const step = el('div', { className: 'q-step' });
         step.append(el('strong', { textContent: `${place}.` }), el('span', { textContent: t.pts(player.total) }));
-        const crown = el('span', { className: 'q-crown' });
         const avatar = icon(lookOf(player), place === 1 && celebrate ? 'win' : 'lose');
-        // A hero with a whole body gets a crown of its own, on the head.
-        if (place === 1 && celebrate && !avatar.classList.contains('full')) column.append(crown);
         step.append(el('span', { className: 'q-podium-name', textContent: player.name }));
         column.append(avatar, step);
         return column;
@@ -774,8 +771,6 @@ function showPodium(places, celebrate) {
         const place = Number(column.className.match(/place-(\d)/)[1]);
         const wait = places.length === 1 ? 0 : (3 - place) * 500;
         animate(column, [{ transform: 'translateY(105%)' }, { transform: 'none' }], 700, wait);
-        const crown = column.querySelector('.q-crown');
-        if (crown) animate(crown, [{ transform: 'translateY(-60px) rotate(-25deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], 500, wait + 500);
     }
 }
 

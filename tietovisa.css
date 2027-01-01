@@ -284,7 +284,6 @@ html:has(.quiz-page) { background: #f6f3ec; }
 .place-2 .q-step { height: 118px; }
 .place-1 .q-step { height: 150px; }
 .place-1 .q-step strong { font-size: 34px; }
-#podium .q-crown { position: absolute; top: -34px; width: 46px; height: 34px; background: #b8860b; clip-path: polygon(0 15%, 25% 50%, 50% 0, 75% 50%, 100% 15%, 88% 100%, 12% 100%); }
 #standings { list-style: none; margin: 0; padding: 0; }
 #standings li { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; padding: 8px 16px; border: 1px solid var(--edge); border-radius: var(--r); background: var(--surface); box-shadow: var(--lift); font-size: 18px; font-weight: 700; }
 #standings .avatar { width: 36px; height: 36px; }
@@ -313,25 +312,25 @@ html:has(.quiz-page) { background: #f6f3ec; }
 /* ─── Moods ─────────────────────────────────────────────────────────────── */
 /* A hero with poses (avatars.js) plays a short scene. Lengths are in the
    drawing's own units. */
-.avatar[class*="mood-"] g[class^="cat-"] { transform-box: view-box; transform-origin: 50px 100px; }
-.avatar[class*="mood-"] .cat-head { transform-origin: 50px 86px; }
-.avatar[class*="mood-"] .cat-ear-l { transform-origin: 30px 35px; }
-.avatar[class*="mood-"] .cat-ear-r { transform-origin: 70px 35px; }
+.avatar[class*="mood-"] g[class^="m-"] { transform-box: view-box; transform-origin: 50px 100px; }
+.avatar[class*="mood-"] .m-head { transform-origin: 50px 86px; }
+.avatar[class*="mood-"] .m-ear-l { transform-origin: 30px 35px; }
+.avatar[class*="mood-"] .m-ear-r { transform-origin: 70px 35px; }
 
 /* Whole body, on the podium: a short story that loops once the steps have
    risen. The winner flips, is crowned, puts the shades on and dances. The
    loser gets a rain cloud and then a lightning strike. */
 .quiz-page .avatar.full { height: auto; aspect-ratio: 100 / 140; }
 .quiz-page .avatar.full svg { overflow: visible; border-radius: 0; }
-.avatar.full g.cat-all, .avatar.full g.cat-shadow, .avatar.full g.cat-body, .avatar.full g.cat-legs { transform-origin: 50px 134px; }
-.avatar.full g.cat-arm-l { transform-origin: 32px 76px; }
-.avatar.full g.cat-arm-r { transform-origin: 68px 76px; }
-.avatar.full g.cat-tail { transform-origin: 64px 110px; }
-.avatar.full g.cat-flip { transform-origin: 50px 78px; }
-.avatar.full g.cat-burst { transform-origin: 50px 70px; }
-.avatar.full g.cat-dust { transform-origin: 50px 134px; }
-.avatar.full g.cat-smoke { transform-origin: 50px 20px; }
-.cat-burst, .cat-dust, .cat-soot, .cat-bolt, .cat-smoke { opacity: 0; }
+.avatar.full g.m-all, .avatar.full g.m-shadow, .avatar.full g.m-body, .avatar.full g.m-legs { transform-origin: 50px 134px; }
+.avatar.full g.m-arm-l { transform-origin: 32px 76px; }
+.avatar.full g.m-arm-r { transform-origin: 68px 76px; }
+.avatar.full g.m-tail { transform-origin: 64px 110px; }
+.avatar.full g.m-flip { transform-origin: 50px 78px; }
+.avatar.full g.m-burst { transform-origin: 50px 70px; }
+.avatar.full g.m-dust { transform-origin: 50px 134px; }
+.avatar.full g.m-smoke { transform-origin: 50px 20px; }
+.m-shades, .m-burst, .m-dust, .m-soot, .m-bolt, .m-smoke { opacity: 0; }
 #podium .avatar.full { width: 100px; }
 #podium .place-1 .avatar.full { width: 124px; }
 /* The feet reach the drawing's lower edge less a margin: put them on the step. */
@@ -342,18 +341,19 @@ html:has(.quiz-page) { background: #f6f3ec; }
 }
 
 .mood-win g { animation: 4.8s ease-in-out 1.7s infinite; }
-.mood-win .cat-all { animation-name: win-leap; }
-.mood-win .cat-flip { animation-name: win-flip; }
-.mood-win .cat-shadow { animation-name: win-shadow; }
-.mood-win .cat-arm-l { animation-name: win-arm-l; }
-.mood-win .cat-arm-r { animation-name: win-arm-r; }
-.mood-win .cat-head { animation-name: win-head; }
-.mood-win .cat-crown { animation-name: win-crown; }
-.mood-win .cat-visor { animation-name: win-shades; }
-.mood-win .cat-burst { animation-name: win-burst; animation-timing-function: ease-out; }
-.mood-win .cat-dust { animation-name: win-dust; animation-timing-function: ease-out; }
-.mood-win .cat-tail { animation: cat-swish .4s ease-in-out infinite alternate; }
-.mood-win .cat-stars { animation: cat-twinkle .4s ease-in-out infinite alternate; }
+.mood-win .m-all { animation-name: win-leap; }
+.mood-win .m-flip { animation-name: win-flip; }
+.mood-win .m-shadow { animation-name: win-shadow; }
+.mood-win .m-arm-l { animation-name: win-arm-l; }
+.mood-win .m-arm-r { animation-name: win-arm-r; }
+.mood-win .m-head { animation-name: win-head; }
+.mood-win .m-crown { animation-name: win-crown; }
+.mood-win .m-visor { animation-name: win-shades; }
+.mood-win .m-shades { animation-name: win-cool; }
+.mood-win .m-burst { animation-name: win-burst; animation-timing-function: ease-out; }
+.mood-win .m-dust { animation-name: win-dust; animation-timing-function: ease-out; }
+.mood-win .m-tail { animation: cat-swish .4s ease-in-out infinite alternate; }
+.mood-win .m-stars { animation: cat-twinkle .4s ease-in-out infinite alternate; }
 @keyframes win-leap {
     0%, 6% { transform: none; }
     13% { transform: scale(1.22, .72); }
@@ -381,6 +381,12 @@ html:has(.quiz-page) { background: #f6f3ec; }
     100% { opacity: 0; transform: translateY(-20px); }
 }
 @keyframes win-shades { 0%, 54% { transform: none; } 59% { transform: translateY(21px); } 61%, 88% { transform: translateY(17px); } 94%, 100% { transform: none; } }
+@keyframes win-cool {
+    0%, 52% { opacity: 0; transform: translateY(-46px) rotate(-14deg); }
+    59% { opacity: 1; transform: translateY(4px); }
+    61%, 88% { opacity: 1; transform: none; }
+    96%, 100% { opacity: 0; transform: translate(40px, -30px) rotate(30deg); }
+}
 @keyframes win-burst {
     0%, 38% { opacity: 0; transform: scale(.2); }
     40% { opacity: 1; }
@@ -390,19 +396,19 @@ html:has(.quiz-page) { background: #f6f3ec; }
 @keyframes win-dust { 0%, 37% { opacity: 0; transform: scale(.4, 1); } 40% { opacity: 1; } 55%, 100% { opacity: 0; transform: scale(1.35, 1); } }
 
 .mood-lose g { animation: 5.4s ease-in-out 1.7s infinite; }
-.mood-lose .cat-all { animation-name: lose-jolt; }
-.mood-lose .cat-head { animation-name: lose-head; }
-.mood-lose .cat-body { animation-name: lose-sigh; }
-.mood-lose .cat-arm-l { animation-name: lose-arm-l; }
-.mood-lose .cat-arm-r { animation-name: lose-arm-r; }
-.mood-lose .cat-cloud { animation-name: lose-cloud; }
-.mood-lose .cat-bolt { animation-name: lose-bolt; animation-timing-function: step-end; }
-.mood-lose .cat-soot { animation-name: lose-soot; animation-timing-function: step-end; }
-.mood-lose .cat-smoke { animation-name: lose-smoke; animation-timing-function: ease-out; }
-.mood-lose .cat-ear-l { animation-name: lose-ear-l; }
-.mood-lose .cat-ear-r { animation-name: lose-ear-r; }
-.mood-lose .cat-tear { animation-name: lose-tear; animation-timing-function: ease-in; }
-.mood-lose .cat-rain { animation: lose-rain .45s linear infinite; }
+.mood-lose .m-all { animation-name: lose-jolt; }
+.mood-lose .m-head { animation-name: lose-head; }
+.mood-lose .m-body { animation-name: lose-sigh; }
+.mood-lose .m-arm-l { animation-name: lose-arm-l; }
+.mood-lose .m-arm-r { animation-name: lose-arm-r; }
+.mood-lose .m-cloud { animation-name: lose-cloud; }
+.mood-lose .m-bolt { animation-name: lose-bolt; animation-timing-function: step-end; }
+.mood-lose .m-soot { animation-name: lose-soot; animation-timing-function: step-end; }
+.mood-lose .m-smoke { animation-name: lose-smoke; animation-timing-function: ease-out; }
+.mood-lose .m-ear-l { animation-name: lose-ear-l; }
+.mood-lose .m-ear-r { animation-name: lose-ear-r; }
+.mood-lose .m-tear { animation-name: lose-tear; animation-timing-function: ease-in; }
+.mood-lose .m-rain { animation: lose-rain .45s linear infinite; }
 @keyframes lose-cloud { 0% { opacity: 0; transform: translateX(-70px); } 12% { opacity: 1; transform: translateX(6px); } 17%, 40% { transform: none; } 43%, 47% { transform: scale(1.12, .9); } 52%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(70px); } }
 @keyframes lose-rain { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(26px); } }
 @keyframes lose-bolt { 0% { opacity: 0; } 42% { opacity: 1; } 45% { opacity: 0; } 47% { opacity: 1; } 52%, 100% { opacity: 0; } }
@@ -438,28 +444,28 @@ html:has(.quiz-page) { background: #f6f3ec; }
    the icon grows for that moment so the face can be read. */
 #scores li .avatar.mood-lead, #scores li .avatar.mood-wrong { z-index: 2; animation: cat-pop 2.4s ease-in-out both; }
 @keyframes cat-pop { 0%, 100% { transform: none; } 12% { transform: scale(2.1); } 20%, 85% { transform: scale(1.9); } }
-.mood-lead .cat-all { animation: cat-hop .6s ease-in-out 4; }
-.mood-lead .cat-crown { animation: cat-crown .7s ease-out both; }
-.mood-lead .cat-stars { animation: cat-twinkle .3s ease-in-out 8 alternate; }
+.mood-lead .m-all { animation: cat-hop .6s ease-in-out 4; }
+.mood-lead .m-crown { animation: cat-crown .7s ease-out both; }
+.mood-lead .m-stars { animation: cat-twinkle .3s ease-in-out 8 alternate; }
 @keyframes cat-hop { 30% { transform: translateY(-8px) scale(.96, 1.05); } 60% { transform: scale(1.07, .92); } }
 @keyframes cat-crown { from { transform: translateY(-30px); opacity: 0; } 70% { transform: translateY(3px); } }
-.mood-wrong .cat-head { animation: cat-shake .5s ease-in-out .2s 3; }
-.mood-wrong .cat-ear-l { animation: cat-sag-l 2.4s ease-in-out both; }
-.mood-wrong .cat-ear-r { animation: cat-sag-r 2.4s ease-in-out both; }
-.mood-wrong .cat-tear { animation: cat-tear 1.2s ease-in .3s 2 both; }
+.mood-wrong .m-head { animation: cat-shake .5s ease-in-out .2s 3; }
+.mood-wrong .m-ear-l { animation: cat-sag-l 2.4s ease-in-out both; }
+.mood-wrong .m-ear-r { animation: cat-sag-r 2.4s ease-in-out both; }
+.mood-wrong .m-tear { animation: cat-tear 1.2s ease-in .3s 2 both; }
 @keyframes cat-shake { 25% { transform: translateX(-9px) rotate(-7deg); } 75% { transform: translateX(9px) rotate(7deg); } }
-.mood-right .cat-all { animation: cat-spring .6s ease-in-out 3; }
-.mood-right .cat-head { animation: cat-tilt .9s ease-in-out 2; }
-.mood-right .cat-stars { animation: cat-twinkle .25s ease-in-out infinite alternate; }
+.mood-right .m-all { animation: cat-spring .6s ease-in-out 3; }
+.mood-right .m-head { animation: cat-tilt .9s ease-in-out 2; }
+.mood-right .m-stars { animation: cat-twinkle .25s ease-in-out infinite alternate; }
 @keyframes cat-spring { 35% { transform: translateY(-14px) scale(.94, 1.08); } 65% { transform: scale(1.12, .86); } }
 @keyframes cat-tilt { 30% { transform: rotate(-14deg); } 70% { transform: rotate(14deg); } }
 /* Waiting for the answer: keeps going while the sheet is open. */
 .q-sheet .avatar { width: 80px; height: 80px; margin: 0 auto 4px; }
-.mood-excited .cat-all { animation: cat-hop .45s ease-in-out infinite; }
-.mood-excited .cat-ear-l, .mood-excited .cat-ear-r { animation: cat-flick .9s ease-in-out infinite; }
-.mood-excited .cat-stars { animation: cat-twinkle .3s ease-in-out infinite alternate; }
+.mood-excited .m-all { animation: cat-hop .45s ease-in-out infinite; }
+.mood-excited .m-ear-l, .mood-excited .m-ear-r { animation: cat-flick .9s ease-in-out infinite; }
+.mood-excited .m-stars { animation: cat-twinkle .3s ease-in-out infinite alternate; }
 @media (max-height: 620px) { .q-sheet .avatar { width: 48px; height: 48px; } }
 
 @media (prefers-reduced-motion: reduce) {
-    .avatar[class*="mood-"] g[class^="cat-"], .avatar.full g[class^="cat-"], #scores li .avatar[class*="mood-"] { animation: none; }
+    .avatar[class*="mood-"] g[class^="m-"], .avatar.full g[class^="m-"], #scores li .avatar[class*="mood-"] { animation: none; }
 }
