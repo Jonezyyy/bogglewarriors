@@ -747,8 +747,10 @@ function showPodium(places, celebrate) {
         const step = el('div', { className: 'q-step' });
         step.append(el('strong', { textContent: `${place}.` }), el('span', { textContent: t.pts(player.total) }));
         const crown = el('span', { className: 'q-crown' });
-        if (place === 1 && celebrate) column.append(crown);
-        column.append(icon(lookOf(player), place === 1 && celebrate ? 'win' : 'lose'), el('span', { className: 'q-podium-name', textContent: player.name }), step);
+        const avatar = icon(lookOf(player), place === 1 && celebrate ? 'win' : 'lose');
+        // A hero with a whole body gets a crown of its own, on the head.
+        if (place === 1 && celebrate && !avatar.classList.contains('full')) column.append(crown);
+        column.append(avatar, el('span', { className: 'q-podium-name', textContent: player.name }), step);
         return column;
     }));
     for (const column of $('podium').children) {

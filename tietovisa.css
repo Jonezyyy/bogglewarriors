@@ -317,13 +317,20 @@ html:has(.quiz-page) { background: #f6f3ec; }
 .avatar[class*="mood-"] .cat-ear-l { transform-origin: 30px 35px; }
 .avatar[class*="mood-"] .cat-ear-r { transform-origin: 70px 35px; }
 
-/* Whole body, on the podium: loops once the steps have risen. */
+/* Whole body, on the podium: a short story that loops once the steps have
+   risen. The winner flips, is crowned, puts the shades on and dances. The
+   loser gets a rain cloud and then a lightning strike. */
 .quiz-page .avatar.full { height: auto; aspect-ratio: 100 / 140; }
 .quiz-page .avatar.full svg { overflow: visible; border-radius: 0; }
-.avatar.full .cat-all, .avatar.full .cat-shadow, .avatar.full .cat-body, .avatar.full .cat-legs { transform-origin: 50px 134px; }
-.avatar.full .cat-arm-l { transform-origin: 32px 76px; }
-.avatar.full .cat-arm-r { transform-origin: 68px 76px; }
-.avatar.full .cat-tail { transform-origin: 64px 110px; }
+.avatar.full g.cat-all, .avatar.full g.cat-shadow, .avatar.full g.cat-body, .avatar.full g.cat-legs { transform-origin: 50px 134px; }
+.avatar.full g.cat-arm-l { transform-origin: 32px 76px; }
+.avatar.full g.cat-arm-r { transform-origin: 68px 76px; }
+.avatar.full g.cat-tail { transform-origin: 64px 110px; }
+.avatar.full g.cat-flip { transform-origin: 50px 78px; }
+.avatar.full g.cat-burst { transform-origin: 50px 70px; }
+.avatar.full g.cat-dust { transform-origin: 50px 134px; }
+.avatar.full g.cat-smoke { transform-origin: 50px 20px; }
+.cat-burst, .cat-dust, .cat-soot, .cat-bolt, .cat-smoke { opacity: 0; }
 #podium .avatar.full { width: 100px; }
 #podium .place-1 .avatar.full { width: 124px; }
 @media (max-height: 620px) {
@@ -331,42 +338,95 @@ html:has(.quiz-page) { background: #f6f3ec; }
     #podium .place-1 .avatar.full { width: 90px; }
 }
 
-.mood-win .cat-all { animation: cat-jump 1.5s ease-in-out 1.6s infinite; }
-.mood-win .cat-shadow { animation: cat-shadow 1.5s ease-in-out 1.6s infinite; }
-.mood-win .cat-head { animation: cat-nod 1.5s ease-in-out 1.6s infinite; }
-.mood-win .cat-arm-l { animation: cat-cheer-l 1.5s ease-in-out 1.6s infinite; }
-.mood-win .cat-arm-r { animation: cat-cheer-r 1.5s ease-in-out 1.6s infinite; }
-.mood-win .cat-tail { animation: cat-swish .75s ease-in-out 1.6s infinite alternate; }
-.mood-win .cat-ear-l, .mood-win .cat-ear-r { animation: cat-flick 1.5s ease-in-out 1.6s infinite; }
-.mood-win .cat-stars { animation: cat-twinkle .75s ease-in-out 1.6s infinite alternate; }
-@keyframes cat-jump {
-    0%, 70%, 100% { transform: none; }
-    12% { transform: scale(1.08, .88); }
-    30% { transform: translateY(-16px) scale(.94, 1.07); }
-    46% { transform: scale(1.1, .88); }
-    58% { transform: translateY(-5px) scale(.98, 1.02); }
+.mood-win g { animation: 4.8s ease-in-out 1.7s infinite; }
+.mood-win .cat-all { animation-name: win-leap; }
+.mood-win .cat-flip { animation-name: win-flip; }
+.mood-win .cat-shadow { animation-name: win-shadow; }
+.mood-win .cat-arm-l { animation-name: win-arm-l; }
+.mood-win .cat-arm-r { animation-name: win-arm-r; }
+.mood-win .cat-head { animation-name: win-head; }
+.mood-win .cat-crown { animation-name: win-crown; }
+.mood-win .cat-visor { animation-name: win-shades; }
+.mood-win .cat-burst { animation-name: win-burst; animation-timing-function: ease-out; }
+.mood-win .cat-dust { animation-name: win-dust; animation-timing-function: ease-out; }
+.mood-win .cat-tail { animation: cat-swish .4s ease-in-out infinite alternate; }
+.mood-win .cat-stars { animation: cat-twinkle .4s ease-in-out infinite alternate; }
+@keyframes win-leap {
+    0%, 6% { transform: none; }
+    13% { transform: scale(1.22, .72); }
+    25% { transform: translateY(-36px) scale(.9, 1.12); }
+    31% { transform: translateY(-38px); }
+    39% { transform: scale(1.3, .68); }
+    45% { transform: translateY(-9px) scale(.93, 1.08); }
+    50%, 58% { transform: none; }
+    64% { transform: translateX(-9px) rotate(-9deg); }
+    70% { transform: translateX(9px) rotate(9deg); }
+    76% { transform: translateX(-9px) rotate(-9deg); }
+    82% { transform: translateX(9px) rotate(9deg); }
+    88%, 100% { transform: none; }
 }
-@keyframes cat-shadow { 30% { transform: scale(.65, 1); } 46% { transform: scale(1.15, 1); } }
-@keyframes cat-nod { 0%, 100% { transform: none; } 30% { transform: rotate(-6deg); } 58% { transform: rotate(5deg); } }
-@keyframes cat-cheer-l { 0%, 70%, 100% { transform: none; } 12% { transform: rotate(-38deg); } 30% { transform: rotate(14deg); } 50% { transform: rotate(-16deg); } 60% { transform: rotate(8deg); } }
-@keyframes cat-cheer-r { 0%, 70%, 100% { transform: none; } 12% { transform: rotate(38deg); } 30% { transform: rotate(-14deg); } 50% { transform: rotate(16deg); } 60% { transform: rotate(-8deg); } }
-@keyframes cat-swish { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
+@keyframes win-flip { 0%, 16% { transform: rotate(0); } 36%, 100% { transform: rotate(360deg); } }
+@keyframes win-shadow { 25%, 31% { transform: scale(.45, 1); } 39% { transform: scale(1.3, 1); } }
+@keyframes win-arm-l { 13% { transform: rotate(-60deg); } 27% { transform: rotate(16deg); } 45% { transform: rotate(-30deg); } 58% { transform: none; } 64%, 76% { transform: rotate(18deg); } 70%, 82% { transform: rotate(-75deg); } 90% { transform: none; } }
+@keyframes win-arm-r { 13% { transform: rotate(60deg); } 27% { transform: rotate(-16deg); } 45% { transform: rotate(30deg); } 58% { transform: none; } 64%, 76% { transform: rotate(75deg); } 70%, 82% { transform: rotate(-18deg); } 90% { transform: none; } }
+@keyframes win-head { 45% { transform: none; } 49% { transform: translateY(6px) scale(1.08, .9); } 54% { transform: none; } 64%, 76% { transform: rotate(10deg); } 70%, 82% { transform: rotate(-10deg); } 88% { transform: none; } }
+@keyframes win-crown {
+    0%, 38% { opacity: 0; transform: translateY(-70px) rotate(-40deg); }
+    47% { opacity: 1; transform: translateY(5px); }
+    51% { transform: translateY(-7px) rotate(12deg); }
+    55%, 94% { opacity: 1; transform: none; }
+    100% { opacity: 0; transform: translateY(-20px); }
+}
+@keyframes win-shades { 0%, 54% { transform: none; } 59% { transform: translateY(21px); } 61%, 88% { transform: translateY(17px); } 94%, 100% { transform: none; } }
+@keyframes win-burst {
+    0%, 38% { opacity: 0; transform: scale(.2); }
+    40% { opacity: 1; }
+    52% { opacity: 1; transform: scale(1.25) rotate(8deg); }
+    70%, 100% { opacity: 0; transform: translateY(45px) scale(1.4) rotate(20deg); }
+}
+@keyframes win-dust { 0%, 37% { opacity: 0; transform: scale(.4, 1); } 40% { opacity: 1; } 55%, 100% { opacity: 0; transform: scale(1.35, 1); } }
+
+.mood-lose g { animation: 5.4s ease-in-out 1.7s infinite; }
+.mood-lose .cat-all { animation-name: lose-jolt; }
+.mood-lose .cat-head { animation-name: lose-head; }
+.mood-lose .cat-body { animation-name: lose-sigh; }
+.mood-lose .cat-arm-l { animation-name: lose-arm-l; }
+.mood-lose .cat-arm-r { animation-name: lose-arm-r; }
+.mood-lose .cat-cloud { animation-name: lose-cloud; }
+.mood-lose .cat-bolt { animation-name: lose-bolt; animation-timing-function: step-end; }
+.mood-lose .cat-soot { animation-name: lose-soot; animation-timing-function: step-end; }
+.mood-lose .cat-smoke { animation-name: lose-smoke; animation-timing-function: ease-out; }
+.mood-lose .cat-ear-l { animation-name: lose-ear-l; }
+.mood-lose .cat-ear-r { animation-name: lose-ear-r; }
+.mood-lose .cat-tear { animation-name: lose-tear; animation-timing-function: ease-in; }
+.mood-lose .cat-rain { animation: lose-rain .45s linear infinite; }
+@keyframes lose-cloud { 0% { opacity: 0; transform: translateX(-70px); } 12% { opacity: 1; transform: translateX(6px); } 17%, 40% { transform: none; } 43%, 47% { transform: scale(1.12, .9); } 52%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(70px); } }
+@keyframes lose-rain { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(26px); } }
+@keyframes lose-bolt { 0% { opacity: 0; } 42% { opacity: 1; } 45% { opacity: 0; } 47% { opacity: 1; } 52%, 100% { opacity: 0; } }
+@keyframes lose-soot { 0% { opacity: 0; } 47% { opacity: 1; } 64%, 100% { opacity: 0; } }
+@keyframes lose-jolt {
+    0%, 41% { transform: none; }
+    47% { transform: translateY(-24px) scale(.88, 1.16); }
+    50% { transform: translate(-5px, -20px) rotate(-6deg); }
+    53% { transform: translate(5px, -14px) rotate(6deg); }
+    58% { transform: scale(1.2, .8); }
+    64% { transform: rotate(-8deg); }
+    67% { transform: rotate(8deg); }
+    70% { transform: rotate(-6deg); }
+    74%, 100% { transform: none; }
+}
+@keyframes lose-smoke { 0%, 56% { opacity: 0; transform: scale(.4); } 60% { opacity: .95; } 74%, 100% { opacity: 0; transform: translateY(-34px) scale(1.5); } }
+@keyframes lose-head { 0%, 15% { transform: none; } 24% { transform: translateY(-3px) rotate(8deg); } 34%, 40% { transform: translateY(9px) rotate(-7deg); } 45%, 74% { transform: none; } 82%, 94% { transform: translateY(12px) rotate(-10deg); } 100% { transform: none; } }
+@keyframes lose-sigh { 24% { transform: scale(.98, 1.04); } 36% { transform: scale(1.06, .92); } 45%, 74% { transform: none; } 82%, 94% { transform: scale(1.1, .86); } }
+@keyframes lose-arm-l { 41% { transform: none; } 47%, 58% { transform: rotate(105deg); } 66% { transform: rotate(20deg); } 74%, 100% { transform: none; } }
+@keyframes lose-arm-r { 41% { transform: none; } 47%, 58% { transform: rotate(-105deg); } 66% { transform: rotate(-20deg); } 74%, 100% { transform: none; } }
+@keyframes lose-ear-l { 0%, 20% { transform: none; } 34%, 40% { transform: rotate(-26deg) scaleY(.8); } 47%, 70% { transform: scaleY(1.25); } 82%, 94% { transform: rotate(-30deg) scaleY(.75); } }
+@keyframes lose-ear-r { 0%, 20% { transform: none; } 34%, 40% { transform: rotate(26deg) scaleY(.8); } 47%, 70% { transform: scaleY(1.25); } 82%, 94% { transform: rotate(30deg) scaleY(.75); } }
+@keyframes lose-tear { 0%, 76% { opacity: 0; transform: none; } 80% { opacity: 1; transform: scale(1.3); } 94% { opacity: 1; transform: translateY(18px); } 100% { opacity: 0; transform: translateY(24px); } }
+
+@keyframes cat-swish { from { transform: rotate(-14deg); } to { transform: rotate(16deg); } }
 @keyframes cat-flick { 30% { transform: scaleY(1.12); } 46% { transform: scaleY(.82); } 60% { transform: scaleY(1.05); } }
 @keyframes cat-twinkle { from { opacity: 0; } to { opacity: 1; } }
-
-.mood-lose .cat-head { animation: cat-droop 3.4s ease-in-out 1.6s infinite both; }
-.mood-lose .cat-body { animation: cat-sigh 3.4s ease-in-out 1.6s infinite; }
-.mood-lose .cat-arm-l { animation: cat-limp-l 3.4s ease-in-out 1.6s infinite; }
-.mood-lose .cat-arm-r { animation: cat-limp-r 3.4s ease-in-out 1.6s infinite; }
-.mood-lose .cat-tail { animation: cat-tap 3.4s ease-in-out 1.6s infinite; }
-.mood-lose .cat-ear-l { animation: cat-sag-l 3.4s ease-in-out 1.6s infinite both; }
-.mood-lose .cat-ear-r { animation: cat-sag-r 3.4s ease-in-out 1.6s infinite both; }
-.mood-lose .cat-tear { animation: cat-tear 3.4s ease-in 1.6s infinite both; }
-@keyframes cat-droop { 0%, 100% { transform: none; } 30%, 80% { transform: translateY(9px) rotate(-7deg); } 45% { transform: translateY(9px) rotate(-2deg); } 55% { transform: translateY(9px) rotate(-8deg); } }
-@keyframes cat-sigh { 18% { transform: scale(.98, 1.05); } 34%, 80% { transform: scale(1.04, .93); } }
-@keyframes cat-limp-l { 18% { transform: rotate(10deg); } 40%, 75% { transform: rotate(-7deg); } }
-@keyframes cat-limp-r { 18% { transform: rotate(-10deg); } 40%, 75% { transform: rotate(7deg); } }
-@keyframes cat-tap { 55% { transform: none; } 65% { transform: rotate(-9deg); } 75% { transform: none; } }
 @keyframes cat-sag-l { 0%, 100% { transform: none; } 30%, 80% { transform: rotate(-26deg) scaleY(.8); } }
 @keyframes cat-sag-r { 0%, 100% { transform: none; } 30%, 80% { transform: rotate(26deg) scaleY(.8); } }
 @keyframes cat-tear { 0%, 38% { opacity: 0; transform: none; } 48% { opacity: 1; } 75% { opacity: 1; transform: translateY(16px); } 82%, 100% { opacity: 0; transform: translateY(20px); } }
@@ -393,5 +453,5 @@ html:has(.quiz-page) { background: #f6f3ec; }
 @media (max-height: 620px) { .q-sheet .avatar { width: 48px; height: 48px; } }
 
 @media (prefers-reduced-motion: reduce) {
-    .avatar[class*="mood-"] g[class^="cat-"], #scores li .avatar[class*="mood-"] { animation: none; }
+    .avatar[class*="mood-"] g[class^="cat-"], .avatar.full g[class^="cat-"], #scores li .avatar[class*="mood-"] { animation: none; }
 }

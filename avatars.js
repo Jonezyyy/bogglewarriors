@@ -215,13 +215,27 @@
         const phones = stroke('M14 52Q10 10 50 10t36 42', EDGE, 8) + stroke('M14 52Q10 10 50 10t36 42', '#ff6a4d', 4)
             + path('M8 46h9q4 0 4 5v13q0 5-4 5H8q-5 0-5-6V52q0-6 5-6zM92 46h-9q-4 0-4 5v13q0 5 4 5h9q5 0 5-6V52q0-6-5-6z', '#ff6a4d');
         const tilt = mood === 'lose' || mood === 'wrong' ? 'translate(-2 -17) rotate(-9 50 50)' : 'translate(0 -17)';
-        return part('head', ears + face + eyes + mouth + `<g transform="${tilt}">${visor}</g>` + phones + extra);
+        return part('head', ears + face + eyes + mouth + `<g transform="${tilt}">${part('visor', visor)}</g>` + phones + extra);
     }
 
     /** An arm from the shoulder to a paw, outlined like the rest. */
     const arm = (d, x, y) => stroke(d, EDGE, 15) + stroke(d, HOODIE, 10) + oval(x, y, 7.5, 7.5, FUR)
         + stroke(`M${x - 2.5} ${y - 4}v4M${x + 2.5} ${y - 4}v4`, '#6c7288', 2);
     const leg = x => path(`M${x - 7} 106h14v22h-14z`, '#3b4257') + path(`M${x - 10} 134q0-10 10-10t10 10z`, '#ff6a4d') + stroke(`M${x - 8} 134h16`, '#fff', 2);
+
+    /** Everything in one dark colour: the cat after lightning has struck. */
+    const soot = art => art.replace(/(fill|stroke)="(?!none)[^"]*"/g, `$1="${EDGE}"`).replace(/ class="[^"]*"/g, '');
+    const puff = (x, y, r) => oval(x, y, r, r * 0.8, '#d9d4c9', 2);
+    const bit = (x, y, colour, turn) => `<rect x="${x}" y="${y}" width="5" height="8" rx="1.5" fill="${colour}" transform="rotate(${turn} ${x} ${y})"/>`;
+
+    /** Props around the winner: a crown that drops in, paper that bursts out. */
+    const party = () => part('burst', [[14, 30, '#ff6a4d', -35], [84, 26, '#2be0d0', 30], [4, 66, '#ffd95a', -70], [94, 64, '#f2a0b5', 70],
+        [26, 6, '#7bd66f', -15], [70, 4, '#ffd95a', 20], [10, 104, '#2be0d0', -100], [88, 106, '#ff6a4d', 100]].map(p => bit(...p)).join('')
+        + star(2, 40) + star(98, 38)) + part('dust', puff(18, 132, 9) + puff(82, 132, 9) + puff(7, 134, 5) + puff(93, 134, 5));
+    /** Props around the loser: a private rain cloud and what comes out of it. */
+    const weather = () => part('cloud', part('rain', [28, 42, 58, 72].map((x, i) => drop(x, i % 2 ? 2 : -4)).join(''))
+        + path('M24 0q-14 0-13-11 2-9 12-7 1-14 16-13 9 0 13 7 14-8 20 5 14-2 15 9 0 11-14 10z', '#7d8597'))
+        + part('bolt', path('M54 -2L38 24h10l-8 24 24-33H52l10-17z', '#ffe14d', 2.5));
 
     /** The whole cat, 100 × 140, standing on y = 134 with no backdrop. */
     function catBody(mood) {
@@ -232,10 +246,17 @@
             : part('arm-l', arm('M32 76q-12 10-11 32', 21, 110)) + part('arm-r', arm('M68 76q12 10 11 32', 79, 110));
         const torso = path('M28 110q-4-42 22-42t22 42q-22 8-44 0z', HOODIE) + stroke('M44 74l-2 16M56 74l2 16', CYAN, 3)
             + path('M36 94h28l4 12H32z', '#263043', 2);
+        const small = art => `<g transform="translate(12.5 0) scale(.75)">${art}</g>`;
+        const limbs = part('tail', stroke(tail, EDGE, 13) + stroke(tail, '#8d93a8', 8)) + part('legs', leg(38) + leg(62)) + part('body', torso) + arms;
+        const head = catHead(mood);
+        const cat = limbs + small(head + (won ? part('crown', path('M32 14l-4-24 13 11 9-15 9 15 13-11-4 24z', '#f5c234', 2.5)) : ''));
+        const zapped = () => part('soot', soot(limbs + small(head))
+            + oval(40, 41, 6, 7, '#fff', 0) + oval(61, 41, 6, 7, '#fff', 0) + oval(41, 42, 1.8, 1.8, EDGE, 0) + oval(60, 42, 1.8, 1.8, EDGE, 0)
+            + path('M43 55h15l-2 5h-11z', '#fff', 0) + stroke('M28 10l-8-9M50 3V-9M72 10l8-9M14 40L3 36M86 40l11-4', EDGE, 3));
         return part('shadow', oval(50, 135, 28, 4, 'rgba(29,26,43,0.18)', 0))
-            + part('all', part('tail', stroke(tail, EDGE, 13) + stroke(tail, '#8d93a8', 8))
-                + part('legs', leg(38) + leg(62)) + part('body', torso) + arms
-                + `<g transform="translate(12.5 0) scale(.75)">${catHead(mood)}</g>`);
+            + (won ? party() : '')
+            + part('all', part('flip', cat) + (won ? '' : zapped()))
+            + (won ? '' : weather() + part('smoke', puff(34, 22, 10) + puff(64, 14, 12) + puff(50, 2, 8)));
     }
 
     const MOODY = { 7: { head: mood => part('all', catHead(mood)), body: catBody } };
