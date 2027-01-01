@@ -110,7 +110,7 @@ html:has(.quiz-page) { background: #f6f3ec; }
 .q-segment label { flex: 1; }
 .q-chips label, .q-segment label { position: relative; display: flex; }
 .q-chips label { flex: 1 1 40%; }
-.q-chips input, .q-segment input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; border-radius: var(--r); -webkit-tap-highlight-color: transparent; }
+.q-chips input, .q-segment input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; appearance: none; -webkit-appearance: none; border-radius: var(--r); -webkit-tap-highlight-color: transparent; }
 /* The radio itself is invisible, and a phone's own tap flash on it is round:
    the press shows on the button shape instead. */
 .q-chips label, .q-segment label { -webkit-tap-highlight-color: transparent; }
