@@ -110,7 +110,11 @@ html:has(.quiz-page) { background: #f6f3ec; }
 .q-segment label { flex: 1; }
 .q-chips label, .q-segment label { position: relative; display: flex; }
 .q-chips label { flex: 1 1 40%; }
-.q-chips input, .q-segment input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.q-chips input, .q-segment input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; border-radius: var(--r); -webkit-tap-highlight-color: transparent; }
+/* The radio itself is invisible, and a phone's own tap flash on it is round:
+   the press shows on the button shape instead. */
+.q-chips label, .q-segment label { -webkit-tap-highlight-color: transparent; }
+.q-chips label:active span, .q-segment label:active span { transform: translateY(1px); box-shadow: none; }
 .q-chips span, .q-segment span { width: 100%; display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 6px 10px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--lift); font-weight: 600; text-align: center; }
 .q-chips input:checked + span, .q-segment input:checked + span { border-color: var(--q-main); background: var(--q-chosen); box-shadow: inset 0 0 0 1px var(--q-main); }
 .q-chips input:checked + span::before { content: "✓"; margin-right: 8px; }
