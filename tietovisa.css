@@ -256,7 +256,7 @@ html:has(.quiz-page) { background: #f6f3ec; }
 
 .quiz-page .q-choice.right { color: var(--q-on-right); background: var(--q-right); border-color: var(--q-on-right); text-decoration: none; }
 .quiz-page .q-choice.wrong { color: var(--q-on-wrong); background: var(--q-wrong); border-color: var(--q-on-wrong); text-decoration: none; }
-.quiz-page .choice .q-choice:disabled { text-decoration: none; }
+.quiz-page .choice .q-choice:disabled, .quiz-page .done .q-choice:disabled { text-decoration: none; }
 .q-choice.right::before { content: "✓ "; }
 .q-choice.wrong::before { content: "✕ "; }
 .q-sheet .q-primary { margin: 12px 0 6px; }
@@ -442,7 +442,7 @@ html:has(.quiz-page) { background: #f6f3ec; }
 
 /* Icons during the game. Taking the lead and a wrong answer play once, and
    the icon grows for that moment so the face can be read. */
-#scores li .avatar.mood-lead, #scores li .avatar.mood-wrong { z-index: 2; animation: cat-pop 2.4s ease-in-out both; }
+#scores li .avatar.mood-lead { z-index: 2; animation: cat-pop 2.4s ease-in-out both; }
 @keyframes cat-pop { 0%, 100% { transform: none; } 12% { transform: scale(2.1); } 20%, 85% { transform: scale(1.9); } }
 .mood-lead .m-all { animation: cat-hop .6s ease-in-out 4; }
 .mood-lead .m-crown { animation: cat-crown .7s ease-out both; }

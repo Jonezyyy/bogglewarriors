@@ -552,14 +552,13 @@ function play(index, value) {
 let answered = false;
 
 /** Marks the tapped answer on the sheet and lets the player's hero react where
-    it was waiting. A wrong choice stays until it is read; a hero with moods
-    gets a moment to play; anything else goes straight on. */
+    it was waiting. A wrong choice stays until it is read; anything else goes on
+    by itself once the hero has played. */
 function showAnswer(option, value, correct, message, seat) {
     const sheet = $('answer').firstElementChild;
     const avatar = icon(lookOf(state.players[seat]), correct ? 'right' : 'wrong');
     const type = state.card.type;
     const read = !correct && type === 'choice';
-    if (!read && !avatar.classList.contains(correct ? 'mood-right' : 'mood-wrong')) return render(message);
     answered = true;
     const tapped = type === 'order' ? `${value}.` : type === 'truefalse' ? t.sayTrue : value;
     for (const b of sheet.querySelectorAll('.q-choice')) {
@@ -570,6 +569,8 @@ function showAnswer(option, value, correct, message, seat) {
     }
     for (const input of sheet.querySelectorAll('input')) input.disabled = true;
     sheet.querySelector('.q-link')?.remove();
+    // Closed answers are not struck through, as used places are while choosing.
+    sheet.querySelector('.q-choices').classList.add('done');
     sheet.querySelector('.avatar').replaceWith(avatar);
     sheet.querySelector('.q-hint').textContent = message;
     const next = el('button', { type: 'button', className: 'q-primary', textContent: t.continue });
@@ -622,7 +623,11 @@ function choose(index, tile) {
     } else {
         const input = el('input', { type: 'number', inputMode: 'numeric' });
         input.setAttribute('aria-label', t.answer);
-        input.addEventListener('keydown', e => { if (e.key === 'Enter') play(selected, input.value); });
+        input.addEventListener('keydown', e => { if (e.key !== 'Enter') return;
+            // The same Enter would press the Continue button that takes the focus.
+            e.preventDefault();
+            play(selected, input.value);
+        });
         choices.append(input, button(t.answer, () => play(selected, input.value)));
     }
     const player = state.players[state.turn];

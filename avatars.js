@@ -170,6 +170,8 @@
     // lead, right, wrong and excited are icons for during the game. The
     // movement is CSS (tietovisa.css); the drawing already holds the pose.
     const WHOLE = ['win', 'lose'];
+    /** Parts are matched as text, so none of them may hold another group. */
+    const TORSO = /<g class="m-torso">.*?<\/g>/;
     const SAD = ['lose', 'wrong'];
     const star = (x, y) => path(`M${x} ${y - 7}l2 5 5 2-5 2-2 5-2-5-5-2 5-2z`, '#ffd95a', 1.5);
     const drop = (x, y) => path(`M${x} ${y}q6 9 0 12-6-3 0-12z`, '#7fd4ff', 2);
@@ -260,6 +262,13 @@
         return swap(swap(art, 'eyes', eyes), 'mouth', mouthFor(mood, f)) + extrasFor(mood, f);
     }
 
+    /** An icon's drawing, its head grouped so that a mood can shake it. */
+    function iconArt(i, mood) {
+        const art = moodyArt(i, mood);
+        const torso = art.match(TORSO)?.[0] ?? '';
+        return torso + part('head', art.replace(TORSO, ''));
+    }
+
     // ── Whole bodies ───────────────────────────────────────────────────────
     /** `suit` clothes, `hand` paws, `legs`, `shoe`, and what is on the chest. */
     const BODY = [
@@ -306,7 +315,7 @@
         const small = art => `<g transform="translate(12.5 0) scale(.75)">${art}</g>`;
         const limbs = tail + part('legs', leg(b, 38) + leg(b, 62)) + part('body', torso) + arms;
         // The portrait without its own shoulders is the head.
-        const head = part('head', moodyArt(i, mood).replace(/<g class="m-torso">.*?<\/g>/, ''));
+        const head = part('head', moodyArt(i, mood).replace(TORSO, ''));
         // The cat has goggles; the others get shades from above.
         const shades = i === CAT ? '' : part('shades', path(`M${f.l - 13} ${f.y - 7}h${f.r - f.l + 26}v5q-2 12-13 12t-12-11h-${f.r - f.l - 24 > 0 ? f.r - f.l - 24 : 2}q-1 11-12 11t-13-12z`, '#1f2638', 2.5)
             + shine(`M${f.l - 8} ${f.y - 4}h6l-6 9h-3zM${f.r - 3} ${f.y - 4}h6l-6 9h-3z`, 0.6));
@@ -349,7 +358,7 @@
             const [name, colour, art] = HEROES[n];
             const whole = WHOLE.includes(mood);
             const drawing = whole ? wholeBody(n, mood)
-                : `<rect width="100" height="100" fill="${colour}"/>${RAYS}${mood ? part('all', moodyArt(n, mood)) : art}`;
+                : `<rect width="100" height="100" fill="${colour}"/>${RAYS}${mood ? part('all', iconArt(n, mood)) : art}`;
             const node = portrait(name, `<svg viewBox="0 0 100 ${whole ? 140 : 100}">${drawing}</svg>`);
             if (mood) node.classList.add(`mood-${mood}`);
             if (whole) node.classList.add('full');
