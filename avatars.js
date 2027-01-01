@@ -188,6 +188,7 @@
             eyes: joy, mouth: grin,
             extra: part('crown', path('M34 20l-3-18 11 9 8-11 8 11 11-9-3 18z', '#f5c234', 2.5)) + part('stars', star(10, 30) + star(90, 30)),
         },
+        right: { eyes: joy, mouth: grin, extra: part('stars', star(10, 24) + star(90, 24) + star(88, 80) + star(12, 80)) },
         wrong: {
             eyes: cross(36) + cross(64),
             mouth: stroke('M50 69v4M40 79q3-4 6 0t6 0 6 0', EDGE, 3),
@@ -284,7 +285,7 @@
     root.Heroes = {
         count: HEROES.length,
         /** `mood` moves the heroes that have poses for it: 'win' and 'lose' show
-            the whole body, 'lead', 'wrong' and 'excited' stay icon sized. */
+            the whole body, 'lead', 'right', 'wrong' and 'excited' stay icon sized. */
         element(i, mood) {
             const [name, colour, art] = HEROES[i] ?? HEROES[0];
             const moody = mood && MOODY[i];

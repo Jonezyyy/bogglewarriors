@@ -273,14 +273,15 @@ html:has(.quiz-page) { background: #f6f3ec; }
 #final h1 { overflow-wrap: anywhere; text-wrap: balance; }
 /* The steps rise from below the floor line, so what is under it is clipped. */
 #podium { list-style: none; display: flex; align-items: flex-end; justify-content: center; gap: 8px; margin: 8px 0 16px; padding: 44px 0 0; border-bottom: 2px solid var(--q-main); overflow: clip; }
-#podium li { position: relative; flex: 0 1 130px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+#podium li { position: relative; flex: 0 1 130px; min-width: 0; display: flex; flex-direction: column; align-items: center; }
 #podium .avatar { width: 64px; max-width: 100%; height: auto; }
 #podium .place-1 .avatar { width: 84px; }
 .q-podium-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; font-weight: 700; }
-.q-step { width: 100%; height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: var(--r) var(--r) 0 0; color: #ffffff; background: var(--player); line-height: 1.2; }
+.q-step { width: 100%; height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: var(--r) var(--r) 0 0; color: #ffffff; background: var(--player); line-height: 1.2; }
 .q-step strong { font-size: 24px; }
 .q-step span { font-size: 17px; font-weight: 600; }
-.place-2 .q-step { height: 108px; }
+.q-step .q-podium-name { padding: 0 6px; font-weight: 700; }
+.place-2 .q-step { height: 118px; }
 .place-1 .q-step { height: 150px; }
 .place-1 .q-step strong { font-size: 34px; }
 #podium .q-crown { position: absolute; top: -34px; width: 46px; height: 34px; background: #b8860b; clip-path: polygon(0 15%, 25% 50%, 50% 0, 75% 50%, 100% 15%, 88% 100%, 12% 100%); }
@@ -295,8 +296,8 @@ html:has(.quiz-page) { background: #f6f3ec; }
 @media (max-height: 620px) {
     #podium .avatar { width: 48px; }
     #podium .place-1 .avatar { width: 64px; }
-    .q-step { height: 60px; }
-    .place-2 .q-step { height: 84px; }
+    .q-step { height: 72px; }
+    .place-2 .q-step { height: 92px; }
     .place-1 .q-step { height: 112px; }
 }
 
@@ -333,6 +334,8 @@ html:has(.quiz-page) { background: #f6f3ec; }
 .cat-burst, .cat-dust, .cat-soot, .cat-bolt, .cat-smoke { opacity: 0; }
 #podium .avatar.full { width: 100px; }
 #podium .place-1 .avatar.full { width: 124px; }
+/* The feet reach the drawing's lower edge less a margin: put them on the step. */
+#podium .avatar.full { margin-bottom: -6px; }
 @media (max-height: 620px) {
     #podium .avatar.full { width: 72px; }
     #podium .place-1 .avatar.full { width: 90px; }
@@ -445,6 +448,11 @@ html:has(.quiz-page) { background: #f6f3ec; }
 .mood-wrong .cat-ear-r { animation: cat-sag-r 2.4s ease-in-out both; }
 .mood-wrong .cat-tear { animation: cat-tear 1.2s ease-in .3s 2 both; }
 @keyframes cat-shake { 25% { transform: translateX(-9px) rotate(-7deg); } 75% { transform: translateX(9px) rotate(7deg); } }
+.mood-right .cat-all { animation: cat-spring .6s ease-in-out 3; }
+.mood-right .cat-head { animation: cat-tilt .9s ease-in-out 2; }
+.mood-right .cat-stars { animation: cat-twinkle .25s ease-in-out infinite alternate; }
+@keyframes cat-spring { 35% { transform: translateY(-14px) scale(.94, 1.08); } 65% { transform: scale(1.12, .86); } }
+@keyframes cat-tilt { 30% { transform: rotate(-14deg); } 70% { transform: rotate(14deg); } }
 /* Waiting for the answer: keeps going while the sheet is open. */
 .q-sheet .avatar { width: 80px; height: 80px; margin: 0 auto 4px; }
 .mood-excited .cat-all { animation: cat-hop .45s ease-in-out infinite; }
