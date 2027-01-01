@@ -223,8 +223,8 @@ const nameInputs = () => [...document.querySelectorAll('#names input')];
 const names = () => nameInputs().map(i => i.value.trim().slice(0, 16)).filter(Boolean);
 
 /** The picture of a player: a hero that brings its own colour. */
-function icon(look) {
-    const avatar = Heroes.element(look);
+function icon(look, mood) {
+    const avatar = Heroes.element(look, mood);
     avatar.classList.add(`look-${look}`);
     avatar.setAttribute('aria-hidden', 'true');
     return avatar;
@@ -738,7 +738,7 @@ function showPodium(places, celebrate) {
         step.append(el('strong', { textContent: `${place}.` }), el('span', { textContent: t.pts(player.total) }));
         const crown = el('span', { className: 'q-crown' });
         if (place === 1 && celebrate) column.append(crown);
-        column.append(icon(lookOf(player)), el('span', { className: 'q-podium-name', textContent: player.name }), step);
+        column.append(icon(lookOf(player), place === 1 && celebrate ? 'win' : 'lose'), el('span', { className: 'q-podium-name', textContent: player.name }), step);
         return column;
     }));
     for (const column of $('podium').children) {

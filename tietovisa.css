@@ -308,3 +308,48 @@ html:has(.quiz-page) { background: #f6f3ec; }
 .q-langs button { padding: 6px 4px; background: none; border: 0; box-shadow: none; cursor: pointer; opacity: .45; min-width: 0; }
 .q-langs button[aria-pressed="true"] { opacity: 1; }
 .q-langs img { display: block; width: 30px; height: 19px; border-radius: 3px; object-fit: cover; }
+
+/* ─── Podium moods ──────────────────────────────────────────────────────── */
+/* A hero with podium poses (avatars.js) loops one of two short scenes, after
+   the steps have risen. Lengths are in the drawing's own 100 × 100 units. */
+.avatar[class*="mood-"] g[class^="cat-"] { transform-box: view-box; transform-origin: 50px 100px; }
+.avatar[class*="mood-"] .cat-head { transform-origin: 50px 86px; }
+.avatar[class*="mood-"] .cat-ear-l { transform-origin: 30px 35px; }
+.avatar[class*="mood-"] .cat-ear-r { transform-origin: 70px 35px; }
+.mood-win .cat-all { animation: cat-jump 1.5s ease-in-out 1.6s infinite; }
+.mood-win .cat-head { animation: cat-nod 1.5s ease-in-out 1.6s infinite; }
+.mood-win .cat-ear-l, .mood-win .cat-ear-r { animation: cat-flick 1.5s ease-in-out 1.6s infinite; }
+.mood-win .cat-paw-l { animation: cat-cheer-l 1.5s ease-in-out 1.6s infinite; }
+.mood-win .cat-paw-r { animation: cat-cheer-r 1.5s ease-in-out 1.6s infinite; }
+.mood-win .cat-stars { animation: cat-twinkle .75s ease-in-out 1.6s infinite alternate; }
+@keyframes cat-jump {
+    0%, 70%, 100% { transform: none; }
+    12% { transform: scale(1.08, .88); }
+    30% { transform: translateY(-9px) scale(.94, 1.06); }
+    46% { transform: scale(1.1, .87); }
+    58% { transform: translateY(-3px) scale(.98, 1.02); }
+}
+@keyframes cat-nod { 0%, 100% { transform: none; } 30% { transform: rotate(-6deg); } 58% { transform: rotate(5deg); } }
+@keyframes cat-flick { 30% { transform: scaleY(1.12); } 46% { transform: scaleY(.82); } 60% { transform: scaleY(1.05); } }
+@keyframes cat-cheer-l { 0%, 70%, 100% { transform: none; } 30% { transform: translate(-1px, -30px) rotate(-8deg); } 50% { transform: translate(0, -18px); } }
+@keyframes cat-cheer-r { 0%, 70%, 100% { transform: none; } 30% { transform: translate(1px, -30px) rotate(8deg); } 50% { transform: translate(0, -18px); } }
+@keyframes cat-twinkle { from { opacity: 0; } to { opacity: 1; } }
+
+.mood-lose .cat-head { animation: cat-droop 3.4s ease-in-out 1.6s infinite both; }
+.mood-lose .cat-body { animation: cat-sigh 3.4s ease-in-out 1.6s infinite; }
+.mood-lose .cat-ear-l { animation: cat-sag-l 3.4s ease-in-out 1.6s infinite both; }
+.mood-lose .cat-ear-r { animation: cat-sag-r 3.4s ease-in-out 1.6s infinite both; }
+.mood-lose .cat-tear { animation: cat-tear 3.4s ease-in 1.6s infinite both; }
+@keyframes cat-droop { 0%, 100% { transform: none; } 30%, 80% { transform: translateY(7px) rotate(-6deg); } 45% { transform: translateY(7px) rotate(-2deg); } 55% { transform: translateY(7px) rotate(-7deg); } }
+@keyframes cat-sigh { 18% { transform: scale(.98, 1.06); } 34%, 80% { transform: scale(1.04, .9); } }
+@keyframes cat-sag-l { 0%, 100% { transform: none; } 30%, 80% { transform: rotate(-26deg) scaleY(.8); } }
+@keyframes cat-sag-r { 0%, 100% { transform: none; } 30%, 80% { transform: rotate(26deg) scaleY(.8); } }
+@keyframes cat-tear { 0%, 38% { opacity: 0; transform: none; } 48% { opacity: 1; } 75% { opacity: 1; transform: translateY(16px); } 82%, 100% { opacity: 0; transform: translateY(20px); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .avatar[class*="mood-"] g[class^="cat-"] { animation: none; }
+}
+
+/* A moving hero gets a bigger frame, so the face can be read. */
+#podium .avatar[class*="mood-"] { width: 88px; }
+#podium .place-1 .avatar[class*="mood-"] { width: 112px; }

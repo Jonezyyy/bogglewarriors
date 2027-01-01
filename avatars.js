@@ -161,6 +161,44 @@
             + stroke('M23 40v20q2 5 7 5M77 40v20q-2 5-7 5', '#2b2b35', 2.5) + path('M28 62l8-5 4 6-8 5z', '#f7e3c4', 2)],
     ];
 
+    // ── Podium moods ───────────────────────────────────────────────────────
+    // The Hacker cat, drawn in separate parts so a page can move them:
+    // it jumps for joy when it wins and droops when it loses. The movement
+    // is CSS (tietovisa.css); the drawing here already holds the pose.
+    const part = (name, art) => `<g class="cat-${name}">${art}</g>`;
+    const paw = x => oval(x, 82, 8, 9, '#a9afc4') + stroke(`M${x - 3} 76v5M${x + 3} 76v5`, '#6c7288', 2);
+    const star = (x, y) => path(`M${x} ${y - 7}l2 5 5 2-5 2-2 5-2-5-5-2 5-2z`, '#ffd95a', 1.5);
+
+    function catArt(mood) {
+        const won = mood === 'win';
+        const body = path('M12 104q2-20 24-22h28q22 2 24 22z', '#2f3a4d') + stroke('M38 84l-3 14M62 84l3 14', '#7ff5e0', 3);
+        const ears = part('ear-l', path('M18 44Q12 18 18 6q16 6 24 20z', '#8d93a8') + path('M23 32q-3-10-1-17 8 4 12 11z', '#f2a0b5', 2))
+            + part('ear-r', path('M82 44Q88 18 82 6 66 12 58 26z', '#8d93a8') + path('M77 32q3-10 1-17-8 4-12 11z', '#f2a0b5', 2));
+        const face = path('M16 54q0-32 34-32t34 32q0 34-34 34T16 54z', '#a9afc4') + shade('M76 34q8 8 8 20 0 34-34 34 32-14 26-54z', 0.18)
+            + stroke('M42 25l2 9M50 23v11M58 25l-2 9', '#6c7288', 4)
+            + path('M32 70q0-9 18-9t18 9q0 16-18 16T32 70z', '#eef0f6', 2.5) + path('M45 63h10l-5 6z', '#f2788f', 2)
+            + stroke('M30 70l-16-3M30 75l-15 3M70 70l16-3M70 75l15 3', EDGE, 2);
+        const eyes = won
+            ? stroke('M29 55q7-11 14 0M57 55q7-11 14 0', EDGE, 4.5) + oval(26, 63, 5, 3, '#f2788f', 0) + oval(74, 63, 5, 3, '#f2788f', 0)
+            : eye(36, 55, 8.5, '#3b7fb5') + eye(64, 55, 8.5, '#3b7fb5') + stroke('M27 47l15-6M73 47l-15-6', EDGE, 3.5);
+        const mouth = won
+            ? path('M39 72q11 3 22 0-1 13-11 13t-11-13z', '#7a1f3a', 2.5) + path('M45 81q5-4 10 0-5 4-10 0z', '#f0708a', 0)
+            : stroke('M50 69v4M41 81q9-9 18 0', EDGE, 3);
+        const visor = path('M18 42q32-9 64 0l-2 14q-4 6-13 6-10 0-14-7h-6q-4 7-14 7-9 0-13-6z', '#1f2638')
+            + path('M23 45q12-4 23-3l-1 9q-4 7-12 7-7 0-9-5zM77 45q-12-4-23-3l1 9q4 7 12 7 7 0 9-5z', '#2be0d0', 2)
+            + shine('M27 45l8-2-7 11-3-2zM60 43h7l-8 12-2-4z', 0.6);
+        const phones = stroke('M14 52Q10 10 50 10t36 42', EDGE, 8) + stroke('M14 52Q10 10 50 10t36 42', '#ff6a4d', 4)
+            + path('M8 46h9q4 0 4 5v13q0 5-4 5H8q-5 0-5-6V52q0-6 5-6zM92 46h-9q-4 0-4 5v13q0 5 4 5h9q5 0 5-6V52q0-6-5-6z', '#ff6a4d');
+        const extra = won
+            ? part('stars', star(12, 24) + star(88, 20) + star(92, 78))
+            : part('tear', path('M31 62q6 9 0 12-6-3 0-12z', '#7fd4ff', 2));
+        // The goggles come off the eyes, so the face can say how it feels.
+        return part('all', part('body', body)
+            + part('head', ears + face + eyes + mouth + `<g transform="${won ? 'translate(0 -17)' : 'translate(-2 -17) rotate(-9 50 50)'}">${visor}</g>` + phones + extra)
+            + (won ? part('paw-l', paw(13)) + part('paw-r', paw(87)) : ''));
+    }
+    const MOODY = { 7: catArt };
+
     /** @returns {HTMLSpanElement} */
     function portrait(name, svg) {
         const span = document.createElement('span');
@@ -182,9 +220,13 @@
 
     root.Heroes = {
         count: HEROES.length,
-        element(i) {
+        /** `mood` ('win' or 'lose') moves the heroes that have podium poses. */
+        element(i, mood) {
             const [name, colour, art] = HEROES[i] ?? HEROES[0];
-            return portrait(name, `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${colour}"/>${RAYS}${art}</svg>`);
+            const moody = mood && MOODY[i];
+            const node = portrait(name, `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${colour}"/>${RAYS}${moody ? moody(mood) : art}</svg>`);
+            if (moody) node.classList.add(`mood-${mood}`);
+            return node;
         },
     };
 })(window);
