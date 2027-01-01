@@ -24,6 +24,7 @@ Read the one that fits the task:
 ## Commands
 - Install: `npm ci` (Node 22)
 - All tests: `npm test`
+- Lint: `npm run lint`. Run it and the tests before every push.
 - One file: `npx vitest run tests/client/tietovisa-rules.test.js`
 - Run locally: `SCORES_DB_PATH=:memory: npm start`, then open http://localhost:3000. Without the variable it writes to `scores.db`, which is tracked in git.
 

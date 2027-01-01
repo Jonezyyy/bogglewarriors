@@ -1,6 +1,6 @@
 # Coding standards
 
-These describe what most of the code already does. There is no linter or formatter, so follow them by hand. Older code that differs is fixed when you work on it anyway, not in a separate clean-up.
+These describe what most of the code already does. `npm run lint` checks the ones a linter can (`eslint.config.js`); follow the rest by hand. Older code that differs is fixed when you work on it anyway, not in a separate clean-up.
 
 ## Basics
 - Plain JavaScript. No TypeScript, bundler, UI framework or front-end npm packages.
@@ -8,6 +8,12 @@ These describe what most of the code already does. There is no linter or formatt
 - 4 spaces, semicolons, `const` by default and `let` when needed, never `var`. Use `===`.
 - Single quotes in JavaScript. `script.js` is older and uses double quotes: keep them there, so that diffs stay small.
 - Code, comments and commit messages are in English.
+
+## Linter
+- Older problems are listed in `eslint-suppressions.json` and don't fail the run; new ones do. After fixing an old one, run `npx eslint . --prune-suppressions`.
+- Don't add to that list or switch a rule off to get a pass. If a rule is wrong for one line, disable it there with a comment saying why.
+- A new browser script goes in `BROWSER_FILES`, and its global in `PAGE_GLOBALS`, in `eslint.config.js`.
+- Scripts written inside the admin HTML pages are not checked.
 
 ## Names
 - `camelCase` for functions, variables and new element ids; `PascalCase` for classes and browser globals (`GameUtils`, `Seat`); `UPPER_SNAKE_CASE` for fixed values, with the unit at the end (`PING_MS`).
