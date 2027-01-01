@@ -309,47 +309,89 @@ html:has(.quiz-page) { background: #f6f3ec; }
 .q-langs button[aria-pressed="true"] { opacity: 1; }
 .q-langs img { display: block; width: 30px; height: 19px; border-radius: 3px; object-fit: cover; }
 
-/* ─── Podium moods ──────────────────────────────────────────────────────── */
-/* A hero with podium poses (avatars.js) loops one of two short scenes, after
-   the steps have risen. Lengths are in the drawing's own 100 × 100 units. */
+/* ─── Moods ─────────────────────────────────────────────────────────────── */
+/* A hero with poses (avatars.js) plays a short scene. Lengths are in the
+   drawing's own units. */
 .avatar[class*="mood-"] g[class^="cat-"] { transform-box: view-box; transform-origin: 50px 100px; }
 .avatar[class*="mood-"] .cat-head { transform-origin: 50px 86px; }
 .avatar[class*="mood-"] .cat-ear-l { transform-origin: 30px 35px; }
 .avatar[class*="mood-"] .cat-ear-r { transform-origin: 70px 35px; }
+
+/* Whole body, on the podium: loops once the steps have risen. */
+.quiz-page .avatar.full { height: auto; aspect-ratio: 100 / 140; }
+.quiz-page .avatar.full svg { overflow: visible; border-radius: 0; }
+.avatar.full .cat-all, .avatar.full .cat-shadow, .avatar.full .cat-body, .avatar.full .cat-legs { transform-origin: 50px 134px; }
+.avatar.full .cat-arm-l { transform-origin: 32px 76px; }
+.avatar.full .cat-arm-r { transform-origin: 68px 76px; }
+.avatar.full .cat-tail { transform-origin: 64px 110px; }
+#podium .avatar.full { width: 100px; }
+#podium .place-1 .avatar.full { width: 124px; }
+@media (max-height: 620px) {
+    #podium .avatar.full { width: 72px; }
+    #podium .place-1 .avatar.full { width: 90px; }
+}
+
 .mood-win .cat-all { animation: cat-jump 1.5s ease-in-out 1.6s infinite; }
+.mood-win .cat-shadow { animation: cat-shadow 1.5s ease-in-out 1.6s infinite; }
 .mood-win .cat-head { animation: cat-nod 1.5s ease-in-out 1.6s infinite; }
+.mood-win .cat-arm-l { animation: cat-cheer-l 1.5s ease-in-out 1.6s infinite; }
+.mood-win .cat-arm-r { animation: cat-cheer-r 1.5s ease-in-out 1.6s infinite; }
+.mood-win .cat-tail { animation: cat-swish .75s ease-in-out 1.6s infinite alternate; }
 .mood-win .cat-ear-l, .mood-win .cat-ear-r { animation: cat-flick 1.5s ease-in-out 1.6s infinite; }
-.mood-win .cat-paw-l { animation: cat-cheer-l 1.5s ease-in-out 1.6s infinite; }
-.mood-win .cat-paw-r { animation: cat-cheer-r 1.5s ease-in-out 1.6s infinite; }
 .mood-win .cat-stars { animation: cat-twinkle .75s ease-in-out 1.6s infinite alternate; }
 @keyframes cat-jump {
     0%, 70%, 100% { transform: none; }
     12% { transform: scale(1.08, .88); }
-    30% { transform: translateY(-9px) scale(.94, 1.06); }
-    46% { transform: scale(1.1, .87); }
-    58% { transform: translateY(-3px) scale(.98, 1.02); }
+    30% { transform: translateY(-16px) scale(.94, 1.07); }
+    46% { transform: scale(1.1, .88); }
+    58% { transform: translateY(-5px) scale(.98, 1.02); }
 }
+@keyframes cat-shadow { 30% { transform: scale(.65, 1); } 46% { transform: scale(1.15, 1); } }
 @keyframes cat-nod { 0%, 100% { transform: none; } 30% { transform: rotate(-6deg); } 58% { transform: rotate(5deg); } }
+@keyframes cat-cheer-l { 0%, 70%, 100% { transform: none; } 12% { transform: rotate(-38deg); } 30% { transform: rotate(14deg); } 50% { transform: rotate(-16deg); } 60% { transform: rotate(8deg); } }
+@keyframes cat-cheer-r { 0%, 70%, 100% { transform: none; } 12% { transform: rotate(38deg); } 30% { transform: rotate(-14deg); } 50% { transform: rotate(16deg); } 60% { transform: rotate(-8deg); } }
+@keyframes cat-swish { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
 @keyframes cat-flick { 30% { transform: scaleY(1.12); } 46% { transform: scaleY(.82); } 60% { transform: scaleY(1.05); } }
-@keyframes cat-cheer-l { 0%, 70%, 100% { transform: none; } 30% { transform: translate(-1px, -30px) rotate(-8deg); } 50% { transform: translate(0, -18px); } }
-@keyframes cat-cheer-r { 0%, 70%, 100% { transform: none; } 30% { transform: translate(1px, -30px) rotate(8deg); } 50% { transform: translate(0, -18px); } }
 @keyframes cat-twinkle { from { opacity: 0; } to { opacity: 1; } }
 
 .mood-lose .cat-head { animation: cat-droop 3.4s ease-in-out 1.6s infinite both; }
 .mood-lose .cat-body { animation: cat-sigh 3.4s ease-in-out 1.6s infinite; }
+.mood-lose .cat-arm-l { animation: cat-limp-l 3.4s ease-in-out 1.6s infinite; }
+.mood-lose .cat-arm-r { animation: cat-limp-r 3.4s ease-in-out 1.6s infinite; }
+.mood-lose .cat-tail { animation: cat-tap 3.4s ease-in-out 1.6s infinite; }
 .mood-lose .cat-ear-l { animation: cat-sag-l 3.4s ease-in-out 1.6s infinite both; }
 .mood-lose .cat-ear-r { animation: cat-sag-r 3.4s ease-in-out 1.6s infinite both; }
 .mood-lose .cat-tear { animation: cat-tear 3.4s ease-in 1.6s infinite both; }
-@keyframes cat-droop { 0%, 100% { transform: none; } 30%, 80% { transform: translateY(7px) rotate(-6deg); } 45% { transform: translateY(7px) rotate(-2deg); } 55% { transform: translateY(7px) rotate(-7deg); } }
-@keyframes cat-sigh { 18% { transform: scale(.98, 1.06); } 34%, 80% { transform: scale(1.04, .9); } }
+@keyframes cat-droop { 0%, 100% { transform: none; } 30%, 80% { transform: translateY(9px) rotate(-7deg); } 45% { transform: translateY(9px) rotate(-2deg); } 55% { transform: translateY(9px) rotate(-8deg); } }
+@keyframes cat-sigh { 18% { transform: scale(.98, 1.05); } 34%, 80% { transform: scale(1.04, .93); } }
+@keyframes cat-limp-l { 18% { transform: rotate(10deg); } 40%, 75% { transform: rotate(-7deg); } }
+@keyframes cat-limp-r { 18% { transform: rotate(-10deg); } 40%, 75% { transform: rotate(7deg); } }
+@keyframes cat-tap { 55% { transform: none; } 65% { transform: rotate(-9deg); } 75% { transform: none; } }
 @keyframes cat-sag-l { 0%, 100% { transform: none; } 30%, 80% { transform: rotate(-26deg) scaleY(.8); } }
 @keyframes cat-sag-r { 0%, 100% { transform: none; } 30%, 80% { transform: rotate(26deg) scaleY(.8); } }
 @keyframes cat-tear { 0%, 38% { opacity: 0; transform: none; } 48% { opacity: 1; } 75% { opacity: 1; transform: translateY(16px); } 82%, 100% { opacity: 0; transform: translateY(20px); } }
 
-@media (prefers-reduced-motion: reduce) {
-    .avatar[class*="mood-"] g[class^="cat-"] { animation: none; }
-}
+/* Icons during the game. Taking the lead and a wrong answer play once, and
+   the icon grows for that moment so the face can be read. */
+#scores li .avatar.mood-lead, #scores li .avatar.mood-wrong { z-index: 2; animation: cat-pop 2.4s ease-in-out both; }
+@keyframes cat-pop { 0%, 100% { transform: none; } 12% { transform: scale(2.1); } 20%, 85% { transform: scale(1.9); } }
+.mood-lead .cat-all { animation: cat-hop .6s ease-in-out 4; }
+.mood-lead .cat-crown { animation: cat-crown .7s ease-out both; }
+.mood-lead .cat-stars { animation: cat-twinkle .3s ease-in-out 8 alternate; }
+@keyframes cat-hop { 30% { transform: translateY(-8px) scale(.96, 1.05); } 60% { transform: scale(1.07, .92); } }
+@keyframes cat-crown { from { transform: translateY(-30px); opacity: 0; } 70% { transform: translateY(3px); } }
+.mood-wrong .cat-head { animation: cat-shake .5s ease-in-out .2s 3; }
+.mood-wrong .cat-ear-l { animation: cat-sag-l 2.4s ease-in-out both; }
+.mood-wrong .cat-ear-r { animation: cat-sag-r 2.4s ease-in-out both; }
+.mood-wrong .cat-tear { animation: cat-tear 1.2s ease-in .3s 2 both; }
+@keyframes cat-shake { 25% { transform: translateX(-9px) rotate(-7deg); } 75% { transform: translateX(9px) rotate(7deg); } }
+/* Waiting for the answer: keeps going while the sheet is open. */
+.q-sheet .avatar { width: 80px; height: 80px; margin: 0 auto 4px; }
+.mood-excited .cat-all { animation: cat-hop .45s ease-in-out infinite; }
+.mood-excited .cat-ear-l, .mood-excited .cat-ear-r { animation: cat-flick .9s ease-in-out infinite; }
+.mood-excited .cat-stars { animation: cat-twinkle .3s ease-in-out infinite alternate; }
+@media (max-height: 620px) { .q-sheet .avatar { width: 48px; height: 48px; } }
 
-/* A moving hero gets a bigger frame, so the face can be read. */
-#podium .avatar[class*="mood-"] { width: 88px; }
-#podium .place-1 .avatar[class*="mood-"] { width: 112px; }
+@media (prefers-reduced-motion: reduce) {
+    .avatar[class*="mood-"] g[class^="cat-"], #scores li .avatar[class*="mood-"] { animation: none; }
+}
