@@ -17,7 +17,7 @@ Front-end is plain browser JS (no bundler). `leaderboard.css` is shared styling.
 ## Local Interface & Invariants
 
 ### Server
-- `server.js`: Express app. Routes: `GET /validate-word/:word`, `GET /words`, `POST /words` (admin), `POST /finnish-words` (admin), `POST /board-analysis`, `GET /leaderboard`, `GET /leaderboard/qualifies`, `POST /scores`, `GET /db-version`, `GET /daily`, `GET /daily/:date`. Exports `app`, `dictionary`, `dbReady` (Promise). Also serves the whole project directory via `express.static`.
+- `server.js`: Express app. Routes: `GET /validate-word/:word`, `GET /words`, `POST /words` (admin), `POST /finnish-words` (admin), `POST /board-analysis`, `GET /leaderboard`, `GET /leaderboard/qualifies`, `POST /scores`, `GET /db-version`, `GET /health`, `GET /daily`, `GET /daily/:date`. Exports `app`, `dictionary`, `dbReady` (Promise). Also serves the whole project directory via `express.static`.
 - `dictionary.js`: `loadDictionary(file)`, `createDictionary({ entries, fetch })` → `lookup(word, lang)`, `analyzeBoard(letters)`, `singularByPlural`. Every word check goes through it. `lookup` rejects when a word could not be checked; `/validate-word` then answers 503. The server does not start without the Finnish word list.
 - `server-daily.js`: `registerDailyRoutes(app, scoresDb, dictionary)` → `GET /daily/board`, `POST /daily/submit`, `GET /daily/leaderboard`, `GET /daily/result`.
 - `boggle-stats.js`: `registerBoggleStats(app, scoresDb, dictionary, requireAdmin)` → `POST /play/event`, admin `GET /play/stats`; `summarise(rows, now, mode)` computes the dashboard figures.
@@ -25,6 +25,7 @@ Front-end is plain browser JS (no bundler). `leaderboard.css` is shared styling.
 - `server-utils.js`: `BOARD_SIZE`, `BOARD_CELLS`, `MAX_WORD_LENGTH`, `getScoreMode`, `normalizeBoardLetters`, `buildBoardNeighbors`, `BOARD_NEIGHBORS`, `analyzeFinnishBoard`, `getTodayHelsinki`, `generateDailyBoard`, `normalizeWordForDedup`, `computeDailyScores`.
 - `build-word-db.js`: offline script that reads `kaikki.org-dictionary-Finnish.jsonl` and writes `words.db` (`finnish_words`, `meta` with `version` and `word_count`).
 - `check-db.js`: ad-hoc DB inspection script.
+- `health.js`: `registerHealthRoutes(app, { words, scores })` → `GET /health`: 200 when both databases can be read, otherwise 503. Railway's health check path.
 - `shutdown.js`: `closeCleanly({ server, wss, db, graceMs })`, run by `server.js` on `SIGTERM`: lets open requests finish (3 s at most), closes the sockets and the scores database, then the process exits with 0.
 - `dev-server.js`: starts `server.js` for local work, with an in-memory scores database and the admin key `dev`.
 
