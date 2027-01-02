@@ -25,6 +25,7 @@ Front-end is plain browser JS (no bundler). `leaderboard.css` is shared styling.
 - `server-utils.js`: `BOARD_SIZE`, `BOARD_CELLS`, `MAX_WORD_LENGTH`, `getScoreMode`, `normalizeBoardLetters`, `buildBoardNeighbors`, `BOARD_NEIGHBORS`, `analyzeFinnishBoard`, `getTodayHelsinki`, `generateDailyBoard`, `normalizeWordForDedup`, `computeDailyScores`.
 - `build-word-db.js`: offline script that reads `kaikki.org-dictionary-Finnish.jsonl` and writes `words.db` (`finnish_words`, `meta` with `version` and `word_count`).
 - `check-db.js`: ad-hoc DB inspection script.
+- `dev-server.js`: starts `server.js` for local work, with an in-memory scores database and the admin key `dev`.
 
 ### Shared / client
 - `game-utils.js`: `calculateScore`, `isSuperseded`, `calculateTotalScore`, `validateWordLocal`, `formatTimer`, `buildFoundProgressText`, `rollDice`. The code lives in `game-utils.browser.js`, which the pages load as `window.GameUtils`; `game-utils.js` re-exports it for the server and tests.
@@ -43,7 +44,7 @@ Front-end is plain browser JS (no bundler). `leaderboard.css` is shared styling.
 - `[server-utils.js]` `BOARD_SIZE` is 4.
 
 ## Subdirectories & System Boundaries
-- `tests/`: test-only (`tests/client`, `tests/server`), run by Vitest; no contract file.
+- `tests/`: test-only; `tests/client` and `tests/server` run by Vitest, `tests/browser` by Playwright (`playwright.config.js`) against `dev-server.js`; no contract file.
 - `images/`, `sounds/`: static assets (textures, icons, `correct_answer.mp3`, `incorrect_answer.mp3`, `tap.m4a`, `time_up.mp3`); no code.
 
 ## Global Invariants
@@ -57,4 +58,4 @@ Front-end is plain browser JS (no bundler). `leaderboard.css` is shared styling.
 - Env vars: `PORT`, `ADMIN_KEY`, `SCORES_DB_PATH`, `DB_PATH`, `VITEST`.
 
 ## System Verification
-- Run: `npm test`
+- Run: `npm run lint`, `npm test` and `npm run test:browser`. `.github/workflows/checks.yml` runs them on every pull request.

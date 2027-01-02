@@ -1069,7 +1069,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // ── Overlay logic ──────────────────────────────────────────────────────
 
-    const API = "https://bogglewarriors-production.up.railway.app";
+    // A local server answers for itself, so test games stay out of the real leaderboard.
+    const API = ["localhost", "127.0.0.1"].includes(location.hostname) ? "" : "https://bogglewarriors-production.up.railway.app";
 
     // Track which element had focus before an overlay opened, so we can restore it.
     const _overlayFocusReturn = new Map();
