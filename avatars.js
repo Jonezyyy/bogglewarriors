@@ -166,17 +166,14 @@
     ];
 
     // ── Moods ──────────────────────────────────────────────────────────────
-    // Every hero has poses. Win and lose show the whole body, for the podium;
+    // Every hero has poses. Win and stand show the whole body, for the podium;
     // lead, right, wrong and excited are icons for during the game. The
     // movement is CSS (tietovisa.css); the drawing already holds the pose.
-    const WHOLE = ['win', 'lose'];
+    const WHOLE = ['win', 'stand'];
     /** Parts are matched as text, so none of them may hold another group. */
     const TORSO = /<g class="m-torso">.*?<\/g>/;
-    const SAD = ['lose', 'wrong'];
     const star = (x, y) => path(`M${x} ${y - 7}l2 5 5 2-5 2-2 5-2-5-5-2 5-2z`, '#ffd95a', 1.5);
     const drop = (x, y) => path(`M${x} ${y}q6 9 0 12-6-3 0-12z`, '#7fd4ff', 2);
-    const puff = (x, y, r) => oval(x, y, r, r * 0.8, '#d9d4c9', 2);
-    const bit = (x, y, colour, turn) => `<rect x="${x}" y="${y}" width="5" height="8" rx="1.5" fill="${colour}" transform="rotate(${turn} ${x} ${y})"/>`;
 
     /** Where each hero's face is, in portrait units: eye centres, eye height
         and size, mouth. `ink` draws closed and crossed eyes, `lips` a closed mouth. */
@@ -197,7 +194,7 @@
     function eyesFor(mood, f, iris) {
         const ink = f.ink ?? EDGE, { l, r, y, s } = f;
         const both = draw => draw(l, 1) + draw(r, -1);
-        if (mood === 'win' || mood === 'lead' || mood === 'right') {
+        if (mood === 'lead' || mood === 'right') {
             return both(x => stroke(`M${x - s} ${y + 2}q${s} -${s * 1.5} ${s * 2} 0`, ink, 4.5) + oval(x - f.s * 0.6, y + s + 2, 5, 3, '#f2788f', 0));
         }
         if (mood === 'wrong') return both(x => stroke(`M${x - s} ${y - s}l${s * 2} ${s * 2}M${x + s} ${y - s}l-${s * 2} ${s * 2}`, ink, 4.5));
@@ -210,22 +207,20 @@
 
     function mouthFor(mood, f) {
         const { mx: x, my: y } = f;
-        const sad = SAD.includes(mood);
+        const sad = mood === 'wrong';
         if (f.beak) {
             return sad ? path(`M${x} ${y - 5}l6 9-6 3-6-3z`, '#f2952e')
                 : path(`M${x - 5} ${y + 4}l5 11 5-11z`, '#c2661c', 2.5) + path(`M${x} ${y - 8}l8 7-8 5-8-5z`, '#f2952e');
         }
-        if (mood === 'lose') return stroke(`M${x - 9} ${y + 5}q9-10 18 0`, f.lips ?? EDGE, 3.5);
-        if (mood === 'wrong') return stroke(`M${x - 10} ${y + 2}q3-5 7 0t7 0 7 0`, f.lips ?? EDGE, 3);
+        if (sad) return stroke(`M${x - 10} ${y + 2}q3-5 7 0t7 0 7 0`, f.lips ?? EDGE, 3);
         return path(`M${x - 11} ${y - 3}q11 3 22 0-1 13-11 13t-11-13z`, '#7a1f3a', 2.5) + path(`M${x - 5} ${y + 6}q5-4 10 0-5 4-10 0z`, '#f0708a', 0);
     }
 
-    function extrasFor(mood, f) {
-        if (mood === 'win') return part('stars', star(12, 24) + star(88, 20) + star(92, 78));
+    function extrasFor(mood) {
         if (mood === 'right') return part('stars', star(10, 24) + star(90, 24) + star(88, 80) + star(12, 80));
         if (mood === 'excited') return part('stars', star(10, 22) + star(90, 22));
         if (mood === 'lead') return part('crown', path('M34 20l-3-18 11 9 8-11 8 11 11-9-3 18z', '#f5c234', 2.5)) + part('stars', star(10, 30) + star(90, 30));
-        return part('tear', mood === 'lose' ? drop(f.l - 5, f.y + 7) : drop(82, 26));
+        return part('tear', drop(82, 26));
     }
 
     // The Hacker cat has a drawing of its own for moods: ears that move and
@@ -244,8 +239,8 @@
             + shine('M27 45l8-2-7 11-3-2zM60 43h7l-8 12-2-4z', 0.6);
         const phones = stroke('M14 52Q10 10 50 10t36 42', EDGE, 8) + stroke('M14 52Q10 10 50 10t36 42', '#ff6a4d', 4)
             + path('M8 46h9q4 0 4 5v13q0 5-4 5H8q-5 0-5-6V52q0-6 5-6zM92 46h-9q-4 0-4 5v13q0 5 4 5h9q5 0 5-6V52q0-6-5-6z', '#ff6a4d');
-        const tilt = SAD.includes(mood) ? 'translate(-2 -17) rotate(-9 50 50)' : 'translate(0 -17)';
-        return ears + face + eyesFor(mood, f, '#3b7fb5') + mouthFor(mood, f) + `<g transform="${tilt}">${part('visor', visor)}</g>` + phones + extrasFor(mood, f);
+        const tilt = mood === 'wrong' ? 'translate(-2 -17) rotate(-9 50 50)' : 'translate(0 -17)';
+        return ears + face + eyesFor(mood, f, '#3b7fb5') + mouthFor(mood, f) + `<g transform="${tilt}">${part('visor', visor)}</g>` + phones + extrasFor(mood);
     }
 
     /** A hero's portrait with the mood's eyes and mouth in place of its own. */
@@ -259,7 +254,7 @@
             next = '';
             return put;
         });
-        return swap(swap(art, 'eyes', eyes), 'mouth', mouthFor(mood, f)) + extrasFor(mood, f);
+        return swap(swap(art, 'eyes', eyes), 'mouth', mouthFor(mood, f)) + extrasFor(mood);
     }
 
     /** An icon's drawing, its head grouped so that a mood can shake it. */
@@ -289,45 +284,27 @@
         + stroke(`M${x - 2.5} ${y - 4}v4M${x + 2.5} ${y - 4}v4`, EDGE, 1.5);
     const leg = (b, x) => path(`M${x - 7} 106h14v22h-14z`, b.legs) + path(`M${x - 10} 134q0-10 10-10t10 10z`, b.shoe) + stroke(`M${x - 8} 134h16`, '#fff', 2);
 
-    /** Everything in one dark colour: a hero after lightning has struck. */
-    const soot = art => art.replace(/(fill|stroke)="(?!none)[^"]*"/g, `$1="${EDGE}"`).replace(/ class="[^"]*"/g, '');
-
-    /** Props around the winner: paper that bursts out and dust under the feet. */
-    const party = () => part('burst', [[14, 30, '#ff6a4d', -35], [84, 26, '#2be0d0', 30], [4, 66, '#ffd95a', -70], [94, 64, '#f2a0b5', 70],
-        [26, 6, '#7bd66f', -15], [70, 4, '#ffd95a', 20], [10, 104, '#2be0d0', -100], [88, 106, '#ff6a4d', 100]].map(p => bit(...p)).join('')
-        + star(2, 40) + star(98, 38)) + part('dust', puff(18, 132, 9) + puff(82, 132, 9) + puff(7, 134, 5) + puff(93, 134, 5));
-    /** Props around the loser: a private rain cloud and what comes out of it. */
-    const weather = () => part('cloud', part('rain', [28, 42, 58, 72].map((x, i) => drop(x, i % 2 ? 2 : -4)).join(''))
-        + path('M24 0q-14 0-13-11 2-9 12-7 1-14 16-13 9 0 13 7 14-8 20 5 14-2 15 9 0 11-14 10z', '#7d8597'))
-        + part('bolt', path('M54 -2L38 24h10l-8 24 24-33H52l10-17z', '#ffe14d', 2.5));
-
-    /** The whole hero, 100 × 140, standing on y = 134 with no backdrop. */
+    /** The whole hero, 100 × 140, standing on y = 134 with no backdrop. Both
+        poses keep the hero's own face; the winner has shades, a crown and a
+        raised hand. */
     function wholeBody(i, mood) {
         const b = BODY[i], f = FACE[i];
         const won = mood === 'win';
-        const tailLine = won ? 'M64 108q30 4 28-22-1-12 6-16' : 'M62 112q14 22 34 20';
+        const tailLine = 'M64 108q30 4 28-22-1-12 6-16';
         const tail = b.tail ? part('tail', stroke(tailLine, EDGE, 13) + stroke(tailLine, b.tail[0], 8)
-            + (b.tail[1] !== b.tail[0] ? oval(won ? 98 : 96, won ? 70 : 132, 5, 5, b.tail[1], 2) : '')) : '';
-        const arms = won
-            ? part('arm-l', arm(b, 'M32 76Q14 70 11 48', 11, 45)) + part('arm-r', arm(b, 'M68 76q18-6 21-28', 89, 45))
-            : part('arm-l', arm(b, 'M32 76q-12 10-11 32', 21, 110)) + part('arm-r', arm(b, 'M68 76q12 10 11 32', 79, 110));
+            + (b.tail[1] !== b.tail[0] ? oval(98, 70, 5, 5, b.tail[1], 2) : '')) : '';
+        const arms = part('arm-l', arm(b, 'M32 76q-12 10-11 32', 21, 110))
+            + part('arm-r', won ? arm(b, 'M68 76q18-6 21-28', 89, 45) : arm(b, 'M68 76q12 10 11 32', 79, 110));
         const torso = path('M28 110q-4-42 22-42t22 42q-22 8-44 0z', b.suit) + b.chest;
-        const small = art => `<g transform="translate(12.5 0) scale(.75)">${art}</g>`;
-        const limbs = tail + part('legs', leg(b, 38) + leg(b, 62)) + part('body', torso) + arms;
         // The portrait without its own shoulders is the head.
-        const head = part('head', moodyArt(i, mood).replace(TORSO, ''));
-        // The cat has goggles; the others get shades from above.
-        const shades = i === CAT ? '' : part('shades', path(`M${f.l - 13} ${f.y - 7}h${f.r - f.l + 26}v5q-2 12-13 12t-12-11h-${f.r - f.l - 24 > 0 ? f.r - f.l - 24 : 2}q-1 11-12 11t-13-12z`, '#1f2638', 2.5)
+        const face = HEROES[i][2].replace(TORSO, '');
+        // The cat already wears goggles.
+        const shades = i === CAT ? '' : part('shades', path(`M${f.l - 13} ${f.y - 7}h${f.r - f.l + 26}v5q-2 12-13 12t-12-11h-${Math.max(2, f.r - f.l - 24)}q-1 11-12 11t-13-12z`, '#1f2638', 2.5)
             + shine(`M${f.l - 8} ${f.y - 4}h6l-6 9h-3zM${f.r - 3} ${f.y - 4}h6l-6 9h-3z`, 0.6));
-        const cat = limbs + small(head + (won ? shades + part('crown', path('M32 14l-4-24 13 11 9-15 9 15 13-11-4 24z', '#f5c234', 2.5)) : ''));
-        const ex = x => 12.5 + x * 0.75, ey = f.y * 0.75;
-        const zapped = () => part('soot', soot(limbs + small(head))
-            + [f.l, f.r].map((x, n) => oval(ex(x), ey, 6, 7, '#fff', 0) + oval(ex(x) + (n ? -1 : 1), ey + 1, 1.8, 1.8, EDGE, 0)).join('')
-            + path(`M${ex(f.mx) - 7} ${f.my * 0.75}h15l-2 5h-11z`, '#fff', 0) + stroke('M28 10l-8-9M50 3V-9M72 10l8-9M14 40L3 36M86 40l11-4', EDGE, 3));
+        const crown = part('crown', path('M32 14l-4-24 13 11 9-15 9 15 13-11-4 24z', '#f5c234', 2.5));
         return part('shadow', oval(50, 135, 28, 4, 'rgba(29,26,43,0.18)', 0))
-            + (won ? party() : '')
-            + part('all', part('flip', cat) + (won ? '' : zapped()))
-            + (won ? '' : weather() + part('smoke', puff(34, 22, 10) + puff(64, 14, 12) + puff(50, 2, 8)));
+            + tail + part('legs', leg(b, 38) + leg(b, 62)) + part('body', torso) + arms
+            + `<g transform="translate(12.5 0) scale(.75)">${part('head', face + (won ? shades + crown : ''))}</g>`;
     }
 
     /** @returns {HTMLSpanElement} */
@@ -351,7 +328,7 @@
 
     root.Heroes = {
         count: HEROES.length,
-        /** `mood` poses the hero: 'win' and 'lose' show the whole body,
+        /** `mood` poses the hero: 'win' and 'stand' show the whole body,
             'lead', 'right', 'wrong' and 'excited' stay icon sized. */
         element(i, mood) {
             const n = HEROES[i] ? i : 0;

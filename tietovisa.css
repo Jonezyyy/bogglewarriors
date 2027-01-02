@@ -271,13 +271,14 @@ html:has(.quiz-page) { background: #f6f3ec; }
 
 /* ─── Final ─────────────────────────────────────────────────────────────── */
 #final h1 { overflow-wrap: anywhere; text-wrap: balance; }
-/* The steps rise from below the floor line, so what is under it is clipped. */
-#podium { list-style: none; display: flex; align-items: flex-end; justify-content: center; gap: 8px; margin: 8px 0 16px; padding: 44px 0 0; border-bottom: 2px solid var(--q-main); overflow: clip; }
-#podium li { position: relative; flex: 0 1 130px; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+/* The steps rise from below the floor line, so what is under it is clipped.
+   The light behind the winner may reach past the other edges. */
+#podium { list-style: none; display: flex; align-items: flex-end; justify-content: center; gap: 8px; margin: 8px 0 16px; padding: 44px 0 0; border-bottom: 2px solid var(--q-main); clip-path: inset(-60px -60px 0); }
+#podium li { position: relative; z-index: 0; flex: 0 1 130px; min-width: 0; display: flex; flex-direction: column; align-items: center; }
 #podium .avatar { width: 64px; max-width: 100%; height: auto; }
 #podium .place-1 .avatar { width: 84px; }
 .q-podium-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; font-weight: 700; }
-.q-step { width: 100%; height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: var(--r) var(--r) 0 0; color: #ffffff; background: var(--player); line-height: 1.2; }
+.q-step { position: relative; overflow: hidden; width: 100%; height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: var(--r) var(--r) 0 0; color: #ffffff; background: var(--player); line-height: 1.2; }
 .q-step strong { font-size: 24px; }
 .q-step span { font-size: 17px; font-weight: 600; }
 .q-step .q-podium-name { padding: 0 6px; font-weight: 700; }
@@ -288,9 +289,9 @@ html:has(.quiz-page) { background: #f6f3ec; }
 #standings li { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; padding: 8px 16px; border: 1px solid var(--edge); border-radius: var(--r); background: var(--surface); box-shadow: var(--lift); font-size: 18px; font-weight: 700; }
 #standings .avatar { width: 36px; height: 36px; }
 #standings b { margin-left: auto; white-space: nowrap; }
-#confetti { position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; }
-#confetti i { position: absolute; top: -20px; width: 9px; height: 14px; border-radius: 2px; background: var(--player); }
-#confetti .gold { --player: #d9a521; }
+/* The light behind the winner stays; the glint crosses the step once. */
+.q-halo { position: absolute; z-index: -1; top: 30px; left: 50%; width: 70px; height: 70px; margin-left: -35px; border-radius: 50%; background: rgba(226, 178, 60, .4); box-shadow: 0 0 60px 45px rgba(226, 178, 60, .4); }
+.q-glint { position: absolute; inset: 0; transform: translateX(100%); background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .3) 50%, transparent 65%); }
 
 @media (max-height: 620px) {
     #podium .avatar { width: 48px; }
@@ -317,20 +318,12 @@ html:has(.quiz-page) { background: #f6f3ec; }
 .avatar[class*="mood-"] .m-ear-l { transform-origin: 30px 35px; }
 .avatar[class*="mood-"] .m-ear-r { transform-origin: 70px 35px; }
 
-/* Whole body, on the podium: a short story that loops once the steps have
-   risen. The winner flips, is crowned, puts the shades on and dances. The
-   loser gets a rain cloud and then a lightning strike. */
+/* Whole body, on the podium. */
 .quiz-page .avatar.full { height: auto; aspect-ratio: 100 / 140; }
 .quiz-page .avatar.full svg { overflow: visible; border-radius: 0; }
-.avatar.full g.m-all, .avatar.full g.m-shadow, .avatar.full g.m-body, .avatar.full g.m-legs { transform-origin: 50px 134px; }
-.avatar.full g.m-arm-l { transform-origin: 32px 76px; }
+.avatar.full g.m-body { transform-origin: 50px 134px; }
 .avatar.full g.m-arm-r { transform-origin: 68px 76px; }
 .avatar.full g.m-tail { transform-origin: 64px 110px; }
-.avatar.full g.m-flip { transform-origin: 50px 78px; }
-.avatar.full g.m-burst { transform-origin: 50px 70px; }
-.avatar.full g.m-dust { transform-origin: 50px 134px; }
-.avatar.full g.m-smoke { transform-origin: 50px 20px; }
-.m-shades, .m-burst, .m-dust, .m-soot, .m-bolt, .m-smoke { opacity: 0; }
 #podium .avatar.full { width: 100px; }
 #podium .place-1 .avatar.full { width: 124px; }
 /* The feet reach the drawing's lower edge less a margin: put them on the step. */
@@ -340,100 +333,22 @@ html:has(.quiz-page) { background: #f6f3ec; }
     #podium .place-1 .avatar.full { width: 90px; }
 }
 
-.mood-win g { animation: 4.8s ease-in-out 1.7s infinite; }
-.mood-win .m-all { animation-name: win-leap; }
-.mood-win .m-flip { animation-name: win-flip; }
-.mood-win .m-shadow { animation-name: win-shadow; }
-.mood-win .m-arm-l { animation-name: win-arm-l; }
-.mood-win .m-arm-r { animation-name: win-arm-r; }
-.mood-win .m-head { animation-name: win-head; }
-.mood-win .m-crown { animation-name: win-crown; }
-.mood-win .m-visor { animation-name: win-shades; }
-.mood-win .m-shades { animation-name: win-cool; }
-.mood-win .m-burst { animation-name: win-burst; animation-timing-function: ease-out; }
-.mood-win .m-dust { animation-name: win-dust; animation-timing-function: ease-out; }
-.mood-win .m-tail { animation: cat-swish .4s ease-in-out infinite alternate; }
-.mood-win .m-stars { animation: cat-twinkle .4s ease-in-out infinite alternate; }
-@keyframes win-leap {
-    0%, 6% { transform: none; }
-    13% { transform: scale(1.22, .72); }
-    25% { transform: translateY(-36px) scale(.9, 1.12); }
-    31% { transform: translateY(-38px); }
-    39% { transform: scale(1.3, .68); }
-    45% { transform: translateY(-9px) scale(.93, 1.08); }
-    50%, 58% { transform: none; }
-    64% { transform: translateX(-9px) rotate(-9deg); }
-    70% { transform: translateX(9px) rotate(9deg); }
-    76% { transform: translateX(-9px) rotate(-9deg); }
-    82% { transform: translateX(9px) rotate(9deg); }
-    88%, 100% { transform: none; }
-}
-@keyframes win-flip { 0%, 16% { transform: rotate(0); } 36%, 100% { transform: rotate(360deg); } }
-@keyframes win-shadow { 25%, 31% { transform: scale(.45, 1); } 39% { transform: scale(1.3, 1); } }
-@keyframes win-arm-l { 13% { transform: rotate(-60deg); } 27% { transform: rotate(16deg); } 45% { transform: rotate(-30deg); } 58% { transform: none; } 64%, 76% { transform: rotate(18deg); } 70%, 82% { transform: rotate(-75deg); } 90% { transform: none; } }
-@keyframes win-arm-r { 13% { transform: rotate(60deg); } 27% { transform: rotate(-16deg); } 45% { transform: rotate(30deg); } 58% { transform: none; } 64%, 76% { transform: rotate(75deg); } 70%, 82% { transform: rotate(-18deg); } 90% { transform: none; } }
-@keyframes win-head { 45% { transform: none; } 49% { transform: translateY(6px) scale(1.08, .9); } 54% { transform: none; } 64%, 76% { transform: rotate(10deg); } 70%, 82% { transform: rotate(-10deg); } 88% { transform: none; } }
-@keyframes win-crown {
-    0%, 38% { opacity: 0; transform: translateY(-70px) rotate(-40deg); }
-    47% { opacity: 1; transform: translateY(5px); }
-    51% { transform: translateY(-7px) rotate(12deg); }
-    55%, 94% { opacity: 1; transform: none; }
-    100% { opacity: 0; transform: translateY(-20px); }
-}
-@keyframes win-shades { 0%, 54% { transform: none; } 59% { transform: translateY(21px); } 61%, 88% { transform: translateY(17px); } 94%, 100% { transform: none; } }
-@keyframes win-cool {
-    0%, 52% { opacity: 0; transform: translateY(-46px) rotate(-14deg); }
-    59% { opacity: 1; transform: translateY(4px); }
-    61%, 88% { opacity: 1; transform: none; }
-    96%, 100% { opacity: 0; transform: translate(40px, -30px) rotate(30deg); }
-}
-@keyframes win-burst {
-    0%, 38% { opacity: 0; transform: scale(.2); }
-    40% { opacity: 1; }
-    52% { opacity: 1; transform: scale(1.25) rotate(8deg); }
-    70%, 100% { opacity: 0; transform: translateY(45px) scale(1.4) rotate(20deg); }
-}
-@keyframes win-dust { 0%, 37% { opacity: 0; transform: scale(.4, 1); } 40% { opacity: 1; } 55%, 100% { opacity: 0; transform: scale(1.35, 1); } }
+/* Once the steps are up (tietovisa.js) the heroes only breathe. The winner
+   nods as if to music, and the others glance at the winner now and then. The
+   parts use translate, rotate and scale, which leaves transform to the script. */
+.avatar.full .m-body { animation: hero-chest 4.4s ease-in-out infinite; }
+.avatar.full .m-head, .avatar.full .m-arm-l, .avatar.full .m-arm-r { animation: hero-breath 4.4s ease-in-out infinite; }
+.avatar.full .m-tail { animation: hero-tail 5.2s ease-in-out infinite alternate; }
+.mood-win .m-head { animation: hero-nod 1.3s ease-in-out infinite alternate; }
+.mood-stand .m-head { animation: hero-breath 4.4s ease-in-out infinite, hero-glance 8.8s ease-in-out 3s infinite; }
+.place-3 .avatar.full g { animation-delay: .9s; }
+.place-3 .mood-stand .m-head { animation-delay: .9s, 5.4s; }
+@keyframes hero-chest { 50% { scale: 1.01 1.02; } }
+@keyframes hero-breath { 50% { translate: 0 -1.4px; } }
+@keyframes hero-nod { from { translate: 0 -.6px; rotate: -1deg; } to { translate: 0 1.8px; rotate: 1.5deg; } }
+@keyframes hero-glance { 0%, 55%, 100% { rotate: 0deg; } 65%, 85% { rotate: calc(var(--toward) * 5deg); } }
+@keyframes hero-tail { from { rotate: -4deg; } to { rotate: 5deg; } }
 
-.mood-lose g { animation: 5.4s ease-in-out 1.7s infinite; }
-.mood-lose .m-all { animation-name: lose-jolt; }
-.mood-lose .m-head { animation-name: lose-head; }
-.mood-lose .m-body { animation-name: lose-sigh; }
-.mood-lose .m-arm-l { animation-name: lose-arm-l; }
-.mood-lose .m-arm-r { animation-name: lose-arm-r; }
-.mood-lose .m-cloud { animation-name: lose-cloud; }
-.mood-lose .m-bolt { animation-name: lose-bolt; animation-timing-function: step-end; }
-.mood-lose .m-soot { animation-name: lose-soot; animation-timing-function: step-end; }
-.mood-lose .m-smoke { animation-name: lose-smoke; animation-timing-function: ease-out; }
-.mood-lose .m-ear-l { animation-name: lose-ear-l; }
-.mood-lose .m-ear-r { animation-name: lose-ear-r; }
-.mood-lose .m-tear { animation-name: lose-tear; animation-timing-function: ease-in; }
-.mood-lose .m-rain { animation: lose-rain .45s linear infinite; }
-@keyframes lose-cloud { 0% { opacity: 0; transform: translateX(-70px); } 12% { opacity: 1; transform: translateX(6px); } 17%, 40% { transform: none; } 43%, 47% { transform: scale(1.12, .9); } 52%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(70px); } }
-@keyframes lose-rain { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(26px); } }
-@keyframes lose-bolt { 0% { opacity: 0; } 42% { opacity: 1; } 45% { opacity: 0; } 47% { opacity: 1; } 52%, 100% { opacity: 0; } }
-@keyframes lose-soot { 0% { opacity: 0; } 47% { opacity: 1; } 64%, 100% { opacity: 0; } }
-@keyframes lose-jolt {
-    0%, 41% { transform: none; }
-    47% { transform: translateY(-24px) scale(.88, 1.16); }
-    50% { transform: translate(-5px, -20px) rotate(-6deg); }
-    53% { transform: translate(5px, -14px) rotate(6deg); }
-    58% { transform: scale(1.2, .8); }
-    64% { transform: rotate(-8deg); }
-    67% { transform: rotate(8deg); }
-    70% { transform: rotate(-6deg); }
-    74%, 100% { transform: none; }
-}
-@keyframes lose-smoke { 0%, 56% { opacity: 0; transform: scale(.4); } 60% { opacity: .95; } 74%, 100% { opacity: 0; transform: translateY(-34px) scale(1.5); } }
-@keyframes lose-head { 0%, 15% { transform: none; } 24% { transform: translateY(-3px) rotate(8deg); } 34%, 40% { transform: translateY(9px) rotate(-7deg); } 45%, 74% { transform: none; } 82%, 94% { transform: translateY(12px) rotate(-10deg); } 100% { transform: none; } }
-@keyframes lose-sigh { 24% { transform: scale(.98, 1.04); } 36% { transform: scale(1.06, .92); } 45%, 74% { transform: none; } 82%, 94% { transform: scale(1.1, .86); } }
-@keyframes lose-arm-l { 41% { transform: none; } 47%, 58% { transform: rotate(105deg); } 66% { transform: rotate(20deg); } 74%, 100% { transform: none; } }
-@keyframes lose-arm-r { 41% { transform: none; } 47%, 58% { transform: rotate(-105deg); } 66% { transform: rotate(-20deg); } 74%, 100% { transform: none; } }
-@keyframes lose-ear-l { 0%, 20% { transform: none; } 34%, 40% { transform: rotate(-26deg) scaleY(.8); } 47%, 70% { transform: scaleY(1.25); } 82%, 94% { transform: rotate(-30deg) scaleY(.75); } }
-@keyframes lose-ear-r { 0%, 20% { transform: none; } 34%, 40% { transform: rotate(26deg) scaleY(.8); } 47%, 70% { transform: scaleY(1.25); } 82%, 94% { transform: rotate(30deg) scaleY(.75); } }
-@keyframes lose-tear { 0%, 76% { opacity: 0; transform: none; } 80% { opacity: 1; transform: scale(1.3); } 94% { opacity: 1; transform: translateY(18px); } 100% { opacity: 0; transform: translateY(24px); } }
-
-@keyframes cat-swish { from { transform: rotate(-14deg); } to { transform: rotate(16deg); } }
 @keyframes cat-flick { 30% { transform: scaleY(1.12); } 46% { transform: scaleY(.82); } 60% { transform: scaleY(1.05); } }
 @keyframes cat-twinkle { from { opacity: 0; } to { opacity: 1; } }
 @keyframes cat-sag-l { 0%, 100% { transform: none; } 30%, 80% { transform: rotate(-26deg) scaleY(.8); } }
