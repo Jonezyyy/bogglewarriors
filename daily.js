@@ -130,7 +130,6 @@ let isGameOver     = false;
 let isCountdown    = false;
 let challengeDate  = null;  // will be set from server response
 let viewingDate    = null;  // date currently shown in the results drawer
-let pollInterval   = null;
 let playLog        = null;
 
 function startPlayLog(id, words = {}) {
@@ -257,7 +256,7 @@ function updateFoundWordsList() {
     });
 
     let count = 0;
-    for (const [word, meta] of foundWords) {
+    for (const word of foundWords.keys()) {
         const len = word.length;
         const listId = len <= 4 ? 'foundWords-34' : len === 5 ? 'foundWords-5' : len === 6 ? 'foundWords-6' : 'foundWords-7plus';
         const li = document.createElement('li');
@@ -444,7 +443,7 @@ async function showResults() {
 
     await refreshLeaderboard();
     // Poll every 30s
-    pollInterval = setInterval(refreshLeaderboard, 30_000);
+    setInterval(refreshLeaderboard, 30_000);
 }
 
 // date helpers
@@ -590,7 +589,6 @@ window.addEventListener('beforeunload', e => {
 });
 
 function renderPlayers(entries) {
-    const myUuid = getOrCreateUuid();
     // We don't have other players' UUIDs from the leaderboard — identify self by nickname match
     const myNickname = getNickname();
 
@@ -721,7 +719,7 @@ async function startGame() {
     try {
         const r = await fetch(`${API}/daily/board${dateParam}`);
         boardData = await r.json();
-    } catch (err) {
+    } catch {
         alert('Could not load today\'s board. Please check your connection.');
         return;
     }
@@ -792,7 +790,7 @@ async function init() {
         } catch (_) { /* board fetch failed — just show results without background */ }
         openResultsDrawer();
         await refreshLeaderboard();
-        pollInterval = setInterval(refreshLeaderboard, 30_000);
+        setInterval(refreshLeaderboard, 30_000);
         return;
     }
 

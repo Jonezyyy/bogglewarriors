@@ -111,7 +111,7 @@ function initializeScoresDb() {
         )`, (err) => {
             if (err) { console.error('Error creating scores table:', err.message); return; }
 
-            scoresDb.all("PRAGMA table_info(scores)", [], (err, columns) => {
+            scoresDb.all('PRAGMA table_info(scores)', [], (err, columns) => {
                 if (err) { console.error('Error checking scores schema:', err.message); return; }
                 ensureScoreColumns(columns, migrateScoresFromLegacyDb);
             });
@@ -258,7 +258,10 @@ app.get('/validate-word/:word', async (req, res) => {
 
 app.get('/words', (req, res) => {
     db.all('SELECT word FROM words', [], (err, rows) => {
-        if (err) { return res.status(500).json({ error: err.message }); }
+        if (err) {
+            console.error('GET /words error:', err.message);
+            return res.status(500).json({ error: 'Could not load the words' });
+        }
         res.json(rows.map(row => row.word));
     });
 });
@@ -289,7 +292,10 @@ app.post('/words', requireAdmin, (req, res) => {
     const cleanWord = word.trim().toLowerCase();
     if (!cleanWord) { return res.status(400).json({ error: 'Word cannot be empty' }); }
     db.run('INSERT OR IGNORE INTO words (word) VALUES (?)', [cleanWord], function (err) {
-        if (err) { return res.status(500).json({ error: err.message }); }
+        if (err) {
+            console.error('POST /words error:', err.message);
+            return res.status(500).json({ error: 'Could not add the word' });
+        }
         if (this.changes === 0) { return res.json({ added: false, message: 'Word already exists' }); }
         res.json({ added: true, word: cleanWord });
     });
@@ -306,7 +312,10 @@ app.post('/finnish-words', requireAdmin, (req, res) => {
         'INSERT OR REPLACE INTO finnish_words (word, is_inflection, nominative_plural, is_nominative_plural) VALUES (?, ?, ?, ?)',
         [cleanWord, is_inflection ? 1 : 0, nominative_plural || null, is_nominative_plural ? 1 : 0],
         function (err) {
-            if (err) { return res.status(500).json({ error: err.message }); }
+            if (err) {
+                console.error('POST /finnish-words error:', err.message);
+                return res.status(500).json({ error: 'Could not add the word' });
+            }
             console.log(`Finnish word added: ${cleanWord}`);
             res.json({ added: true, word: cleanWord });
         }
@@ -332,9 +341,9 @@ app.get('/leaderboard', (req, res) => {
 
     console.log(`Leaderboard query [${type}, ${lang}, ${mode}]:`, sql, params);
     scoresDb.all(sql, params, (err, rows) => {
-        if (err) { 
+        if (err) {
             console.error(`Leaderboard error [${type}, ${lang}, ${mode}]:`, err);
-            return res.status(500).json({ error: err.message }); 
+            return res.status(500).json({ error: 'Could not load the leaderboard' });
         }
         console.log(`Leaderboard result [${type}, ${lang}, ${mode}]: ${rows?.length || 0} rows`);
         res.json(rows || []);
@@ -362,7 +371,10 @@ app.get('/leaderboard/qualifies', (req, res) => {
     }
 
     scoresDb.get(sql, params, (err, row) => {
-        if (err) { return res.status(500).json({ error: err.message }); }
+        if (err) {
+            console.error('GET /leaderboard/qualifies error:', err.message);
+            return res.status(500).json({ error: 'Could not check the leaderboard' });
+        }
         res.json({ qualifies: row.count < 10 });
     });
 });
@@ -370,7 +382,7 @@ app.get('/leaderboard/qualifies', (req, res) => {
 app.post('/scores', (req, res) => {
     const { nickname, score, word_count, language, mode } = req.body;
     const lang = language || 'fi';
-    
+
     if (mode === 'zen') {
         return res.status(400).json({ error: 'Zen mode scores cannot be saved' });
     }
@@ -387,7 +399,10 @@ app.post('/scores', (req, res) => {
         'INSERT INTO scores (nickname, score, word_count, language, mode, created_at) VALUES (?, ?, ?, ?, ?, ?)',
         [cleanNickname, score, word_count, lang, safeMode, created_at],
         function (err) {
-            if (err) { return res.status(500).json({ error: err.message }); }
+            if (err) {
+                console.error('POST /scores error:', err.message);
+                return res.status(500).json({ error: 'Could not save the score' });
+            }
             res.json({ id: this.lastID });
         }
     );

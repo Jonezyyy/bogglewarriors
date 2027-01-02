@@ -8,7 +8,7 @@
     "dev": "node dev-server.js",
     "test": "vitest run",
     "test:browser": "playwright test",
-    "lint": "eslint . --pass-on-unpruned-suppressions"
+    "lint": "eslint ."
   },
   "engines": {
     "node": "22.x"

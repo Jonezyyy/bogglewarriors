@@ -1,6 +1,10 @@
 import { describe, it, expect, vi } from 'vitest';
 import request from 'supertest';
+import sqlite3 from 'sqlite3';
 import { app, dictionary } from '../../server.js';
+
+// server.js reads the key when it loads, so it has to be set before the imports.
+vi.hoisted(() => { process.env.ADMIN_KEY = 'test-key'; });
 
 // ---------------------------------------------------------------------------
 // GET /db-version
@@ -236,5 +240,34 @@ describe('POST /scores', () => {
         const lb = await request(app).get('/leaderboard?type=alltime&lang=fi&mode=unlimited');
         const found = lb.body.some(entry => entry.nickname === nick);
         expect(found).toBe(true);
+    });
+});
+
+// ---------------------------------------------------------------------------
+// Database failures
+// ---------------------------------------------------------------------------
+describe('when the database fails', () => {
+    const score = { nickname: 'Tester', score: 1, word_count: 1, language: 'fi', mode: 'timed' };
+
+    it.each([
+        ['get', '/words', 'all', undefined, 'Could not load the words'],
+        ['post', '/words', 'run', { word: 'testi' }, 'Could not add the word'],
+        ['post', '/finnish-words', 'run', { word: 'testi' }, 'Could not add the word'],
+        ['get', '/leaderboard', 'all', undefined, 'Could not load the leaderboard'],
+        ['get', '/leaderboard/qualifies?score=1', 'get', undefined, 'Could not check the leaderboard'],
+        ['post', '/scores', 'run', score, 'Could not save the score'],
+    ])('%s %s logs the error and answers with a fixed text', async (method, url, query, body, text) => {
+        const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+        const broken = vi.spyOn(sqlite3.Database.prototype, query)
+            .mockImplementation((_sql, _params, done) => { done(new Error('secret detail')); });
+        try {
+            const res = await request(app)[method](url).set('x-admin-key', 'test-key').send(body);
+            expect(res.status).toBe(500);
+            expect(res.body).toEqual({ error: text });
+            expect(log).toHaveBeenCalledOnce();
+        } finally {
+            broken.mockRestore();
+            log.mockRestore();
+        }
     });
 });
