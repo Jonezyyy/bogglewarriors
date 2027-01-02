@@ -1,0 +1,55 @@
+name: Back up the scores
+
+# Saves an encrypted copy of the live scores database every night.
+# Restoring one is described in docs/backups.md.
+on:
+  schedule:
+    - cron: '17 1 * * *' # 01:17 UTC, early morning in Finland
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  backup:
+    name: Back up the scores
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SERVER: https://bogglewarriors-production.up.railway.app
+      ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: Check the secrets
+        run: |
+          [ -n "$ADMIN_KEY" ] || { echo "::error::The ADMIN_KEY secret is not set"; exit 1; }
+          # This repository is public, so anyone signed in to GitHub can download the copy.
+          [ "${#BACKUP_PASSPHRASE}" -ge 20 ] || { echo "::error::The BACKUP_PASSPHRASE secret needs at least 20 characters"; exit 1; }
+
+      - name: Download the database
+        run: |
+          curl --fail --silent --show-error --retry 3 --max-time 120 \
+            -H "x-admin-key: $ADMIN_KEY" -o scores.db "$SERVER/admin/backup"
+
+      - name: Check the copy
+        run: |
+          python3 -I - <<'PY'
+          import sqlite3
+          db = sqlite3.connect('file:scores.db?mode=ro', uri=True)
+          assert db.execute('PRAGMA integrity_check').fetchone()[0] == 'ok', 'The copy is damaged'
+          count = db.execute('SELECT COUNT(*) FROM scores').fetchone()[0]
+          assert count > 0, 'The copy has no scores'
+          print(f'{count} scores')
+          PY
+
+      - name: Encrypt the copy
+        run: |
+          gpg --batch --pinentry-mode loopback --passphrase-fd 0 \
+            --symmetric --cipher-algo AES256 --output scores.db.gpg scores.db <<< "$BACKUP_PASSPHRASE"
+          rm scores.db
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: scores-${{ github.run_id }}
+          path: scores.db.gpg
+          retention-days: 90
+          if-no-files-found: error
