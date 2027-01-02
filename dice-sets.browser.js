@@ -6,15 +6,15 @@
 // Each string holds the 6 faces of one die.
 (function (root) {
     const FINNISH_DICE = [
-        "AISPUJ", "AEENEA", "ÄIÖNST", "ANPRSK", "APHSKO",
-        "DESRIL", "EIENUS", "HIKNMU", "AKAÄLÄ", "SIOTMU",
-        "AJTOTO", "EITOSS", "ELYTTR", "AKITMV", "AILKVY", "ALRNNU"
+        'AISPUJ', 'AEENEA', 'ÄIÖNST', 'ANPRSK', 'APHSKO',
+        'DESRIL', 'EIENUS', 'HIKNMU', 'AKAÄLÄ', 'SIOTMU',
+        'AJTOTO', 'EITOSS', 'ELYTTR', 'AKITMV', 'AILKVY', 'ALRNNU'
     ];
 
     const ENGLISH_DICE = [
-        "AAEEGN", "ABBJOO", "ACHOPS", "AFFKPS", "AOOTTW",
-        "CIMOTU", "DEILRX", "DELRUY", "DISTTY", "EEGHNW",
-        "EEINSU", "EHRTVW", "EIOSST", "ELRTTY", "HIMNUQ", "HLNNRZ"
+        'AAEEGN', 'ABBJOO', 'ACHOPS', 'AFFKPS', 'AOOTTW',
+        'CIMOTU', 'DEILRX', 'DELRUY', 'DISTTY', 'EEGHNW',
+        'EEINSU', 'EHRTVW', 'EIOSST', 'ELRTTY', 'HIMNUQ', 'HLNNRZ'
     ];
 
     root.DiceSets = { FINNISH_DICE, ENGLISH_DICE };

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { calculateScore, calculateTotalScore, isSuperseded, validateWordLocal,
-         formatTimer, buildFoundProgressText, rollDice } from '../../game-utils.js';
+    formatTimer, buildFoundProgressText, rollDice } from '../../game-utils.js';
 import * as esm from '../../game-utils.js';
 import { FINNISH_DICE, ENGLISH_DICE } from '../../dice-sets.js';
 

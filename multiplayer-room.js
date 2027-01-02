@@ -37,6 +37,8 @@ export function isOnBoard(word, letters) {
 }
 
 export function cleanName(name) {
+    // Removing control characters is the point here, so the rule against them doesn't apply.
+    // eslint-disable-next-line no-control-regex
     return String(name ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 16);
 }
 

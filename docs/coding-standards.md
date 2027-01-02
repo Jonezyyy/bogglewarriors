@@ -10,8 +10,8 @@ These describe what most of the code already does. `npm run lint` checks the one
 - Code, comments and commit messages are in English.
 
 ## Linter
-- Older problems are listed in `eslint-suppressions.json` and don't fail the run; new ones do. After fixing an old one, run `npx eslint . --prune-suppressions`.
-- Don't add to that list or switch a rule off to get a pass. If a rule is wrong for one line, disable it there with a comment saying why.
+- There are no known problems left, so any problem fails the run.
+- Don't switch a rule off or suppress a problem to get a pass. If a rule is wrong for one line, disable it there with a comment saying why.
 - A new browser script goes in `BROWSER_FILES`, and its global in `PAGE_GLOBALS`, in `eslint.config.js`.
 - Scripts written inside the admin HTML pages are not checked.
 
@@ -33,7 +33,7 @@ These describe what most of the code already does. `npm run lint` checks the one
 
 ## Server
 - Check every request field's type, length and range first. Answer 400 with `{ error: '...' }`.
-- On an unexpected failure, log it with `console.error` and answer with a fixed text. Don't send `err.message` to the browser; some older routes in `server.js` still do.
+- On an unexpected failure, log it with `console.error` and answer with a fixed text. Don't send `err.message` to the browser.
 - "Could not check" is not "no": answer 503, as `/validate-word` does.
 - SQL values always go in as `?` parameters. Create tables with `CREATE TABLE IF NOT EXISTS`.
 - Put a limit on anything the public can add to, as the `MAX_` constants do.

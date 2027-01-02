@@ -28,7 +28,7 @@ export function loadDictionary(file) {
     try {
         entries = JSON.parse(readFileSync(file, 'utf8'));
     } catch (err) {
-        throw new Error(`Could not load the Finnish word list ${file}: ${err.message}`);
+        throw new Error(`Could not load the Finnish word list ${file}: ${err.message}`, { cause: err });
     }
     return createDictionary({ entries });
 }
