@@ -23,8 +23,9 @@ Read the one that fits the task:
 
 ## Commands
 - Install: `npm ci` (Node 22)
-- All tests: `npm test`
-- Lint: `npm run lint`. Run it and the tests before every push.
+- Unit tests: `npm test`
+- Browser tests: `npm run test:browser`. The first time on a computer, run `npx playwright install chromium`.
+- Lint: `npm run lint`. Run it and both kinds of tests before every push.
 - One file: `npx vitest run tests/client/tietovisa-rules.test.js`
 - Run locally: `npm run dev`, then open http://localhost:3000. It uses a throwaway database, and the admin key is `dev`. `npm start` is for production.
 

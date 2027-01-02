@@ -44,7 +44,7 @@ Front-end is plain browser JS (no bundler). `leaderboard.css` is shared styling.
 - `[server-utils.js]` `BOARD_SIZE` is 4.
 
 ## Subdirectories & System Boundaries
-- `tests/`: test-only (`tests/client`, `tests/server`), run by Vitest; no contract file.
+- `tests/`: test-only; `tests/client` and `tests/server` run by Vitest, `tests/browser` by Playwright (`playwright.config.js`) against `dev-server.js`; no contract file.
 - `images/`, `sounds/`: static assets (textures, icons, `correct_answer.mp3`, `incorrect_answer.mp3`, `tap.m4a`, `time_up.mp3`); no code.
 
 ## Global Invariants
@@ -58,4 +58,4 @@ Front-end is plain browser JS (no bundler). `leaderboard.css` is shared styling.
 - Env vars: `PORT`, `ADMIN_KEY`, `SCORES_DB_PATH`, `DB_PATH`, `VITEST`.
 
 ## System Verification
-- Run: `npm test`
+- Run: `npm run lint`, `npm test` and `npm run test:browser`.

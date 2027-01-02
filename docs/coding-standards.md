@@ -57,8 +57,9 @@ These describe what most of the code already does. `npm run lint` checks the one
 - New movement must stop under `prefers-reduced-motion`.
 
 ## Tests
-- Vitest, in `tests/client` or `tests/server`, named after the file they test. Test names say what happens: `it('keeps a removed player out')`.
+- Vitest for code, in `tests/client` or `tests/server`, named after the file they test. Test names say what happens: `it('keeps a removed player out')`.
 - New rules, routes and fixed bugs get a test. Don't test against the network or the real `scores.db`.
+- Playwright for whole pages, in `tests/browser`. Import `test` from `fixtures.js`: it fails a test whose page throws or calls any other server. Use made-up quiz cards there.
 - Quiz tests name only the card id when they fail, never the answer.
 
 ## Commits
