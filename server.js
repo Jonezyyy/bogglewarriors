@@ -11,6 +11,7 @@ import { registerBoggleStats } from './boggle-stats.js';
 import { attachMultiplayer } from './multiplayer-server.js';
 import { registerBackupRoute } from './backup-server.js';
 import { closeCleanly } from './shutdown.js';
+import { registerHealthRoutes } from './health.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -232,6 +233,7 @@ registerDailyRoutes(app, scoresDb, dictionary);
 registerQuizRoutes(app, scoresDb, requireAdmin);
 registerBoggleStats(app, scoresDb, dictionary, requireAdmin);
 registerBackupRoute(app, scoresDb, requireAdmin);
+registerHealthRoutes(app, { words: db, scores: scoresDb });
 
 // Serve daily.html for /daily/* deep-links
 app.get('/daily/:date', (req, res) => {
