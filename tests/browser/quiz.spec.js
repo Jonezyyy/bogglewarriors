@@ -41,3 +41,19 @@ test('deals a card from the real card file', async ({ page }) => {
     await startGame(page);
     await expect(page.locator('#tiles button')).toHaveCount(10);
 });
+
+test('does not deal a card again that was only looked at before the page was closed', async ({ page }) => {
+    const cards = Array.from({ length: 6 }, (_, i) => ({ ...CARD, id: `test-${i}`, question: `Testikysymys ${i}?` }));
+    await page.route('**/tietovisa-cards.json', route => route.fulfill({ json: cards }));
+    const seen = [];
+    for (let i = 0; i < cards.length; i++) {
+        await startGame(page);
+        await expect(page.locator('#question')).toHaveText(/Testikysymys/);
+        seen.push(await page.locator('#question').textContent());
+    }
+    expect(new Set(seen).size).toBe(cards.length);
+
+    // With every card seen, the longest unseen one comes back.
+    await startGame(page);
+    await expect(page.locator('#question')).toHaveText(seen[0]);
+});

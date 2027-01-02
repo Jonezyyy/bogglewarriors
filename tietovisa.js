@@ -208,8 +208,10 @@ const turnData = () => ({
     ms: Math.round(performance.now() - turnStart),
 });
 
-/** A new card is on the table. */
+/** A new card is on the table. It counts as played at once, so a game that is
+    left before the first answer does not bring the same card back. */
 function showCard() {
+    markPlayed(state.card.id);
     turnStart = performance.now();
     logEvent('show', { cardId: state.card.id });
 }
@@ -543,7 +545,6 @@ function play(index, value) {
     if (correct === null) return;
     logEvent('answer', { ...data, correct });
     turnStart = performance.now();
-    markPlayed(state.card.id);
     const message = correct ? t.right(name) : t.wrong(name);
     showAnswer(state.card.options[index], value, correct, message, seat);
 }
@@ -694,7 +695,6 @@ function resetReport() {
 
 $('passBtn').addEventListener('click', () => {
     const name = state.players[state.turn].name;
-    markPlayed(state.card.id);
     logEvent('pass', turnData());
     Rules.pass(state);
     turnStart = performance.now();
@@ -704,7 +704,6 @@ $('passBtn').addEventListener('click', () => {
 $('swapBtn').addEventListener('click', () => {
     const old = state.card.id;
     if (!Rules.swapCard(state, spareCard())) return;
-    markPlayed(old);
     logEvent('swap', { cardId: old });
     showCard();
     resetReport();
