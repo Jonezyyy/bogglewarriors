@@ -4,7 +4,7 @@
   "description": "A simple API for word validation using SQLite",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
+    "start": "exec node server.js",
     "dev": "node dev-server.js",
     "test": "vitest run",
     "test:browser": "playwright test",

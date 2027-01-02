@@ -27,7 +27,7 @@ Read the one that fits the task:
 - Browser tests: `npm run test:browser`. The first time on a computer, run `npx playwright install chromium`.
 - Lint: `npm run lint`. Run it and both kinds of tests before every push. GitHub runs all three on every pull request.
 - One file: `npx vitest run tests/client/tietovisa-rules.test.js`
-- Run locally: `npm run dev`, then open http://localhost:3000. It uses a throwaway database, and the admin key is `dev`. `npm start` is for production.
+- Run locally: `npm run dev`, then open http://localhost:3000. It uses a throwaway database, and the admin key is `dev`. `npm start` is for production; keep its `exec`, without which the server never hears Railway's stop signal.
 
 ## Easy to get wrong
 - A page uses the local server only when it is opened from `localhost` or `127.0.0.1`. Opened as a file, from a Vercel preview or from a phone by the computer's network address, it calls production: don't submit test scores there.
