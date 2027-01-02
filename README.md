@@ -58,4 +58,4 @@ Front-end is plain browser JS (no bundler). `leaderboard.css` is shared styling.
 - Env vars: `PORT`, `ADMIN_KEY`, `SCORES_DB_PATH`, `DB_PATH`, `VITEST`.
 
 ## System Verification
-- Run: `npm run lint`, `npm test` and `npm run test:browser`.
+- Run: `npm run lint`, `npm test` and `npm run test:browser`. `.github/workflows/checks.yml` runs them on every pull request.
