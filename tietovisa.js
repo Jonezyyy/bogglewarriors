@@ -749,53 +749,58 @@ function showResult() {
     // Without a single point there is nobody to put on the podium.
     const onPodium = p => scored && p.place <= 3;
     $('podium').classList.toggle('hidden', !scored);
-    showPodium(places.filter(onPodium), celebrate);
     $('standings').replaceChildren(...places.filter(p => !onPodium(p)).map(({ player, place }) => {
         const item = el('li');
         item.append(el('span', { textContent: `${place}.` }), icon(lookOf(player)),
             el('span', { textContent: player.name }), el('b', { textContent: t.pts(player.total) }));
         return item;
     }));
-    if (celebrate) throwConfetti(state.players.length === 1 ? 300 : 1500);
+    if (scored) showPodium(places.filter(onPodium), celebrate);
 }
 
-/** First in the middle, the others in turn on its left and right. The steps
-    rise from the third to the first, as at a prize giving. */
+/** First in the middle, the others in turn on its left and right. */
 function showPodium(places, celebrate) {
     $('podium').replaceChildren(...places.map(({ player, place }, i) => {
         const column = el('li', { className: `look-${lookOf(player)} place-${place}` });
         column.style.order = i % 2 ? -i : i;
+        // Which way the middle is: the losers glance at the winner.
+        column.style.setProperty('--toward', i % 2 ? 1 : -1);
         const step = el('div', { className: 'q-step' });
-        step.append(el('strong', { textContent: `${place}.` }), el('span', { textContent: t.pts(player.total) }));
-        const avatar = icon(lookOf(player), place === 1 && celebrate ? 'win' : 'lose');
-        step.append(el('span', { className: 'q-podium-name', textContent: player.name }));
-        column.append(avatar, step);
+        step.append(el('strong', { textContent: `${place}.` }), el('span', { textContent: t.pts(player.total) }),
+            el('span', { className: 'q-podium-name', textContent: player.name }));
+        const won = place === 1 && celebrate;
+        if (won) column.append(el('span', { className: 'q-halo' }));
+        column.append(icon(lookOf(player), won ? 'win' : 'lose'), step);
         return column;
     }));
-    for (const column of $('podium').children) {
-        const place = Number(column.className.match(/place-(\d)/)[1]);
-        const wait = places.length === 1 ? 0 : (3 - place) * 500;
-        animate(column, [{ transform: 'translateY(105%)' }, { transform: 'none' }], 700, wait);
-    }
+    if (!calm.matches) raisePodium(places);
 }
 
-/** Paper in the players' colours falls once over the page. */
-function throwConfetti(wait) {
-    if (calm.matches) return;
-    const pick = list => list[Math.floor(Math.random() * list.length)];
-    const looks = [...state.players.map(p => `look-${lookOf(p)}`), 'gold'];
-    const drop = innerHeight + 40;
-    $('confetti').replaceChildren(...Array.from({ length: 80 }, () => {
-        const paper = el('i', { className: pick(looks) });
-        paper.style.left = `${Math.random() * 100}%`;
-        const drift = Math.random() * 120 - 60;
-        const turn = Math.random() * 1080 - 540;
-        paper.animate([
-            { transform: 'translate(0, 0) rotate(0) rotateX(0)' },
-            { transform: `translate(${drift}px, ${drop}px) rotate(${turn}deg) rotateX(${turn * 2}deg)` },
-        ], { duration: 2200 + Math.random() * 1800, delay: wait + Math.random() * 900, easing: 'cubic-bezier(.3, .4, .7, 1)' }).onfinish = () => paper.remove();
-        return paper;
-    }));
+/** One slow movement: the steps glide up from the floor line, the last place
+    first. Then the winner lifts a hand, the shades and the crown settle, light
+    comes up behind and a glint crosses the step. Times are in milliseconds. */
+function raisePodium(places) {
+    const play = (node, frames, duration, delay, easing = 'cubic-bezier(.16, 1, .3, 1)') =>
+        node?.animate(frames, { duration, delay, easing, fill: 'backwards' });
+    const from = (transform, opacity = 0) => [{ transform, opacity }, { transform: 'none', opacity: 1 }];
+    const last = Math.max(...places.map(p => p.place));
+    const reveal = 150 + (last - 1) * 260 + 750;
+    [...$('podium').children].forEach((column, i) => {
+        const wait = 150 + (last - places[i].place) * 260;
+        const step = column.querySelector('.q-step');
+        play(column, from(`translateY(${step.offsetHeight}px)`, 1), 1400, wait);
+        play(column.querySelector('.avatar'), from('none'), 600, wait, 'ease-out');
+        for (const text of step.children) play(text, from('none'), 700, wait + 450, 'ease-out');
+        if (!column.querySelector('.mood-win')) return;
+        play(column.querySelector('.m-arm-r'), from('rotate(100deg)', 1), 1100, reveal);
+        play(column.querySelector('.m-shades'), from('translateY(-16px)'), 900, reveal + 200);
+        play(column.querySelector('.m-crown'), from('translateY(-14px)'), 1100, reveal + 450);
+        play(column.querySelector('.q-halo'), from('scale(.7)'), 1800, reveal + 200);
+        const glint = step.appendChild(el('i', { className: 'q-glint' }));
+        play(glint, [{ transform: 'translateX(-100%)' }, { transform: 'translateX(100%)' }], 1200, reveal + 700, 'ease-in-out').onfinish = () => glint.remove();
+    });
+    for (const text of [$('winner'), $('best')]) play(text, from('none'), 900, reveal, 'ease-out');
+    [...$('standings').children].forEach((row, i) => play(row, from('translateY(8px)'), 800, reveal + 300 + i * 70));
 }
 
 /** One player tries to reach the target in as few rounds as possible.
@@ -818,7 +823,6 @@ function showSoloResult(total, rounds) {
 }
 
 $('againBtn').addEventListener('click', () => {
-    $('confetti').replaceChildren();
     show('setup');
     updateSetup();
 });
