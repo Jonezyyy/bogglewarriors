@@ -72,7 +72,7 @@
     function formatTimer(totalSeconds) {
         const minutes = Math.floor(totalSeconds / 60);
         const seconds = totalSeconds % 60;
-        return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+        return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
     }
 
     /**
@@ -87,7 +87,7 @@
      */
     function buildFoundProgressText(boardStatsError, boardStatsLoaded, foundWords, validBoardWords, totalBoardWords) {
         if (boardStatsError) return boardStatsError;
-        if (!boardStatsLoaded) return "Calculating...";
+        if (!boardStatsLoaded) return 'Calculating...';
         const foundCount = Array.from(foundWords.keys())
             .filter(word => validBoardWords.has(word))
             .length;

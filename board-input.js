@@ -27,8 +27,8 @@
     const NOTHING = () => ({ added: [], removed: [] });
 
     function createSelection(getLetters) {
-        let picked = [];   // tile indices
-        let letters = [];  // letter captured at selection time
+        const picked = [];   // tile indices
+        const letters = [];  // letter captured at selection time
 
         function push(i) {
             picked.push(i);

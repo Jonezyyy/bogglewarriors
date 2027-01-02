@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         bindEvents() {
-            document.getElementById("newGame").addEventListener("click", () => { 
+            document.getElementById("newGame").addEventListener("click", () => {
                 this.sounds.play("tap");
                 this.startNewGame();
             });
@@ -74,11 +74,11 @@ document.addEventListener("DOMContentLoaded", () => {
             // Swipe / drag selection
             this.boardElement.addEventListener("mousedown", (e) => this.onMouseDown(e));
             document.addEventListener("mousemove", (e) => this.onMouseMove(e));
-            document.addEventListener("mouseup", (e) => this.onMouseUp(e));
+            document.addEventListener("mouseup", () => this.onMouseUp());
             window.addEventListener("scroll", () => { this._boardRect = null; }, { passive: true });
             this.boardElement.addEventListener("touchstart", (e) => this.onTouchStart(e), { passive: false });
             this.boardElement.addEventListener("touchmove",  (e) => this.onTouchMove(e),  { passive: false });
-            this.boardElement.addEventListener("touchend",   (e) => this.onTouchEnd(e));
+            this.boardElement.addEventListener("touchend",   () => this.onTouchEnd());
             document.addEventListener("touchstart", (e) => this.onOutsideTouchStart(e), { passive: true });
         }
 
@@ -530,7 +530,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        onMouseUp(e) {
+        onMouseUp() {
             if (!this.isDragging) return;
             this.isDragging = false;
             this.pointerActive = false;
@@ -563,7 +563,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (this.selectedTiles.length !== lenBefore) this.touchMoved = true;
         }
 
-        onTouchEnd(e) {
+        onTouchEnd() {
             if (this.isGameOver || this.isCountdown) return;
             this.pointerActive = false;
             // Only auto-submit when the finger swiped across tiles.
@@ -584,7 +584,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const touch = e.touches[0];
             const el = document.elementFromPoint(touch.clientX, touch.clientY);
             const isInsideBoard = el && this.boardElement.contains(el);
-            const isButton = el && (el.closest('#submitWord') || el.closest('#newGame'));
+            const isButton = el && (el.closest("#submitWord") || el.closest("#newGame"));
             if (!isInsideBoard && !isButton) {
                 this.resetSelectedTiles();
                 this.currentWord = [];
@@ -837,8 +837,8 @@ document.addEventListener("DOMContentLoaded", () => {
             Array.from(this.foundWords.keys()).reverse().forEach(word => {
                 const wordLen = word.length;
                 const score = this.calculateScore(word);
-                const displayText = this.isSuperseded(word) 
-                    ? `<li data-word="${word}"><s>${word} - 0</s></li>` 
+                const displayText = this.isSuperseded(word)
+                    ? `<li data-word="${word}"><s>${word} - 0</s></li>`
                     : `<li data-word="${word}">${word} - ${score}</li>`;
 
                 if (wordLen === 3 || wordLen === 4) {
@@ -852,10 +852,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             });
 
-            document.getElementById("foundWords-34").innerHTML = words34.join('');
-            document.getElementById("foundWords-5").innerHTML = words5.join('');
-            document.getElementById("foundWords-6").innerHTML = words6.join('');
-            document.getElementById("foundWords-7plus").innerHTML = words7plus.join('');
+            document.getElementById("foundWords-34").innerHTML = words34.join("");
+            document.getElementById("foundWords-5").innerHTML = words5.join("");
+            document.getElementById("foundWords-6").innerHTML = words6.join("");
+            document.getElementById("foundWords-7plus").innerHTML = words7plus.join("");
         }
 
         _appendWordToSidebar(wordLower) {
@@ -907,11 +907,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // Prepend the new <li>
             const score = this.calculateScore(wordLower);
-            const li = document.createElement('li');
+            const li = document.createElement("li");
             li.dataset.word = wordLower;
             li.innerHTML = this.isSuperseded(wordLower) ? `<s>${wordLower} - 0</s>` : `${wordLower} - ${score}`;
             const len = wordLower.length;
-            const listId = len <= 4 ? 'foundWords-34' : len === 5 ? 'foundWords-5' : len === 6 ? 'foundWords-6' : 'foundWords-7plus';
+            const listId = len <= 4 ? "foundWords-34" : len === 5 ? "foundWords-5" : len === 6 ? "foundWords-6" : "foundWords-7plus";
             document.getElementById(listId).prepend(li);
         }
 
@@ -941,14 +941,14 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         setupSwipeCanvas() {
-            const old = this.boardElement.querySelector('.swipe-canvas');
+            const old = this.boardElement.querySelector(".swipe-canvas");
             if (old) old.remove();
-            const canvas = document.createElement('canvas');
-            canvas.classList.add('swipe-canvas');
+            const canvas = document.createElement("canvas");
+            canvas.classList.add("swipe-canvas");
             // Insert as first child so tiles are always above
             this.boardElement.insertBefore(canvas, this.boardElement.firstChild);
             this.swipeCanvas = canvas;
-            this.swipeCtx = canvas.getContext('2d');
+            this.swipeCtx = canvas.getContext("2d");
 
             this.measureBoard();
             if (this._boardResizeObserver) this._boardResizeObserver.disconnect();
@@ -1013,10 +1013,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 for (let i = 1; i < centers.length; i++) {
                     ctx.lineTo(centers[i].x, centers[i].y);
                 }
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
                 ctx.lineWidth   = 40;
-                ctx.lineCap     = 'round';
-                ctx.lineJoin    = 'round';
+                ctx.lineCap     = "round";
+                ctx.lineJoin    = "round";
                 ctx.stroke();
             }
 
@@ -1130,19 +1130,8 @@ document.addEventListener("DOMContentLoaded", () => {
     let currentLanguage = "fi";
     let lbLanguage = "fi";
     let currentPlayMode = "timed";
-    let currentDict = "sanakirja";
+    const currentDict = "sanakirja";
     let groupMode = false;
-
-    function formatLbDate(unixSeconds) {
-        const d = new Date(unixSeconds * 1000);
-        const now = new Date();
-        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const yesterday = new Date(today - 86400000);
-        const entry = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-        if (entry.getTime() === today.getTime()) return "Today";
-        if (entry.getTime() === yesterday.getTime()) return "Yesterday";
-        return d.toLocaleDateString("fi-FI");
-    }
 
     async function fetchLeaderboard(type = "alltime") {
         const list = document.getElementById("leaderboardList");
@@ -1156,16 +1145,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
             list.innerHTML = rows.map((row, i) => {
-            const date = type === 'daily' ? '' : new Date(row.created_at * 1000).toLocaleDateString("fi-FI");
+                const date = type === "daily" ? "" : new Date(row.created_at * 1000).toLocaleDateString("fi-FI");
                 return `<li class="lb-row">
                     <span class="lb-rank">${i + 1}</span>
                     <span class="lb-name">${escapeHtml(row.nickname)}</span>
                     <span class="lb-score">${row.score}p</span>
                     <span class="lb-words">${row.word_count} words</span>
-                    ${date ? `<span class="lb-date">${date}</span>` : ''}
+                    ${date ? `<span class="lb-date">${date}</span>` : ""}
                 </li>`;
             }).join("");
-        } catch (e) {
+        } catch {
             list.innerHTML = `<li class="lb-error">Could not load leaderboard</li>`;
         }
     }
@@ -1326,7 +1315,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!res.ok) throw new Error("Server error");
             pendingScore = null;
             closeOverlay("nicknameOverlay");
-        } catch (e) {
+        } catch {
             document.getElementById("nicknameError").textContent = "Could not save score, try again.";
         }
     }

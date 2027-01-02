@@ -6,7 +6,6 @@ import { FINNISH_DICE } from './dice-sets.js';
 import { createDatedBoards } from './dated-board.js';
 import {
     getTodayHelsinki,
-    normalizeBoardLetters,
     computeDailyScores,
     countOwnersByNormalizedWord,
     annotateWords,
