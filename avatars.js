@@ -166,10 +166,11 @@
     ];
 
     // ── Moods ──────────────────────────────────────────────────────────────
-    // Every hero has poses. Win and stand show the whole body, for the podium;
+    // Every hero has poses. Win and lose show the whole body, for the podium;
     // lead, right, wrong and excited are icons for during the game. The
     // movement is CSS (tietovisa.css); the drawing already holds the pose.
-    const WHOLE = ['win', 'stand'];
+    const SAD = ['lose', 'wrong'];
+    const WHOLE = ['win', 'lose'];
     /** Parts are matched as text, so none of them may hold another group. */
     const TORSO = /<g class="m-torso">.*?<\/g>/;
     const star = (x, y) => path(`M${x} ${y - 7}l2 5 5 2-5 2-2 5-2-5-5-2 5-2z`, '#ffd95a', 1.5);
@@ -207,20 +208,21 @@
 
     function mouthFor(mood, f) {
         const { mx: x, my: y } = f;
-        const sad = mood === 'wrong';
+        const sad = SAD.includes(mood);
         if (f.beak) {
             return sad ? path(`M${x} ${y - 5}l6 9-6 3-6-3z`, '#f2952e')
                 : path(`M${x - 5} ${y + 4}l5 11 5-11z`, '#c2661c', 2.5) + path(`M${x} ${y - 8}l8 7-8 5-8-5z`, '#f2952e');
         }
+        if (mood === 'lose') return stroke(`M${x - 9} ${y + 5}q9-10 18 0`, f.lips ?? EDGE, 3.5);
         if (sad) return stroke(`M${x - 10} ${y + 2}q3-5 7 0t7 0 7 0`, f.lips ?? EDGE, 3);
         return path(`M${x - 11} ${y - 3}q11 3 22 0-1 13-11 13t-11-13z`, '#7a1f3a', 2.5) + path(`M${x - 5} ${y + 6}q5-4 10 0-5 4-10 0z`, '#f0708a', 0);
     }
 
-    function extrasFor(mood) {
+    function extrasFor(mood, f) {
         if (mood === 'right') return part('stars', star(10, 24) + star(90, 24) + star(88, 80) + star(12, 80));
         if (mood === 'excited') return part('stars', star(10, 22) + star(90, 22));
         if (mood === 'lead') return part('crown', path('M34 20l-3-18 11 9 8-11 8 11 11-9-3 18z', '#f5c234', 2.5)) + part('stars', star(10, 30) + star(90, 30));
-        return part('tear', drop(82, 26));
+        return part('tear', mood === 'lose' ? drop(f.l - 5, f.y + 7) : drop(82, 26));
     }
 
     // The Hacker cat has a drawing of its own for moods: ears that move and
@@ -239,8 +241,8 @@
             + shine('M27 45l8-2-7 11-3-2zM60 43h7l-8 12-2-4z', 0.6);
         const phones = stroke('M14 52Q10 10 50 10t36 42', EDGE, 8) + stroke('M14 52Q10 10 50 10t36 42', '#ff6a4d', 4)
             + path('M8 46h9q4 0 4 5v13q0 5-4 5H8q-5 0-5-6V52q0-6 5-6zM92 46h-9q-4 0-4 5v13q0 5 4 5h9q5 0 5-6V52q0-6-5-6z', '#ff6a4d');
-        const tilt = mood === 'wrong' ? 'translate(-2 -17) rotate(-9 50 50)' : 'translate(0 -17)';
-        return ears + face + eyesFor(mood, f, '#3b7fb5') + mouthFor(mood, f) + `<g transform="${tilt}">${part('visor', visor)}</g>` + phones + extrasFor(mood);
+        const tilt = SAD.includes(mood) ? 'translate(-2 -17) rotate(-9 50 50)' : 'translate(0 -17)';
+        return ears + face + eyesFor(mood, f, '#3b7fb5') + mouthFor(mood, f) + `<g transform="${tilt}">${part('visor', visor)}</g>` + phones + extrasFor(mood, f);
     }
 
     /** A hero's portrait with the mood's eyes and mouth in place of its own. */
@@ -254,7 +256,7 @@
             next = '';
             return put;
         });
-        return swap(swap(art, 'eyes', eyes), 'mouth', mouthFor(mood, f)) + extrasFor(mood);
+        return swap(swap(art, 'eyes', eyes), 'mouth', mouthFor(mood, f)) + extrasFor(mood, f);
     }
 
     /** An icon's drawing, its head grouped so that a mood can shake it. */
@@ -284,9 +286,8 @@
         + stroke(`M${x - 2.5} ${y - 4}v4M${x + 2.5} ${y - 4}v4`, EDGE, 1.5);
     const leg = (b, x) => path(`M${x - 7} 106h14v22h-14z`, b.legs) + path(`M${x - 10} 134q0-10 10-10t10 10z`, b.shoe) + stroke(`M${x - 8} 134h16`, '#fff', 2);
 
-    /** The whole hero, 100 × 140, standing on y = 134 with no backdrop. Both
-        poses keep the hero's own face; the winner has shades, a crown and a
-        raised hand. */
+    /** The whole hero, 100 × 140, standing on y = 134 with no backdrop. The
+        winner has shades, a crown and a raised hand; the loser a sad face. */
     function wholeBody(i, mood) {
         const b = BODY[i], f = FACE[i];
         const won = mood === 'win';
@@ -297,7 +298,7 @@
             + part('arm-r', won ? arm(b, 'M68 76q18-6 21-28', 89, 45) : arm(b, 'M68 76q12 10 11 32', 79, 110));
         const torso = path('M28 110q-4-42 22-42t22 42q-22 8-44 0z', b.suit) + b.chest;
         // The portrait without its own shoulders is the head.
-        const face = HEROES[i][2].replace(TORSO, '');
+        const face = (won ? HEROES[i][2] : moodyArt(i, mood)).replace(TORSO, '');
         // The cat already wears goggles.
         const shades = i === CAT ? '' : part('shades', path(`M${f.l - 13} ${f.y - 7}h${f.r - f.l + 26}v5q-2 12-13 12t-12-11h-${Math.max(2, f.r - f.l - 24)}q-1 11-12 11t-13-12z`, '#1f2638', 2.5)
             + shine(`M${f.l - 8} ${f.y - 4}h6l-6 9h-3zM${f.r - 3} ${f.y - 4}h6l-6 9h-3z`, 0.6));
@@ -328,7 +329,7 @@
 
     root.Heroes = {
         count: HEROES.length,
-        /** `mood` poses the hero: 'win' and 'stand' show the whole body,
+        /** `mood` poses the hero: 'win' and 'lose' show the whole body,
             'lead', 'right', 'wrong' and 'excited' stay icon sized. */
         element(i, mood) {
             const n = HEROES[i] ? i : 0;

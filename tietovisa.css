@@ -333,20 +333,43 @@ html:has(.quiz-page) { background: #f6f3ec; }
     #podium .place-1 .avatar.full { width: 90px; }
 }
 
-/* Once the steps are up (tietovisa.js) the heroes only breathe. The winner
-   nods as if to music, and the others glance at the winner now and then. The
-   parts use translate, rotate and scale, which leaves transform to the script. */
-.avatar.full .m-body { animation: hero-chest 4.4s ease-in-out infinite; }
-.avatar.full .m-head, .avatar.full .m-arm-l, .avatar.full .m-arm-r { animation: hero-breath 4.4s ease-in-out infinite; }
+/* Once the steps are up (tietovisa.js) the winner nods as if to music. The
+   losers slump when the winner is crowned, then sigh, glance up at the winner
+   and shed a slow tear, over and over. The parts use translate, rotate and
+   scale, which leaves transform to the script. */
+.avatar.full { --lag: 0s; }
+.place-3 .avatar.full { --lag: .7s; }
+.avatar.full g.m-arm-l { transform-origin: 32px 76px; }
 .avatar.full .m-tail { animation: hero-tail 5.2s ease-in-out infinite alternate; }
+.mood-win .m-body { animation: hero-chest 4.4s ease-in-out infinite; }
+.mood-win .m-arm-l, .mood-win .m-arm-r { animation: hero-breath 4.4s ease-in-out infinite; }
 .mood-win .m-head { animation: hero-nod 1.3s ease-in-out infinite alternate; }
-.mood-stand .m-head { animation: hero-breath 4.4s ease-in-out infinite, hero-glance 8.8s ease-in-out 3s infinite; }
-.place-3 .avatar.full g { animation-delay: .9s; }
-.place-3 .mood-stand .m-head { animation-delay: .9s, 5.4s; }
+.avatar.full.mood-lose g { animation-duration: 1.4s, 7s; animation-delay: calc(1.8s + var(--lag)), calc(3.2s + var(--lag)); animation-timing-function: ease-in-out; animation-iteration-count: 1, infinite; animation-fill-mode: forwards, none; }
+.avatar.full.mood-lose .m-head { animation-name: sad-head, sad-head-loop; }
+.avatar.full.mood-lose .m-body { animation-name: sad-body, sad-body-loop; }
+.avatar.full.mood-lose .m-arm-l { --in: -1; animation-name: sad-arm, sad-arm-loop; }
+.avatar.full.mood-lose .m-arm-r { --in: 1; animation-name: sad-arm, sad-arm-loop; }
+.avatar.full.mood-lose .m-ear-l { --in: -1; animation-name: sad-ear; }
+.avatar.full.mood-lose .m-ear-r { --in: 1; animation-name: sad-ear; }
+.avatar.full.mood-lose .m-tear { animation: sad-tear 7s ease-in calc(3.2s + var(--lag)) infinite backwards; }
 @keyframes hero-chest { 50% { scale: 1.01 1.02; } }
 @keyframes hero-breath { 50% { translate: 0 -1.4px; } }
 @keyframes hero-nod { from { translate: 0 -.6px; rotate: -1deg; } to { translate: 0 1.8px; rotate: 1.5deg; } }
-@keyframes hero-glance { 0%, 55%, 100% { rotate: 0deg; } 65%, 85% { rotate: calc(var(--toward) * 5deg); } }
+/* The first of each pair ends where its loop starts and ends. */
+@keyframes sad-head { to { translate: 0 9px; rotate: calc(var(--toward) * -7deg); } }
+@keyframes sad-head-loop {
+    0%, 100% { translate: 0 9px; rotate: calc(var(--toward) * -7deg); }
+    14% { translate: 0 4px; rotate: calc(var(--toward) * -5deg); }
+    28%, 40% { translate: 0 11px; rotate: calc(var(--toward) * -8deg); }
+    56%, 70% { translate: 0 2px; rotate: calc(var(--toward) * 6deg); }
+    86% { translate: 0 11px; rotate: calc(var(--toward) * -9deg); }
+}
+@keyframes sad-body { to { scale: 1.03 .95; } }
+@keyframes sad-body-loop { 0%, 100% { scale: 1.03 .95; } 14% { scale: 1 1.01; } 28%, 40% { scale: 1.05 .92; } 56%, 70% { scale: 1.01 .98; } 86% { scale: 1.05 .93; } }
+@keyframes sad-arm { to { translate: 0 4px; rotate: calc(var(--in) * 7deg); } }
+@keyframes sad-arm-loop { 0%, 100% { translate: 0 4px; rotate: calc(var(--in) * 7deg); } 14% { translate: 0 0; rotate: 0deg; } 28%, 40% { translate: 0 6px; rotate: calc(var(--in) * 11deg); } 56%, 70% { translate: 0 2px; rotate: calc(var(--in) * 4deg); } 86% { translate: 0 6px; rotate: calc(var(--in) * 10deg); } }
+@keyframes sad-ear { to { rotate: calc(var(--in) * 24deg); scale: 1 .82; } }
+@keyframes sad-tear { 0%, 26% { opacity: 0; translate: 0 -3px; } 34% { opacity: 1; translate: 0 0; } 50% { opacity: 1; translate: 0 12px; } 58%, 100% { opacity: 0; translate: 0 18px; } }
 @keyframes hero-tail { from { rotate: -4deg; } to { rotate: 5deg; } }
 
 @keyframes cat-flick { 30% { transform: scaleY(1.12); } 46% { transform: scaleY(.82); } 60% { transform: scaleY(1.05); } }
@@ -382,5 +405,5 @@ html:has(.quiz-page) { background: #f6f3ec; }
 @media (max-height: 620px) { .q-sheet .avatar { width: 48px; height: 48px; } }
 
 @media (prefers-reduced-motion: reduce) {
-    .avatar[class*="mood-"] g[class^="m-"], .avatar.full g[class^="m-"], #scores li .avatar[class*="mood-"] { animation: none; }
+    .avatar[class*="mood-"] g[class^="m-"], .avatar.full g[class^="m-"], #scores li .avatar[class*="mood-"] { animation: none !important; }
 }

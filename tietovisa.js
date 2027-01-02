@@ -763,14 +763,14 @@ function showPodium(places, celebrate) {
     $('podium').replaceChildren(...places.map(({ player, place }, i) => {
         const column = el('li', { className: `look-${lookOf(player)} place-${place}` });
         column.style.order = i % 2 ? -i : i;
-        // Which way the middle is: the others glance at the winner.
+        // Which way the middle is: the losers glance at the winner.
         column.style.setProperty('--toward', i % 2 ? 1 : -1);
         const step = el('div', { className: 'q-step' });
         step.append(el('strong', { textContent: `${place}.` }), el('span', { textContent: t.pts(player.total) }),
             el('span', { className: 'q-podium-name', textContent: player.name }));
         const won = place === 1 && celebrate;
         if (won) column.append(el('span', { className: 'q-halo' }));
-        column.append(icon(lookOf(player), won ? 'win' : 'stand'), step);
+        column.append(icon(lookOf(player), won ? 'win' : 'lose'), step);
         return column;
     }));
     if (!calm.matches) raisePodium(places);
