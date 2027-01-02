@@ -25,6 +25,7 @@ Front-end is plain browser JS (no bundler). `leaderboard.css` is shared styling.
 - `server-utils.js`: `BOARD_SIZE`, `BOARD_CELLS`, `MAX_WORD_LENGTH`, `getScoreMode`, `normalizeBoardLetters`, `buildBoardNeighbors`, `BOARD_NEIGHBORS`, `analyzeFinnishBoard`, `getTodayHelsinki`, `generateDailyBoard`, `normalizeWordForDedup`, `computeDailyScores`.
 - `build-word-db.js`: offline script that reads `kaikki.org-dictionary-Finnish.jsonl` and writes `words.db` (`finnish_words`, `meta` with `version` and `word_count`).
 - `check-db.js`: ad-hoc DB inspection script.
+- `shutdown.js`: `closeCleanly({ server, wss, db, graceMs })`, run by `server.js` on `SIGTERM`: lets open requests finish (3 s at most), closes the sockets and the scores database, then the process exits with 0.
 - `dev-server.js`: starts `server.js` for local work, with an in-memory scores database and the admin key `dev`.
 
 ### Shared / client
@@ -42,6 +43,7 @@ Front-end is plain browser JS (no bundler). `leaderboard.css` is shared styling.
 - `[server-daily.js:/daily/submit]` Only today's Helsinki date is accepted (future → 400, past → "closed"); words deduplicated and lowercased.
 - `[server-daily.js]` Submitted words must exist in the day's analysed board; `UNIQUE(date, uuid)` gives 409 on repeat.
 - `[server-utils.js]` `BOARD_SIZE` is 4.
+- `[package.json:start]` Keeps `exec`: npm passes Railway's `SIGTERM` only to the shell it starts, so without `exec` the server never gets it and npm logs the stop as an error. `exec` needs a Unix shell; on Windows use `npm run dev`.
 
 ## Subdirectories & System Boundaries
 - `tests/`: test-only; `tests/client` and `tests/server` run by Vitest, `tests/browser` by Playwright (`playwright.config.js`) against `dev-server.js`; no contract file.

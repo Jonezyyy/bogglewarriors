@@ -9,6 +9,7 @@ import { registerDailyRoutes } from './server-daily.js';
 import { registerQuizRoutes } from './tietovisa-server.js';
 import { registerBoggleStats } from './boggle-stats.js';
 import { attachMultiplayer } from './multiplayer-server.js';
+import { closeCleanly } from './shutdown.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -203,9 +204,20 @@ function startServer() {
     const server = app.listen(PORT, '0.0.0.0', () => {
         console.log(`Server is running on http://0.0.0.0:${PORT}`);
     });
-    attachMultiplayer(server, {
+    const wss = attachMultiplayer(server, {
         isWord: async (word, lang) => (await dictionary.lookup(word, lang)).exists,
         singularByPlural: dictionary.singularByPlural,
+    });
+
+    process.once('SIGTERM', async () => {
+        console.log('Stopping the server');
+        try {
+            await closeCleanly({ server, wss, db: scoresDb });
+            process.exit(0);
+        } catch (error) {
+            console.error('Could not stop cleanly:', error.message);
+            process.exit(1);
+        }
     });
 }
 
