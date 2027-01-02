@@ -9,6 +9,7 @@ import { registerDailyRoutes } from './server-daily.js';
 import { registerQuizRoutes } from './tietovisa-server.js';
 import { registerBoggleStats } from './boggle-stats.js';
 import { attachMultiplayer } from './multiplayer-server.js';
+import { registerBackupRoute } from './backup-server.js';
 import { closeCleanly } from './shutdown.js';
 import { registerHealthRoutes } from './health.js';
 
@@ -231,6 +232,7 @@ export const dbReady = new Promise(resolve => { _resolveDbReady = resolve; });
 registerDailyRoutes(app, scoresDb, dictionary);
 registerQuizRoutes(app, scoresDb, requireAdmin);
 registerBoggleStats(app, scoresDb, dictionary, requireAdmin);
+registerBackupRoute(app, scoresDb, requireAdmin);
 registerHealthRoutes(app, { words: db, scores: scoresDb });
 
 // Serve daily.html for /daily/* deep-links

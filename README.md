@@ -22,6 +22,7 @@ Front-end is plain browser JS (no bundler). `leaderboard.css` is shared styling.
 - `server-daily.js`: `registerDailyRoutes(app, scoresDb, dictionary)` → `GET /daily/board`, `POST /daily/submit`, `GET /daily/leaderboard`, `GET /daily/result`.
 - `boggle-stats.js`: `registerBoggleStats(app, scoresDb, dictionary, requireAdmin)` → `POST /play/event`, admin `GET /play/stats`; `summarise(rows, now, mode)` computes the dashboard figures.
 - `dated-board.js`: `createDatedBoards({ scoresDb, dictionary, table, diceSet, seedOffset })` → `boardFor`, `isValidDate`, `closesAt`, `db`; used by `server-daily.js` with table `daily_boards`.
+- `backup-server.js`: `registerBackupRoute(app, scoresDb, requireAdmin)` → admin `GET /admin/backup`, a whole copy of `scores.db`. `.github/workflows/backup.yml` saves one every night, encrypted; setup and restore in `docs/backups.md`.
 - `server-utils.js`: `BOARD_SIZE`, `BOARD_CELLS`, `MAX_WORD_LENGTH`, `getScoreMode`, `normalizeBoardLetters`, `buildBoardNeighbors`, `BOARD_NEIGHBORS`, `analyzeFinnishBoard`, `getTodayHelsinki`, `generateDailyBoard`, `normalizeWordForDedup`, `computeDailyScores`.
 - `build-word-db.js`: offline script that reads `kaikki.org-dictionary-Finnish.jsonl` and writes `words.db` (`finnish_words`, `meta` with `version` and `word_count`).
 - `check-db.js`: ad-hoc DB inspection script.
