@@ -26,9 +26,9 @@ Read the one that fits the task:
 - All tests: `npm test`
 - Lint: `npm run lint`. Run it and the tests before every push.
 - One file: `npx vitest run tests/client/tietovisa-rules.test.js`
-- Run locally: `SCORES_DB_PATH=:memory: npm start`, then open http://localhost:3000. Without the variable it writes to `scores.db`, which is tracked in git.
+- Run locally: `npm run dev`, then open http://localhost:3000. It uses a throwaway database, and the admin key is `dev`. `npm start` is for production.
 
 ## Easy to get wrong
-- `script.js` and `daily.js` call the production server even on localhost. Don't submit test scores or Daily results from those pages.
+- A page uses the local server only when it is opened from `localhost` or `127.0.0.1`. Opened as a file, from a Vercel preview or from a phone by the computer's network address, it calls production: don't submit test scores there.
 - Railway runs the server. Vercel serves only the static files listed in `buildCommand` in `vercel.json`. Add new browser files there and keep the command within 256 characters (251 now).
 - Don't change the dice in `dice-sets.browser.js`. They match the physical game.

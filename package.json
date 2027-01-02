@@ -5,6 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
+    "dev": "node dev-server.js",
     "test": "vitest run",
     "lint": "eslint . --pass-on-unpruned-suppressions"
   },

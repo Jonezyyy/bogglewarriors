@@ -25,6 +25,7 @@ Front-end is plain browser JS (no bundler). `leaderboard.css` is shared styling.
 - `server-utils.js`: `BOARD_SIZE`, `BOARD_CELLS`, `MAX_WORD_LENGTH`, `getScoreMode`, `normalizeBoardLetters`, `buildBoardNeighbors`, `BOARD_NEIGHBORS`, `analyzeFinnishBoard`, `getTodayHelsinki`, `generateDailyBoard`, `normalizeWordForDedup`, `computeDailyScores`.
 - `build-word-db.js`: offline script that reads `kaikki.org-dictionary-Finnish.jsonl` and writes `words.db` (`finnish_words`, `meta` with `version` and `word_count`).
 - `check-db.js`: ad-hoc DB inspection script.
+- `dev-server.js`: starts `server.js` for local work, with an in-memory scores database and the admin key `dev`.
 
 ### Shared / client
 - `game-utils.js`: `calculateScore`, `isSuperseded`, `calculateTotalScore`, `validateWordLocal`, `formatTimer`, `buildFoundProgressText`, `rollDice`. The code lives in `game-utils.browser.js`, which the pages load as `window.GameUtils`; `game-utils.js` re-exports it for the server and tests.

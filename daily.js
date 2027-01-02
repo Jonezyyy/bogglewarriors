@@ -1,5 +1,5 @@
 // Daily Challenge — client-side game logic.
-// Plain script (no ES modules) so it works when opened as file:// locally.
+// Plain script (no ES modules).
 // Scoring + supersede helpers come from window.GameUtils (game-utils.browser.js,
 // loaded before this script).
 const { calculateScore, isSuperseded, formatTimer, rollDice } = window.GameUtils;
@@ -7,7 +7,8 @@ const { calculateScore, isSuperseded, formatTimer, rollDice } = window.GameUtils
 // ---------------------------------------------------------------------------
 // Config
 // ---------------------------------------------------------------------------
-const API = "https://bogglewarriors-production.up.railway.app";
+// A local server answers for itself, so test games stay out of the real results.
+const API = ['localhost', '127.0.0.1'].includes(location.hostname) ? '' : 'https://bogglewarriors-production.up.railway.app';
 const GAME_DURATION = 90; // seconds
 
 const { FINNISH_DICE } = window.DiceSets; // see dice-sets.browser.js

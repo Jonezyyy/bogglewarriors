@@ -2,6 +2,8 @@
 node_modules/
 kaikki.org-dictionary-Finnish.jsonl
 check-db.js
+scores.db
+scores.db-journal
 *.config
 /.vs/CopilotSnapshots
 /.vs/Boggle Warriors.slnx/copilot-chat

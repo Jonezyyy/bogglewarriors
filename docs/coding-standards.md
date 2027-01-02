@@ -40,6 +40,7 @@ These describe what most of the code already does. `npm run lint` checks the one
 - Dates of daily games are Helsinki dates.
 
 ## Browser
+- A page that calls the server uses the same `API` line as `daily.js`, so that local games stay local.
 - Use `async`/`await` with `try`/`catch`, and tell the player when something they asked for fails. An empty `catch` needs a comment saying why that is safe.
 - Put text on the page with `textContent`. If you build HTML, escape everything that came from a player or the server.
 - Anything you can tap is a real `<button>` or link, with an `aria-label` if it has no text.
